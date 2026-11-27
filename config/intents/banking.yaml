@@ -47,7 +47,7 @@ intents:
     default_urgency: CRITICAL
     action_template: ""
     signature:
-      required: [[FRAUD_SIGNAL], [OTP, ASKED_BY_CALLER], [CALLER_CLAIMS_BANK, ASKED_BY_CALLER]]
+      required: [[FRAUD_SIGNAL], [OTP, ASKED_BY_CALLER], [PIN, ASKED_BY_CALLER], [CALLER_CLAIMS_BANK, ASKED_BY_CALLER]]
       optional: []
 
   # Customer denial identifies an unauthorized transaction without a caller.
