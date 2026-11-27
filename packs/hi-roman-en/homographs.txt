@@ -1,0 +1,27 @@
+main # Hindi I; English main
+mein # Hindi in; may be confused with main
+me # English pronoun; Hindi mein spelling
+se # Hindi from or with; English abbreviation
+ke # Hindi possessive; abbreviation
+ki # Hindi possessive or that; abbreviation
+ko # Hindi object marker; abbreviation
+par # Hindi on; English golf term
+pr # Hindi par abbreviation; English public relations
+to # Hindi then; English to
+is # Hindi this; English is
+hi # Hindi emphasis; English greeting
+ho # Hindi be; English interjection
+na # Hindi negation or particle; English sodium abbreviation
+kar # Hindi do; distinct from kaar
+kaar # Hindi suffix or car spelling; distinct from kar
+pe # Hindi on; abbreviation
+pay # English pay; possible Hindi pe spelling
+he # English pronoun; variant of Hindi hai
+do # Hindi two or give; English do
+no # English no; Hindi nau variant
+or # English or; Hindi aur variant
+one # English one; do not merge with Hindi un
+band # Hindi closed; English band
+bar # Hindi baar; English bar
+pin # English credential; Hindi pin
+app # English application; Hindi aap variant

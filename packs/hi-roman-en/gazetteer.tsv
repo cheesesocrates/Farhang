@@ -1,0 +1,63 @@
+sbi	bank:sbi	bank
+state bank of india	bank:sbi	bank
+state bank	bank:sbi	bank
+hdfc	bank:hdfc	bank
+hdfc bank	bank:hdfc	bank
+icici	bank:icici	bank
+icici bank	bank:icici	bank
+axis	bank:axis	bank
+axis bank	bank:axis	bank
+kotak	bank:kotak	bank
+kotak mahindra bank	bank:kotak	bank
+pnb	bank:pnb	bank
+punjab national bank	bank:pnb	bank
+bob	bank:bank_of_baroda	bank
+bank of baroda	bank:bank_of_baroda	bank
+canara bank	bank:canara	bank
+union bank	bank:union	bank
+idbi	bank:idbi	bank
+idbi bank	bank:idbi	bank
+indusind bank	bank:indusind	bank
+yes bank	bank:yes	bank
+paytm	wallet:paytm	wallet
+paytm wallet	wallet:paytm	wallet
+phonepe	wallet:phonepe	wallet
+phone pe	wallet:phonepe	wallet
+google pay	wallet:google_pay	wallet
+gpay	wallet:google_pay	wallet
+g pay	wallet:google_pay	wallet
+bhim	wallet:bhim	wallet
+bhim app	wallet:bhim	wallet
+amazon pay	wallet:amazon_pay	wallet
+upi	product:upi	product
+unified payments interface	product:upi	product
+airtel	telco:airtel	telco
+bharti airtel	telco:airtel	telco
+jio	telco:jio	telco
+reliance jio	telco:jio	telco
+vi	telco:vi	telco
+vodafone idea	telco:vi	telco
+bsnl	telco:bsnl	telco
+visa	card_brand:visa	card_brand
+mastercard	card_brand:mastercard	card_brand
+master card	card_brand:mastercard	card_brand
+rupay	card_brand:rupay	card_brand
+mumbai	place:mumbai	place
+bombay	place:mumbai	place
+delhi	place:delhi	place
+new delhi	place:delhi	place
+bengaluru	place:bengaluru	place
+bangalore	place:bengaluru	place
+chennai	place:chennai	place
+madras	place:chennai	place
+kolkata	place:kolkata	place
+calcutta	place:kolkata	place
+hyderabad	place:hyderabad	place
+pune	place:pune	place
+lucknow	place:lucknow	place
+jaipur	place:jaipur	place
+noida	place:noida	place
+gurugram	place:gurugram	place
+gurgaon	place:gurugram	place
+andheri	place:andheri	place
+bandra	place:bandra	place
