@@ -1,22 +1,17 @@
 {
   "calibration": {
-    "dev_ece_after": 0.0542,
-    "dev_ece_before": 0.1559,
-    "dev_nll_after": 0.3602,
-    "dev_nll_before": 0.4956,
+    "dev_ece_after": 0.0516,
+    "dev_ece_before": 0.1565,
+    "dev_nll_after": 0.3592,
+    "dev_nll_before": 0.4961,
     "dev_size": 144,
     "temperature": 0.5
   },
   "candidates": {
-    "embed": {
-      "accuracy": 0.8264,
-      "macro_f1": 0.8211,
-      "train_secs": 18.9
-    },
     "tfidf": {
       "accuracy": 0.8889,
       "macro_f1": 0.874,
-      "train_secs": 0.7
+      "train_secs": 0.5
     }
   },
   "caveat": "dev metrics are on held-out synthetic/noise data; headline numbers come only from the frozen human benchmark",
@@ -33,17 +28,17 @@
   "dev_metrics": {
     "accuracy": 0.8889,
     "macro_f1": 0.874,
-    "train_secs": 0.7
+    "train_secs": 0.5
   },
   "dev_size": 144,
   "domain": "banking",
   "external_models": [],
   "featurised_with": "ur-roman-en@1.0",
-  "git_sha": "27add1b7695586ba3a0da90c0b99f88630a80425",
+  "git_sha": "73a213b044755b2debf279a952368f6b018ab936",
   "name": "intent-tfidf",
   "seed": 13,
-  "sha256": "9302f537ffe47ba82dafd745c9eb5d05bdafc20df31a5be83fb498d0f3c95fbb",
-  "size_bytes": 913264,
+  "sha256": "39654c29edf9159f36d1d2a9eaf545ca9bf393712bf138854f2a76610990eed1",
+  "size_bytes": 911775,
   "train_size": 816,
-  "trained_at": "2026-11-28T02:52:59+05:00"
+  "trained_at": "2026-11-28T03:35:44+05:00"
 }
