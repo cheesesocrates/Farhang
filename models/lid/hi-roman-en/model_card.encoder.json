@@ -1,0 +1,83 @@
+{
+  "data_sources": {
+    "human": 89364,
+    "noise": 0,
+    "synthetic": 0
+  },
+  "dev_metrics": {
+    "EN_f1": 0.9484,
+    "EN_precision": 0.9408,
+    "EN_recall": 0.956,
+    "OTH_f1": 0.8874,
+    "OTH_precision": 0.9189,
+    "OTH_recall": 0.858,
+    "UR_f1": 0.9804,
+    "UR_precision": 0.9767,
+    "UR_recall": 0.9841,
+    "accuracy": 0.9617,
+    "macro_f1": 0.9387,
+    "tokens": 9848.0
+  },
+  "external_models": [
+    {
+      "licence": "MIT",
+      "name": "microsoft/Multilingual-MiniLM-L12-H384",
+      "version": "hf-hub"
+    }
+  ],
+  "git_sha": "05500f4541079c9da2e3204c6da14e2211c35636",
+  "history": [
+    {
+      "dev_macro_f1": 0.9189,
+      "epoch": 1,
+      "train_loss": 0.372
+    },
+    {
+      "dev_macro_f1": 0.9301,
+      "epoch": 2,
+      "train_loss": 0.1703
+    },
+    {
+      "dev_macro_f1": 0.9387,
+      "epoch": 3,
+      "train_loss": 0.1269
+    },
+    {
+      "dev_macro_f1": 0.9387,
+      "epoch": 4,
+      "train_loss": 0.1058
+    }
+  ],
+  "hyperparameters": {
+    "base": "microsoft/Multilingual-MiniLM-L12-H384",
+    "bs": 16,
+    "device": "cuda",
+    "epochs": 4,
+    "frozen": "word_embeddings",
+    "lr": 5e-05,
+    "max_len": 128,
+    "tokenizer": "xlm-roberta-base",
+    "train_secs": 743.6
+  },
+  "latency_ms_per_sentence_cpu": 25.03,
+  "name": "lid-encoder",
+  "pack": "hi-roman-en",
+  "seed": 13,
+  "sha256": "7d702da0f9bf8e6b567bc64cff54b6bccb2c1c3af78e8def4cb37df21925e6ee",
+  "size_bytes": 470051652,
+  "test_metrics": {
+    "EN_f1": 0.9466,
+    "EN_precision": 0.9494,
+    "EN_recall": 0.9438,
+    "OTH_f1": 0.8763,
+    "OTH_precision": 0.8968,
+    "OTH_recall": 0.8567,
+    "UR_f1": 0.9784,
+    "UR_precision": 0.9736,
+    "UR_recall": 0.9833,
+    "accuracy": 0.9596,
+    "macro_f1": 0.9338,
+    "tokens": 15207.0
+  },
+  "trained_at": "2026-11-28T03:01:26+05:00"
+}
