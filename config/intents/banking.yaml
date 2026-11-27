@@ -1,0 +1,121 @@
+version: "1.0"
+domain: banking
+combine: {alpha: 0.6}
+intents:
+  # Balance lookup does not require money movement or an account issue.
+  balance_inquiry:
+    default_urgency: NORMAL
+    action_template: "Show balance via app: Home → Balance."
+    signature:
+      required: [[BALANCE]]
+      optional: [MONEY, ACCOUNT]
+
+  # Debit without receipt is a failed transfer, not a fee or refund request.
+  transfer_failed:
+    default_urgency: HIGH
+    action_template: "Open transfer dispute for {amount} to {entity}; ETA 2-3 working days."
+    signature:
+      required: [[DEBITED, NOT_RECEIVED], [TRANSFER, NOT_RECEIVED]]
+      optional: [MONEY]
+
+  # A requested card block differs from an account already frozen.
+  card_block:
+    default_urgency: HIGH
+    action_template: "Card blocked. Visit branch or app for replacement."
+    signature:
+      required: [[CARD, BLOCK], [CARD, LOST]]
+      optional: []
+
+  # PIN setup and activation are routine unless fraud concepts also occur.
+  card_activation_pin:
+    default_urgency: NORMAL
+    action_template: "Set PIN: app → Cards → Set PIN."
+    signature:
+      required: [[CARD, PIN], [CARD, ACTIVATE]]
+      optional: []
+
+  # Refund or wrong-recipient evidence is distinct from non-receipt alone.
+  refund_request:
+    default_urgency: HIGH
+    action_template: "Raise refund request for {amount}."
+    signature:
+      required: [[REFUND], [WRONG_RECIPIENT]]
+      optional: [TRANSFER, MONEY]
+
+  # Credential requests are fraud signals, never routine OTP delivery issues.
+  fraud_report:
+    default_urgency: CRITICAL
+    action_template: ""
+    signature:
+      required: [[FRAUD_SIGNAL], [OTP, ASKED_BY_CALLER], [PIN, ASKED_BY_CALLER], [CALLER_CLAIMS_BANK, ASKED_BY_CALLER]]
+      optional: []
+
+  # Customer denial identifies an unauthorized transaction without a caller.
+  unauthorized_transaction:
+    default_urgency: CRITICAL
+    action_template: ""
+    signature:
+      required: [[UNAUTHORIZED]]
+      optional: [TRANSACTION]
+
+  # The account itself is unavailable; no card concept is required.
+  account_blocked:
+    default_urgency: HIGH
+    action_template: "Account verification steps: app → Profile → Verification."
+    signature:
+      required: [[ACCOUNT, FROZEN]]
+      optional: [WHY]
+
+  # Delivery or login trouble excludes credential requests from a caller.
+  login_otp_issue:
+    default_urgency: NORMAL
+    action_template: "Resend OTP; check network/SIM, then retry login."
+    signature:
+      required: [[OTP, NOT_ARRIVING], [LOGIN]]
+      optional: [APP]
+
+  # A bill concept separates payment-status issues from transfer disputes.
+  bill_payment_issue:
+    default_urgency: NORMAL
+    action_template: "Bill payments can take up to 24 hours to reflect."
+    signature:
+      required: [[BILL, PENDING], [BILL]]
+      optional: []
+
+  # A fee or charge distinguishes deductions from failed transfers and refunds.
+  charges_dispute:
+    default_urgency: NORMAL
+    action_template: "Review the {amount} charge breakdown: app → Statement."
+    signature:
+      required: [[FEE, WHY], [FEE]]
+      optional: [MONEY]
+
+  statement_request:
+    default_urgency: NORMAL
+    action_template: "Download statement for {date}: app → Statement → Export."
+    signature:
+      required: [[STATEMENT]]
+      optional: []
+
+  complaint_status:
+    default_urgency: NORMAL
+    action_template: "Check complaint status: app → Help → My complaints."
+    signature:
+      required: [[COMPLAINT, STATUS], [COMPLAINT]]
+      optional: []
+
+  # A normal hand-off request uses HANDLE; only CRITICAL urgency escalates it.
+  talk_to_human:
+    default_urgency: NORMAL
+    action_template: "Connecting you to a human agent."
+    signature:
+      required: [[HUMAN], [TALK, HUMAN]]
+      optional: []
+
+  # No signature or template: confident out-of-scope results still use the LLM.
+  out_of_scope:
+    default_urgency: NORMAL
+    action_template: ""
+    signature:
+      required: []
+      optional: []
