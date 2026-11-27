@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "intents/<domain>.yaml",
+  "type": "object",
+  "required": [
+    "version",
+    "domain",
+    "combine",
+    "intents"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "combine": {
+      "type": "object",
+      "required": [
+        "alpha"
+      ],
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "intents": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "default_urgency",
+          "action_template"
+        ],
+        "properties": {
+          "default_urgency": {
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "NORMAL"
+            ]
+          },
+          "action_template": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "optional": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

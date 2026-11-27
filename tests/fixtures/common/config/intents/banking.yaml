@@ -1,0 +1,20 @@
+version: "1.0"
+domain: banking
+combine: {alpha: 0.6}
+intents:
+  transfer_failed:
+    default_urgency: HIGH
+    action_template: "Open transfer dispute for {amount} to {entity}."
+    signature: {required: [[DEBITED, NOT_RECEIVED]], optional: [MONEY]}
+  card_block:
+    default_urgency: HIGH
+    action_template: "Card blocked."
+    signature: {required: [[CARD, LOST]], optional: []}
+  fraud_report:
+    default_urgency: CRITICAL
+    action_template: ""
+    signature: {required: [[FRAUD_SIGNAL], [OTP, ASKED_BY_CALLER]], optional: []}
+  out_of_scope:
+    default_urgency: NORMAL
+    action_template: ""
+    signature: {required: [], optional: []}
