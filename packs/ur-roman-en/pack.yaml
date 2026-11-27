@@ -1,0 +1,19 @@
+id: ur-roman-en
+version: "1.0"
+languages: [ur, en]
+scripts: [latin, arabic]
+phonetic:
+  max_repeat: 2
+  keep_first_letter: true
+  substitutions: [[aa, a], [ee, i], [oo, u], [ai, e], [ay, e], [ey, e], [w, v], [z, j], [q, k], [kh, k], [gh, g], [ph, f], [sh, s], [ch, c], [th, t], [dh, d], [bh, b]]
+thresholds: {edge_threshold: 0.70, split_threshold: 0.55, attach_threshold: 0.75, fuzzy_entity: 0.85}
+weights: [0.30, 0.30, 0.25, 0.15]
+lid:
+  model: crf
+  model_path: models/lid/hi-roman-en/crf.pkl  # transferred from the Hinglish CRF until Urdish LID labels exist (WP-D5)
+  laughter: ['(ha){2,}h?', '(he){2,}', 'lol+', 'lmao+', 'xd+']
+slang_map: {plz: please, pls: please, msg: message, acc: account, 'a/c': account, thx: thanks, u: you}
+corpus:
+  sources:
+    - {name: 'Synthetic pack sample', url: '', licence: 'repository licence', redistribute: true}
+intent_labels: 0

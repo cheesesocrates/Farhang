@@ -1,0 +1,68 @@
+hbl	bank:hbl	bank
+habib bank	bank:hbl	bank
+حبیب بینک	bank:hbl	bank
+ubl	bank:ubl	bank
+united bank	bank:ubl	bank
+mcb	bank:mcb	bank
+mcb bank	bank:mcb	bank
+meezan	bank:meezan	bank
+meezan bank	bank:meezan	bank
+میزان بینک	bank:meezan	bank
+abl	bank:abl	bank
+allied bank	bank:abl	bank
+nbp	bank:nbp	bank
+national bank	bank:nbp	bank
+bank alfalah	bank:alfalah	bank
+alfalah	bank:alfalah	bank
+بینک الفلاح	bank:alfalah	bank
+bank al habib	bank:bank_al_habib	bank
+askari bank	bank:askari	bank
+faysal bank	bank:faysal	bank
+soneri bank	bank:soneri	bank
+bank of punjab	bank:bop	bank
+bop	bank:bop	bank
+bank of khyber	bank:bok	bank
+standard chartered	bank:standard_chartered	bank
+js bank	bank:js	bank
+easypaisa	wallet:easypaisa	wallet
+easy paisa	wallet:easypaisa	wallet
+ایزی پیسہ	wallet:easypaisa	wallet
+jazzcash	wallet:jazzcash	wallet
+jazz cash	wallet:jazzcash	wallet
+جاز کیش	wallet:jazzcash	wallet
+sadapay	wallet:sadapay	wallet
+sada pay	wallet:sadapay	wallet
+nayapay	wallet:nayapay	wallet
+naya pay	wallet:nayapay	wallet
+upaisa	wallet:upaisa	wallet
+jazz	telco:jazz	telco
+ufone	telco:ufone	telco
+zong	telco:zong	telco
+telenor	telco:telenor	telco
+ptcl	telco:ptcl	telco
+visa	card_brand:visa	card_brand
+mastercard	card_brand:mastercard	card_brand
+master card	card_brand:mastercard	card_brand
+unionpay	card_brand:unionpay	card_brand
+paypak	card_brand:paypak	card_brand
+karachi	place:karachi	place
+khi	place:karachi	place
+کراچی	place:karachi	place
+lahore	place:lahore	place
+lhr	place:lahore	place
+لاہور	place:lahore	place
+islamabad	place:islamabad	place
+isb	place:islamabad	place
+اسلام آباد	place:islamabad	place
+rawalpindi	place:rawalpindi	place
+pindi	place:rawalpindi	place
+راولپنڈی	place:rawalpindi	place
+faisalabad	place:faisalabad	place
+multan	place:multan	place
+peshawar	place:peshawar	place
+quetta	place:quetta	place
+hyderabad	place:hyderabad_pk	place
+sialkot	place:sialkot	place
+gujranwala	place:gujranwala	place
+gulshan e iqbal	place:gulshan_e_iqbal	place
+clifton	place:clifton_karachi	place
