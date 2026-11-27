@@ -1,4 +1,4 @@
-﻿"""Request-scoped PII masking (UC-02, ADR-0012)."""
+"""Request-scoped PII masking (UC-02, ADR-0012)."""
 
 from __future__ import annotations
 

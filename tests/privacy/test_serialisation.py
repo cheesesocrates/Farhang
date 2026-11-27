@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 from conftest import CANARIES
 from farhang.ingest import prepare
