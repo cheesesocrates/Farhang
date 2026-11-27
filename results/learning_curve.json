@@ -1,25 +1,25 @@
 {
   "data_sources": {
-    "synthetic": 850
+    "synthetic": 960
   },
-  "dev_size": 125,
-  "model": "embed",
+  "dev_size": 144,
+  "model": "tfidf",
   "note": "dev split drawn from the same (mostly synthetic) pool; not a benchmark number",
   "points": [
     {
-      "dev_accuracy": 0.68,
-      "dev_macro_f1": 0.5449,
+      "dev_accuracy": 0.7847,
+      "dev_macro_f1": 0.7747,
       "train_examples": 250
     },
     {
-      "dev_accuracy": 0.856,
-      "dev_macro_f1": 0.8028,
+      "dev_accuracy": 0.8403,
+      "dev_macro_f1": 0.8293,
       "train_examples": 500
     },
     {
-      "dev_accuracy": 0.864,
-      "dev_macro_f1": 0.84,
-      "train_examples": 725
+      "dev_accuracy": 0.8889,
+      "dev_macro_f1": 0.874,
+      "train_examples": 816
     }
   ]
 }
