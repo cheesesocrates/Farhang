@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "concepts.yaml",
+  "type": "object",
+  "required": [
+    "version",
+    "concepts",
+    "fraud_concepts",
+    "fraud_pairs",
+    "high_concepts"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "concepts": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "gloss_en",
+          "gloss_ur"
+        ],
+        "properties": {
+          "gloss_en": {
+            "type": "string"
+          },
+          "gloss_ur": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fraud_concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fraud_pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2
+      }
+    },
+    "high_concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

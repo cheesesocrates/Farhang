@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "router.yaml",
+  "type": "object",
+  "required": [
+    "version",
+    "tau",
+    "target_precision",
+    "max_payload_chars",
+    "llm_system_prompt_id"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "tau": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "target_precision": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "max_payload_chars": {
+      "type": "integer",
+      "minimum": 100
+    },
+    "llm_system_prompt_id": {
+      "type": "string"
+    }
+  }
+}

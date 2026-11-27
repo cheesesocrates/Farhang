@@ -1,0 +1,13 @@
+pydantic>=2.7,<3
+pyyaml
+fastapi
+uvicorn[standard]
+httpx
+numpy
+scikit-learn
+sklearn-crfsuite
+networkx
+gensim
+sentence-transformers
+# CUDA build optional; install the platform-appropriate torch wheel.
+torch
