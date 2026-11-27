@@ -1,0 +1,51 @@
+{
+  "current_alpha": 0.3,
+  "note": "dev split of synthetic data; re-run on human dev data before adopting",
+  "proposed_alpha": 0.3,
+  "sweep": [
+    {
+      "alpha": 0.0,
+      "dev_accuracy": 0.8681
+    },
+    {
+      "alpha": 0.1,
+      "dev_accuracy": 0.875
+    },
+    {
+      "alpha": 0.2,
+      "dev_accuracy": 0.875
+    },
+    {
+      "alpha": 0.3,
+      "dev_accuracy": 0.8958
+    },
+    {
+      "alpha": 0.4,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 0.5,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 0.6,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 0.7,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 0.8,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 0.9,
+      "dev_accuracy": 0.8889
+    },
+    {
+      "alpha": 1.0,
+      "dev_accuracy": 0.8889
+    }
+  ]
+}
