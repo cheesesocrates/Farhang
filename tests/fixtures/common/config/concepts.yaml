@@ -1,0 +1,13 @@
+version: "1.0"
+concepts:
+  MONEY: {gloss_en: "money", gloss_ur: "paise"}
+  DEBITED: {gloss_en: "money deducted", gloss_ur: "paise kat gaye"}
+  NOT_RECEIVED: {gloss_en: "not received", gloss_ur: "nahi mila"}
+  CARD: {gloss_en: "card", gloss_ur: "card"}
+  LOST: {gloss_en: "lost", gloss_ur: "gum"}
+  OTP: {gloss_en: "one-time password", gloss_ur: "otp"}
+  ASKED_BY_CALLER: {gloss_en: "credentials asked by caller", gloss_ur: "mang raha"}
+  FRAUD_SIGNAL: {gloss_en: "fraud", gloss_ur: "dhoka"}
+fraud_concepts: [FRAUD_SIGNAL]
+fraud_pairs: [[OTP, ASKED_BY_CALLER]]
+high_concepts: [LOST]
