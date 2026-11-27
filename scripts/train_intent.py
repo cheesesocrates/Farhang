@@ -232,8 +232,29 @@ def main() -> None:
     print("calibration", json.dumps(calib))
 
     handle_ok = {i for i, d in cfg.intents.items() if d.action_template}
-    tau = tau_proposal(after, ydv, handle_ok, cfg.target_precision)
+    # alpha and tau are tuned on the COMBINED score that the router actually sees (ADR-0009/0010)
+    from farhang.intent import predict as full_predict
+    from farhang.types import ModelBundle as _MB
+
+    bundle = _MB(intent_clf=clf, temperature=temp)
+    alpha_rows, best_alpha, best_combined = [], cfg.combine_alpha, None
+    for a in [round(0.1 * i, 1) for i in range(11)]:
+        c2 = cfg.model_copy(update={"combine_alpha": a})
+        res = [full_predict(f, c2, bundle) for f in fdv]
+        acc = sum(r.top.intent == g for r, g in zip(res, ydv)) / len(ydv)
+        alpha_rows.append({"alpha": a, "dev_accuracy": round(acc, 4)})
+        key = (acc, -abs(a - cfg.combine_alpha))
+        if best_combined is None or key > best_combined[0]:
+            best_combined = (key, a, res)
+    assert best_combined is not None
+    _, best_alpha, res = best_combined
+    print("alpha sweep", json.dumps(alpha_rows), "-> best", best_alpha)
+    combined = [{r.top.intent: r.top.confidence} | {x.intent: x.confidence for x in r.alternatives} for r in res]
+    tau = tau_proposal(combined, ydv, handle_ok, cfg.target_precision)
+    tau["alpha_used"] = best_alpha
     print("tau proposal", tau["proposed_tau"], tau["at_proposed"])
+    alpha_prop = {"proposed_alpha": best_alpha, "current_alpha": cfg.combine_alpha, "sweep": alpha_rows,
+                  "note": "dev split of synthetic data; re-run on human dev data before adopting"}
 
     args.out.mkdir(parents=True, exist_ok=True)
     clf.save(args.out / "classifier.pkl")
