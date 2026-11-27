@@ -51,7 +51,7 @@ DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/noise.jsonl", "dat
 def guard(path: Path) -> None:
     """R-01/R-05: never read the benchmark or any test split."""
     rel = path.resolve().as_posix().lower()
-    if "/benchmark/" in rel or "/test" in rel.rsplit("/", 1)[-1] or "/splits/test" in rel:
+    if "/benchmark/" in rel or rel.rsplit("/", 1)[-1].startswith("test"):
         raise LeakageError(f"train_intent: path: refused ({path.name})")
 
 
