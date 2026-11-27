@@ -1,0 +1,154 @@
+paise	MONEY
+paisa	MONEY
+rupaye	MONEY
+rashi	MONEY
+rakam	MONEY
+money	MONEY
+amount	MONEY
+balance	BALANCE
+khate ka balance	BALANCE
+account balance	BALANCE
+kat gaye	DEBITED
+kat gaya	DEBITED
+kat gayi	DEBITED
+kat gaye hain	DEBITED
+kata	DEBITED
+debited	DEBITED
+deducted	DEBITED
+nahi mila	NOT_RECEIVED
+mila nahi	NOT_RECEIVED
+nahi mile	NOT_RECEIVED
+mile nahi	NOT_RECEIVED
+nahi mili	NOT_RECEIVED
+prapt nahi hua	NOT_RECEIVED
+nahi pahuche	NOT_RECEIVED
+not received	NOT_RECEIVED
+transfer	TRANSFER
+bheja	TRANSFER
+bhejna	TRANSFER
+bhej do	TRANSFER
+transfer karna	TRANSFER
+send	TRANSFER
+galat account	WRONG_RECIPIENT
+galat khate	WRONG_RECIPIENT
+galat number	WRONG_RECIPIENT
+galat account mein bheja	WRONG_RECIPIENT
+wrong recipient	WRONG_RECIPIENT
+wrong beneficiary	WRONG_RECIPIENT
+refund	REFUND
+paise wapas	REFUND
+rashi wapas	REFUND
+wapas chahiye	REFUND
+reversal	REFUND
+card	CARD
+cards	CARD
+debit card	CARD
+credit card	CARD
+kho gaya	LOST
+khoya	LOST
+gum	LOST
+chori	LOST
+lost	LOST
+stolen	LOST
+block	BLOCK
+block kar do	BLOCK
+band kar do	BLOCK
+band karo	BLOCK
+freeze	BLOCK
+account	ACCOUNT
+khata	ACCOUNT
+khate	ACCOUNT
+account band hai	FROZEN
+khata band hai	FROZEN
+account frozen	FROZEN
+account blocked	FROZEN
+freeze ho gaya	FROZEN
+pin	PIN
+pin code	PIN
+activate	ACTIVATE
+activation	ACTIVATE
+chalu karo	ACTIVATE
+shuru karo	ACTIVATE
+otp	OTP
+one time password	OTP
+verification code	OTP
+nahi aa raha	NOT_ARRIVING
+nahi aa rahi	NOT_ARRIVING
+nahi aaya	NOT_ARRIVING
+nahi aayi	NOT_ARRIVING
+aa nahi raha	NOT_ARRIVING
+not arriving	NOT_ARRIVING
+login	LOGIN
+log in	LOGIN
+sign in	LOGIN
+app	APP
+application	APP
+mobile app	APP
+bill	BILL
+bijli bill	BILL
+pani bill	BILL
+gas bill	BILL
+pending	PENDING
+ruka hua	PENDING
+atka hua	PENDING
+atki hui	PENDING
+fee	FEE
+fees	FEE
+charge	FEE
+charges	FEE
+kyun	WHY
+kis liye	WHY
+why	WHY
+statement	STATEMENT
+account statement	STATEMENT
+transaction history	STATEMENT
+shikayat	COMPLAINT
+complaint	COMPLAINT
+shikayat ki sthiti	COMPLAINT,STATUS
+status	STATUS
+sthiti	STATUS
+kya hua	STATUS
+agent	HUMAN
+human	HUMAN
+insaan	HUMAN
+customer executive	HUMAN
+baat	TALK
+baat karna	TALK
+sampark karo	TALK
+talk	TALK
+fraud	FRAUD_SIGNAL
+scam	FRAUD_SIGNAL
+dhokha	FRAUD_SIGNAL
+thagi	FRAUD_SIGNAL
+farzi call	FRAUD_SIGNAL
+nakli bankwala	FRAUD_SIGNAL
+bank se bol raha	CALLER_CLAIMS_BANK
+bank se bol rahi	CALLER_CLAIMS_BANK
+bank se hoon	CALLER_CLAIMS_BANK
+bank ka adhikari	CALLER_CLAIMS_BANK
+bankwala bola	CALLER_CLAIMS_BANK
+caller claims bank	CALLER_CLAIMS_BANK
+maang raha	ASKED_BY_CALLER
+maang rahi	ASKED_BY_CALLER
+maanga	ASKED_BY_CALLER
+maangi	ASKED_BY_CALLER
+poochha	ASKED_BY_CALLER
+batane ko kaha	ASKED_BY_CALLER
+otp maang raha	OTP,ASKED_BY_CALLER
+otp maanga	OTP,ASKED_BY_CALLER
+pin maanga	PIN,ASKED_BY_CALLER
+asked for otp	OTP,ASKED_BY_CALLER
+asked for pin	PIN,ASKED_BY_CALLER
+maine nahi kiya	UNAUTHORIZED
+maine yeh nahi kiya	UNAUTHORIZED
+maine transaction nahi kiya	UNAUTHORIZED,TRANSACTION
+maine bhugtan nahi kiya	UNAUTHORIZED,TRANSACTION
+meri anumati nahi	UNAUTHORIZED
+unauthorized	UNAUTHORIZED
+unauthorised	UNAUTHORIZED
+transaction	TRANSACTION
+transactions	TRANSACTION
+len den	TRANSACTION
+lenden	TRANSACTION
+bhugtan	TRANSACTION
+payment	TRANSACTION
