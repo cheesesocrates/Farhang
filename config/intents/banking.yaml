@@ -1,6 +1,6 @@
 version: "1.0"
 domain: banking
-combine: {alpha: 0.6}
+combine: {alpha: 0.3}  # provisional: results/tuning/alpha-proposal.json (synthetic dev); re-tune on human dev
 intents:
   # Balance lookup does not require money movement or an account issue.
   balance_inquiry:
