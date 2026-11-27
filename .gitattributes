@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.png binary
+*.jpg binary
+*.pkl binary
+*.bin binary
+*.safetensors binary
+*.excalidraw text eol=lf

@@ -1,0 +1,374 @@
+{
+  "config": {
+    "train": "data/lid/raw/LID_train.csv",
+    "test": "data/lid/raw/LID_test.csv",
+    "out_dir": "data/lid/splits",
+    "seed": 13,
+    "valid_fraction": 0.1
+  },
+  "filtering": {
+    "train_file": {
+      "path": "data/lid/raw/LID_train.csv",
+      "steps": [
+        {
+          "step": "rows",
+          "remaining": 30487
+        },
+        {
+          "step": "unparseable_tags",
+          "dropped": 0,
+          "remaining": 30487
+        },
+        {
+          "step": "token_list_mismatch",
+          "dropped": 413,
+          "remaining": 30074
+        },
+        {
+          "step": "empty_annotation",
+          "dropped": 0,
+          "remaining": 30074
+        },
+        {
+          "step": "unknown_tag",
+          "dropped": 0,
+          "remaining": 30074
+        },
+        {
+          "step": "not_latin_script",
+          "dropped": 22084,
+          "remaining": 7990
+        },
+        {
+          "step": "text_in_test_file",
+          "dropped": 584,
+          "remaining": 7406
+        },
+        {
+          "step": "duplicate_text",
+          "dropped": 1,
+          "remaining": 7405
+        },
+        {
+          "step": "no_tokens_left",
+          "dropped": 0,
+          "remaining": 7405
+        },
+        {
+          "step": "no_ur_or_en_token",
+          "dropped": 40,
+          "remaining": 7365
+        },
+        {
+          "step": "token_sequence_in_test",
+          "dropped": 27,
+          "remaining": 7338
+        },
+        {
+          "step": "duplicate_token_sequence",
+          "dropped": 71,
+          "remaining": 7267
+        }
+      ],
+      "tokens": {
+        "without_majority": 1886,
+        "raw_tokens_in": 111950,
+        "without_word_dropped": 12243,
+        "split_into_pieces": 1353,
+        "with_non_ascii": 173,
+        "words_out": 101344,
+        "dropped_by_label": {
+          "UR": 0,
+          "EN": 1,
+          "OTH": 12242,
+          "IGN": 0
+        }
+      },
+      "unknown_tag_values": {}
+    },
+    "test_file": {
+      "path": "data/lid/raw/LID_test.csv",
+      "steps": [
+        {
+          "step": "rows",
+          "remaining": 5000
+        },
+        {
+          "step": "unparseable_tags",
+          "dropped": 0,
+          "remaining": 5000
+        },
+        {
+          "step": "token_list_mismatch",
+          "dropped": 56,
+          "remaining": 4944
+        },
+        {
+          "step": "empty_annotation",
+          "dropped": 0,
+          "remaining": 4944
+        },
+        {
+          "step": "unknown_tag",
+          "dropped": 0,
+          "remaining": 4944
+        },
+        {
+          "step": "not_latin_script",
+          "dropped": 4194,
+          "remaining": 750
+        },
+        {
+          "step": "no_tokens_left",
+          "dropped": 0,
+          "remaining": 750
+        },
+        {
+          "step": "no_ur_or_en_token",
+          "dropped": 0,
+          "remaining": 750
+        }
+      ],
+      "tokens": {
+        "without_majority": 294,
+        "raw_tokens_in": 17134,
+        "without_word_dropped": 1819,
+        "split_into_pieces": 122,
+        "with_non_ascii": 18,
+        "words_out": 15459,
+        "dropped_by_label": {
+          "UR": 0,
+          "EN": 0,
+          "OTH": 1819,
+          "IGN": 0
+        }
+      },
+      "unknown_tag_values": {},
+      "notes": {
+        "duplicate_token_sequences_kept": 4
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "sentences": 6540,
+      "tokens": 89364,
+      "labels": {
+        "UR": 57363,
+        "EN": 19527,
+        "OTH": 11185,
+        "IGN": 1289
+      },
+      "code_mixed_sentences": 4159,
+      "sentences_with_ignored": 892,
+      "median_length": 12.0,
+      "max_length": 64
+    },
+    "valid": {
+      "sentences": 727,
+      "tokens": 10022,
+      "labels": {
+        "UR": 6419,
+        "EN": 2161,
+        "OTH": 1268,
+        "IGN": 174
+      },
+      "code_mixed_sentences": 459,
+      "sentences_with_ignored": 109,
+      "median_length": 12.0,
+      "max_length": 52
+    },
+    "test": {
+      "sentences": 750,
+      "tokens": 15459,
+      "labels": {
+        "UR": 9921,
+        "EN": 3541,
+        "OTH": 1745,
+        "IGN": 252
+      },
+      "code_mixed_sentences": 750,
+      "sentences_with_ignored": 174,
+      "median_length": 20.0,
+      "max_length": 76
+    }
+  },
+  "ambiguous_forms": {
+    "train": {
+      "main": {
+        "UR": 153,
+        "EN": 2,
+        "OTH": 1,
+        "IGN": 3
+      },
+      "band": {
+        "UR": 18,
+        "EN": 6,
+        "OTH": 0,
+        "IGN": 19
+      },
+      "is": {
+        "UR": 50,
+        "EN": 202,
+        "OTH": 0,
+        "IGN": 35
+      },
+      "to": {
+        "UR": 568,
+        "EN": 265,
+        "OTH": 2,
+        "IGN": 258
+      },
+      "do": {
+        "UR": 101,
+        "EN": 30,
+        "OTH": 0,
+        "IGN": 34
+      },
+      "he": {
+        "UR": 79,
+        "EN": 34,
+        "OTH": 0,
+        "IGN": 69
+      },
+      "bar": {
+        "UR": 32,
+        "EN": 2,
+        "OTH": 0,
+        "IGN": 16
+      }
+    },
+    "valid": {
+      "main": {
+        "UR": 26,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 1
+      },
+      "band": {
+        "UR": 1,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 6
+      },
+      "is": {
+        "UR": 11,
+        "EN": 32,
+        "OTH": 0,
+        "IGN": 6
+      },
+      "to": {
+        "UR": 73,
+        "EN": 25,
+        "OTH": 0,
+        "IGN": 30
+      },
+      "do": {
+        "UR": 11,
+        "EN": 4,
+        "OTH": 0,
+        "IGN": 1
+      },
+      "he": {
+        "UR": 5,
+        "EN": 2,
+        "OTH": 0,
+        "IGN": 14
+      },
+      "bar": {
+        "UR": 0,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 2
+      }
+    },
+    "test": {
+      "main": {
+        "UR": 32,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 1
+      },
+      "band": {
+        "UR": 2,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 4
+      },
+      "is": {
+        "UR": 11,
+        "EN": 36,
+        "OTH": 0,
+        "IGN": 8
+      },
+      "to": {
+        "UR": 83,
+        "EN": 41,
+        "OTH": 0,
+        "IGN": 47
+      },
+      "do": {
+        "UR": 13,
+        "EN": 5,
+        "OTH": 0,
+        "IGN": 13
+      },
+      "he": {
+        "UR": 11,
+        "EN": 10,
+        "OTH": 0,
+        "IGN": 21
+      },
+      "bar": {
+        "UR": 6,
+        "EN": 0,
+        "OTH": 0,
+        "IGN": 1
+      }
+    }
+  },
+  "subsets": {
+    "train_1000": {
+      "sentences": 1000,
+      "tokens": 13794,
+      "labels": {
+        "UR": 8904,
+        "EN": 2995,
+        "OTH": 1709,
+        "IGN": 186
+      },
+      "code_mixed_sentences": 642,
+      "sentences_with_ignored": 141,
+      "median_length": 12.0,
+      "max_length": 54
+    },
+    "train_2000": {
+      "sentences": 2000,
+      "tokens": 27668,
+      "labels": {
+        "UR": 17999,
+        "EN": 5866,
+        "OTH": 3405,
+        "IGN": 398
+      },
+      "code_mixed_sentences": 1281,
+      "sentences_with_ignored": 280,
+      "median_length": 12.0,
+      "max_length": 55
+    },
+    "train_5000": {
+      "sentences": 5000,
+      "tokens": 68324,
+      "labels": {
+        "UR": 43776,
+        "EN": 15034,
+        "OTH": 8553,
+        "IGN": 961
+      },
+      "code_mixed_sentences": 3163,
+      "sentences_with_ignored": 665,
+      "median_length": 12.0,
+      "max_length": 64
+    }
+  }
+}

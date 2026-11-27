@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime state (overlays, labels, insights): never committed
+state/*
+!state/CONTRACT.md
+
+# Data that must not be committed (privacy)
+data/human/raw/
+
+# Large model artifacts (fetched at build time; small CRF models may be committed explicitly)
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.onnx
+
+# Large built graphs (commit only if <= 5 MB, by explicit add)
+packs/*/build/*.large.json
+
+# Worktrees created next to the repo are outside it, but guard anyway
+farhang-wt/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Tool-local settings
+.claude/settings.local.json
+.commandcode/

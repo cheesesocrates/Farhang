@@ -1,0 +1,57 @@
+#!/bin/sh
+# Farhang commit-msg hook. Enforces AGENTS.md section 6 and docs/05-agents/git-and-commit-policy.md.
+#  - No Co-Authored-By, Signed-off-by, or any AI/tool attribution in the message.
+#  - Only "Refs:" may appear as a trailer.
+#  - Author and committer must equal the configured user.name / user.email.
+# Enable once (owner): git config core.hooksPath .githooks
+
+msg_file="$1"
+fail=0
+
+# Ignore comment lines git adds to the editor template.
+body=$(grep -v '^#' "$msg_file")
+
+reject() {
+  echo "commit-msg: rejected: $1" >&2
+  fail=1
+}
+
+has() {
+  printf '%s\n' "$body" | grep -Eiq "$1"
+}
+
+has '^[[:space:]]*co-authored-by[[:space:]]*:'  && reject 'Co-Authored-By trailers are not allowed (AGENTS.md section 6).'
+has '^[[:space:]]*signed-off-by[[:space:]]*:'   && reject 'Signed-off-by trailers are not allowed.'
+has 'generated (with|by|using)'                  && reject '"Generated with/by" attribution is not allowed.'
+has '(assisted|written|authored|created|made|produced|drafted)[[:space:]]+(with|by|using)[[:space:]]+.*(claude|chatgpt|gpt|codex|copilot|cursor|gemini|llm|ai\b|agent)' \
+                                                 && reject 'AI/tool attribution is not allowed.'
+has 'claude[[:space:]]+code|claude\.com|anthropic\.com|noreply@'  && reject 'Tool links or bot e-mail addresses are not allowed.'
+has "$(printf '\360\237\244\226')"               && reject 'Robot emoji attribution is not allowed.'
+
+# Trailer check: only when the message has more than one paragraph, inspect the last one.
+paras=$(printf '%s\n' "$body" | awk 'BEGIN{RS=""} END{print NR}')
+if [ "${paras:-1}" -gt 1 ]; then
+  last=$(printf '%s\n' "$body" | awk 'BEGIN{RS=""} {p=$0} END{print p}')
+  bad=$(printf '%s\n' "$last" | grep -E '^[A-Za-z][A-Za-z-]*:[[:space:]]' | grep -Ev '^Refs:[[:space:]]' || true)
+  # Treat as trailers only if every line of the last paragraph looks like "Key: value".
+  total=$(printf '%s\n' "$last" | grep -c .)
+  keyed=$(printf '%s\n' "$last" | grep -Ec '^[A-Za-z][A-Za-z-]*:[[:space:]]')
+  if [ -n "$bad" ] && [ "$total" -eq "$keyed" ]; then
+    reject "only the 'Refs:' trailer is allowed. Found: $(printf '%s' "$bad" | head -n 1)"
+  fi
+fi
+
+# Identity check: what git will record must equal the configured identity.
+cfg_name=$(git config user.name)
+cfg_email=$(git config user.email)
+if [ -z "$cfg_name" ] || [ -z "$cfg_email" ]; then
+  reject 'git user.name/user.email are not configured. Ask the repository owner; never set them yourself.'
+else
+  expected="$cfg_name <$cfg_email>"
+  author=$(git var GIT_AUTHOR_IDENT | sed 's/ [0-9][0-9]* [-+][0-9][0-9]*$//')
+  committer=$(git var GIT_COMMITTER_IDENT | sed 's/ [0-9][0-9]* [-+][0-9][0-9]*$//')
+  [ "$author" = "$expected" ]    || reject "author '$author' differs from configured '$expected'."
+  [ "$committer" = "$expected" ] || reject "committer '$committer' differs from configured '$expected'."
+fi
+
+exit $fail
