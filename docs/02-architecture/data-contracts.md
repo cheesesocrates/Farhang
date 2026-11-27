@@ -1,4 +1,6 @@
-# Data Contracts (v1.0)
+# Data Contracts (v1.1)
+
+> **v1.1 (2026-11-28, Integrator):** `UnderstandResult.token_spans: tuple[tuple[int,int], ...] = ()` added (original-text offsets per token, needed by the API `span` field); `ReviewQueue.dismiss()/set_status()` and `insights.load_records(path)` added; `Pack.laughter_patterns` (optional) and WP-00 definitions of `RuntimePaths`, `NumberRules`, `ModelBundle` documented in `farhang/types.py`. All additions are backward compatible.
 
 > **The most important document for parallel work.** Every stage WP implements exactly these types and signatures. WP-00 transcribes this file into `farhang/types.py` (and the stub modules) **before** any stage WP starts. Changes need a change request to the Integrator and bump `CONTRACT_VERSION`.
 
@@ -14,7 +16,7 @@ Conventions:
 ## 1. Enumerations
 
 ```python
-CONTRACT_VERSION = "1.0"
+CONTRACT_VERSION = "1.1"
 
 Lid       = Literal["UR", "EN", "OTH"]
 GoldLid   = Literal["UR", "EN", "OTH", "IGN"]           # benchmark only

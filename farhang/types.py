@@ -18,7 +18,7 @@ from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "1.0"
+CONTRACT_VERSION = "1.1"
 
 Lid = Literal["UR", "EN", "OTH"]
 GoldLid = Literal["UR", "EN", "OTH", "IGN"]
@@ -225,6 +225,7 @@ class UnderstandResult(BaseModel):
     timing_ms: StageTimings
     explanation: tuple[ExplanationStep, ...] | None = None
     review_flags: tuple[Literal["low_confidence", "unknown_variant"], ...] = ()
+    token_spans: tuple[tuple[int, int], ...] = ()  # v1.1: (start, end) in original text, one per token
 
 
 class OverlayEdge(BaseModel):
