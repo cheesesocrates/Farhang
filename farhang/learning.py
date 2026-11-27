@@ -44,6 +44,19 @@ class ReviewQueue:
         with self._lock:
             return self._items.get(message_id)
 
+    def set_status(self, message_id: str, status: str) -> ReviewItem | None:
+        """Mark an item resolved/dismissed (v1.1). Returns the updated item, None if unknown."""
+        with self._lock:
+            item = self._items.get(message_id)
+            if item is None:
+                return None
+            item = item.model_copy(update={"status": status})
+            self._items[message_id] = item
+            return item
+
+    def dismiss(self, message_id: str) -> ReviewItem | None:
+        return self.set_status(message_id, "dismissed")
+
 
 def apply_feedback(fb: Feedback, queue: ReviewQueue, packs: Mapping[str, Pack],
                    cfg: AppConfig) -> list[OverlayEdge]:

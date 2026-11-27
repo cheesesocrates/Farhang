@@ -9,7 +9,7 @@ from farhang.types import CONTRACT_VERSION, LidTag, PrivacyResult, RouteDecision
 
 
 def test_version():
-    assert CONTRACT_VERSION == "1.0"
+    assert CONTRACT_VERSION == "1.1"
 
 
 def test_vault_never_serialised():
