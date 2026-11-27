@@ -1,0 +1,119 @@
+paise	MONEY
+paisa	MONEY
+raqam	MONEY
+balance	BALANCE
+baqaya	BALANCE
+account balance	BALANCE
+kat gaye	DEBITED
+kat gaya	DEBITED
+paise kate	DEBITED
+deducted	DEBITED
+nahi mila	NOT_RECEIVED
+mila nahi	NOT_RECEIVED
+nahi mile	NOT_RECEIVED
+mile nahi	NOT_RECEIVED
+not received	NOT_RECEIVED
+transfer	TRANSFER
+bheja	TRANSFER
+bheje	TRANSFER
+bhejna	TRANSFER
+galat account	WRONG_RECIPIENT
+galat number	WRONG_RECIPIENT
+wrong recipient	WRONG_RECIPIENT
+paise wapas	REFUND
+wapas chahiye	REFUND
+refund	REFUND
+card	CARD
+debit card	CARD
+credit card	CARD
+gum	LOST
+chori ho gaya	LOST
+lost	LOST
+block	BLOCK
+block kar do	BLOCK
+band kar do	BLOCK
+account	ACCOUNT
+khata	ACCOUNT
+khate	ACCOUNT
+frozen	FROZEN
+band ho gaya	FROZEN
+account block ho gaya	FROZEN
+pin	PIN
+pin code	PIN
+card pin	PIN
+activate	ACTIVATE
+chalu karna	ACTIVATE
+shuru karna	ACTIVATE
+otp	OTP
+one time password	OTP
+verification code	OTP
+nahi aa raha	NOT_ARRIVING
+aa nahi raha	NOT_ARRIVING
+nahi aaya	NOT_ARRIVING
+login	LOGIN
+sign in	LOGIN
+login nahi ho raha	LOGIN
+app	APP
+mobile app	APP
+banking app	APP
+bill	BILL
+bijli ka bill	BILL
+gas ka bill	BILL
+pending	PENDING
+ruka hua	PENDING
+atka hua	PENDING
+fee	FEE
+charge	FEE
+charges	FEE
+kyun	WHY
+kis wajah se	WHY
+why	WHY
+statement	STATEMENT
+account statement	STATEMENT
+transaction history	STATEMENT
+complaint	COMPLAINT
+shikayat	COMPLAINT
+complaint karna	COMPLAINT
+status	STATUS
+kya bana	STATUS
+status kya hai	STATUS
+human	HUMAN
+agent	HUMAN
+insaan	HUMAN
+baat	TALK
+baat karna	TALK
+baat karni hai	TALK
+fraud	FRAUD_SIGNAL
+scam	FRAUD_SIGNAL
+dhoka	FRAUD_SIGNAL
+fareb	FRAUD_SIGNAL
+jaali call	FRAUD_SIGNAL
+nakli call	FRAUD_SIGNAL
+bank se bol raha	CALLER_CLAIMS_BANK
+bank se bol raha tha	CALLER_CLAIMS_BANK
+bank se hoon	CALLER_CLAIMS_BANK
+bank ka agent hoon	CALLER_CLAIMS_BANK
+bank ka banda hoon	CALLER_CLAIMS_BANK
+otp mang raha	OTP,ASKED_BY_CALLER
+otp manga	OTP,ASKED_BY_CALLER
+otp poocha	OTP,ASKED_BY_CALLER
+otp batao	OTP,ASKED_BY_CALLER
+pin mang raha	PIN,ASKED_BY_CALLER
+pin manga	PIN,ASKED_BY_CALLER
+pin poocha	PIN,ASKED_BY_CALLER
+pin batao	PIN,ASKED_BY_CALLER
+code manga	ASKED_BY_CALLER
+code poocha	ASKED_BY_CALLER
+password manga	ASKED_BY_CALLER
+maloomat mangi	ASKED_BY_CALLER
+details mangi	ASKED_BY_CALLER
+maine nahi kiya	UNAUTHORIZED
+maine nahi ki	UNAUTHORIZED
+maine nahi bheja	UNAUTHORIZED
+maine nahi karwaya	UNAUTHORIZED
+meri ijazat ke baghair	UNAUTHORIZED
+unauthorized	UNAUTHORIZED
+unauthorised	UNAUTHORIZED
+transaction	TRANSACTION
+len den	TRANSACTION
+payment	TRANSACTION

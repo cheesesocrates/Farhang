@@ -1,0 +1,48 @@
+# Urdu main (I) / English main
+main
+# Urdu mein (in) / English me
+me
+# Urdu se (from) / other-language or name fragment
+se
+# Urdu ke (of) / name fragment
+ke
+# Urdu ki (of/did) / name fragment
+ki
+# Urdu ko (to) / name fragment
+ko
+# Urdu par (on) / English par
+par
+# Urdu par abbreviation / English public relations
+pr
+# Urdu to (then) / English to
+to
+# Urdu is (this) / English is
+is
+# Urdu hi (emphasis) / English greeting
+hi
+# Urdu ho (be) / English interjection
+ho
+# Urdu na (not/emphasis) / name fragment
+na
+# Urdu kar (do) / name or English car spelling
+kar
+# Urdu kiya (did) / spelling of kya (what)
+kiya
+# Urdu kaar / name or car spelling
+kaar
+# Urdu pe (on) / English letter name
+pe
+# Urdu pe (on) / English pay
+pay
+# Urdu hai (is) / English he
+he
+# Urdu hum (we) / English hum
+hum
+# Urdu do (two/give) / English do
+do
+# Urdu no (nine) / English no
+no
+# Urdu bar (time) / English bar
+bar
+# Urdu band (closed) / English band
+band
