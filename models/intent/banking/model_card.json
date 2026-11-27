@@ -1,13 +1,18 @@
 {
   "calibration": {
-    "dev_ece_after": 0.0645,
-    "dev_ece_before": 0.2725,
-    "dev_nll_after": 0.3677,
-    "dev_nll_before": 0.6803,
+    "dev_ece_after": 0.1068,
+    "dev_ece_before": 0.2589,
+    "dev_nll_after": 0.4374,
+    "dev_nll_before": 0.6898,
     "dev_size": 125,
     "temperature": 0.45
   },
   "candidates": {
+    "embed": {
+      "accuracy": 0.864,
+      "macro_f1": 0.84,
+      "train_secs": 18.2
+    },
     "tfidf": {
       "accuracy": 0.864,
       "macro_f1": 0.7929,
@@ -27,18 +32,24 @@
   },
   "dev_metrics": {
     "accuracy": 0.864,
-    "macro_f1": 0.7929,
-    "train_secs": 0.4
+    "macro_f1": 0.84,
+    "train_secs": 18.2
   },
   "dev_size": 125,
   "domain": "banking",
-  "external_models": [],
+  "external_models": [
+    {
+      "licence": "Apache-2.0",
+      "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "version": "hf-hub"
+    }
+  ],
   "featurised_with": "ur-roman-en@0.0",
-  "git_sha": "689abd9ed6ed8993002d2dc2e0eeb39aa6036d09",
-  "name": "intent-tfidf",
+  "git_sha": "05500f4541079c9da2e3204c6da14e2211c35636",
+  "name": "intent-embed",
   "seed": 13,
-  "sha256": "80a32bcb6fc993cb4800df1ee4a456c6b979b6aba0814d6ec1f4d66ddabb3730",
-  "size_bytes": 893067,
+  "sha256": "4cc041c40e5018c170e555a55b2fa03d60b93c66e82edd46a54d0fb5e0106154",
+  "size_bytes": 27621,
   "train_size": 725,
-  "trained_at": "2026-11-28T02:35:50+05:00"
+  "trained_at": "2026-11-28T02:45:13+05:00"
 }
