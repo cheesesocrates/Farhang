@@ -105,6 +105,7 @@ class Pipeline:
             lid_tags=tuple(tags), entities=tuple(ents), concepts=tuple(hits), intent=ires,
             route=decision, timing_ms=StageTimings(**{k: round(v, 3) for k, v in ms.items()}),
             review_flags=tuple(flags),  # type: ignore[arg-type]
+            token_spans=tuple((t.start, t.end) for t in tokens),
         )
         if explain:
             result = result.model_copy(update={"explanation": tuple(queries.path_for(result, self.cfg))})

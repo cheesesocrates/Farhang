@@ -81,3 +81,10 @@ def test_ingest_offsets():
     assert p.offset_map[-1] == len(s)
     assert p.text.startswith("\u00e9")
     assert p.offset_map[1] == 2  # char after composed é maps to original index 2
+
+
+def test_token_spans_v1_1(pipeline):
+    text = "card gum ho gya"
+    r = pipeline.understand(text, "xx-mini")
+    assert len(r.token_spans) == len(r.tokens)
+    assert [text[a:b] for a, b in r.token_spans] == [t.text for t in r.tokens]
