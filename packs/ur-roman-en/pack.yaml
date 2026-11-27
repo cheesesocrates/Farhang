@@ -10,7 +10,7 @@ thresholds: {edge_threshold: 0.70, split_threshold: 0.55, attach_threshold: 0.75
 weights: [0.30, 0.30, 0.25, 0.15]
 lid:
   model: crf
-  model_path: models/lid/hi-roman-en/crf.pkl  # transferred from the Hinglish CRF until Urdish LID labels exist (WP-D5)
+  model_path: models/lid/ur-roman-en/crf.pkl  # CRF trained on COMI-LINGUA + Urdish lid_train (WP-E4)
   laughter: ['(ha){2,}h?', '(he){2,}', 'lol+', 'lmao+', 'xd+']
 slang_map: {plz: please, pls: please, msg: message, acc: account, 'a/c': account, thx: thanks, u: you}
 corpus:
