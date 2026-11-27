@@ -34,7 +34,22 @@ SEED = 13
 PKT = timezone(timedelta(hours=5))
 
 
-def read_split(path: Path) -> list[tuple[list[str], list[str]]]:
+def read_split(path: Path | str) -> list[tuple[list[str], list[str]]]:
+    """CSV (sentence_id,token,token_index,label) or JSONL ({tokens, lid}); optional "@a:b" slice."""
+    spec = str(path)
+    lo = hi = None
+    if "@" in spec:
+        spec, rng = spec.rsplit("@", 1)
+        a, b = rng.split(":")
+        lo, hi = (int(a) if a else None), (int(b) if b else None)
+    path = Path(spec)
+    if path.suffix == ".jsonl":
+        rows = [json.loads(x) for x in path.read_text(encoding="utf-8-sig").splitlines() if x.strip()]
+        return [(r["tokens"], r["lid"]) for r in rows][lo:hi]
+    return _read_csv(path)[lo:hi]
+
+
+def _read_csv(path: Path) -> list[tuple[list[str], list[str]]]:
     sents: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
     order: list[str] = []
     with path.open(encoding="utf-8", newline="") as fh:
@@ -102,9 +117,9 @@ def git_sha() -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", required=True)
-    ap.add_argument("--train", type=Path, required=True)
-    ap.add_argument("--dev", type=Path, required=True)
-    ap.add_argument("--test", type=Path)
+    ap.add_argument("--train", nargs="+", required=True)
+    ap.add_argument("--dev", nargs="+", required=True)
+    ap.add_argument("--test", nargs="*", default=[])
     ap.add_argument("--ur-lex", type=Path, default=ROOT / "data/lid/stage1_resources/roman_urdu_seed.txt")
     ap.add_argument("--en-lex", type=Path, default=ROOT / "data/lid/stage1_resources/english_seed.txt")
     ap.add_argument("--out", type=Path)
@@ -117,7 +132,8 @@ def main() -> None:
 
     out = args.out or ROOT / "models" / "lid" / args.pack
     lex = Lexicons.from_files(args.ur_lex, args.en_lex)
-    train, dev = read_split(args.train), read_split(args.dev)
+    train = [s for f in args.train for s in read_split(f)]
+    dev = [s for f in args.dev for s in read_split(f)]
     print(f"train sents={len(train)} dev sents={len(dev)} lex ur={len(lex.ur)} en={len(lex.en)}")
 
     grid = [(0.05, 0.01), (0.1, 0.05), (0.25, 0.01), (0.1, 0.1)]
@@ -138,12 +154,12 @@ def main() -> None:
     model_path = out / "crf.pkl"
     tagger.save(model_path)
 
-    test_m = evaluate(tagger, read_split(args.test)) if args.test else None
+    test_m = {f: evaluate(tagger, read_split(f)) for f in args.test} if args.test else None
 
     curve = []
     if args.curve:
         for name in ("train_1000", "train_2000", "train_5000"):
-            p = args.train.parent / f"{name}.csv"
+            p = Path(str(args.train[0]).split("@")[0]).parent / f"{name}.csv"
             if p.exists():
                 sub = read_split(p)
                 m = evaluate(CrfTagger(fit(sub, lex, c1, c2, args.max_iter), lex), dev)
@@ -151,7 +167,7 @@ def main() -> None:
                 print(json.dumps(curve[-1]))
         curve.append({"sentences": len(train), "dev_macro_f1": dev_m["macro_f1"]})
 
-    t_lat = read_split(args.dev)[:200]
+    t_lat = dev[:200]
     t0 = time.perf_counter()
     for toks, _ in t_lat:
         tagger.predict(toks)
@@ -165,8 +181,10 @@ def main() -> None:
         "trained_at": datetime.now(PKT).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "seed": SEED,
-        "data_sources": {"human": 0, "synthetic": 0, "noise": 0} | {args.data_source: n_tokens},
-        "train_files": [str(args.train.relative_to(ROOT)) if args.train.is_relative_to(ROOT) else str(args.train)],
+        "data_sources": {"human": sum(len(t) for f in args.train if not str(f).split("@")[0].endswith(".jsonl") for t, _ in read_split(f)),
+                         "synthetic": sum(len(t) for f in args.train if str(f).split("@")[0].endswith(".jsonl") for t, _ in read_split(f)),
+                         "noise": 0},
+        "train_files": [str(f) for f in args.train], "dev_files": [str(f) for f in args.dev],
         "hyperparameters": {"c1": c1, "c2": c2, "max_iterations": args.max_iter, "search": search},
         "dev_metrics": dev_m,
         "test_metrics": test_m,
