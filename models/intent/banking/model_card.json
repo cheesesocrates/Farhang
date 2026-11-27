@@ -34,11 +34,11 @@
   "domain": "banking",
   "external_models": [],
   "featurised_with": "ur-roman-en@1.0",
-  "git_sha": "73a213b044755b2debf279a952368f6b018ab936",
+  "git_sha": "1831d3eeedf7c28e3406e0e3c0cfe8cffa66a446",
   "name": "intent-tfidf",
   "seed": 13,
   "sha256": "39654c29edf9159f36d1d2a9eaf545ca9bf393712bf138854f2a76610990eed1",
   "size_bytes": 911775,
   "train_size": 816,
-  "trained_at": "2026-11-28T03:35:44+05:00"
+  "trained_at": "2026-11-28T03:38:44+05:00"
 }

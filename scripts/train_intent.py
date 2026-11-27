@@ -277,6 +277,8 @@ def main() -> None:
              "note": "dev split drawn from the same (mostly synthetic) pool; not a benchmark number"},
             indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (ROOT / "results" / "tuning").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results" / "tuning" / "alpha-proposal.json").write_text(
+        json.dumps(alpha_prop, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (ROOT / "results" / "tuning" / "tau-proposal.json").write_text(json.dumps(tau, indent=2, sort_keys=True) + "\n",
                                                                     encoding="utf-8")
 
