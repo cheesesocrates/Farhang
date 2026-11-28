@@ -60,7 +60,7 @@ def test_understand_and_robust_inputs(client):
         assert data["tokens"][0]["span"] == [0, 5]
         assert data["intent"]["id"] == "out_of_scope"
         assert data["explanation"] is None
-        assert data["contract_version"] == "1.1"
+        assert data["contract_version"] == "1.2"
     assert client.post("/v1/understand", json={"text": "x", "domain": "other"}).json()["error"] == "unsupported_domain"
     assert client.post("/v1/understand", json={"text": 42}).json()["error"] == "validation_error"
 
