@@ -1,6 +1,6 @@
 wp: WP-V1
 status: review
-updated_at: 2026-11-28T13:50:00+05:00
+updated_at: 2026-11-28T13:08:23+05:00
 branch: wp/WP-V1-benchmark
 head_commit: e49cef4
 
@@ -47,15 +47,19 @@ head_commit: e49cef4
 
 ## Tests
 - command: `python -m pytest tests/benchmark/build -q`
-- result: `64 passed in 1.15s`
-- full suite: `python -m pytest -q` -> `432 passed in 6.88s`
+- result: `64 passed in 2.07s` (resumed verification; earlier pass `64 passed in 1.15s`)
+- full suite: `python -m pytest -q` -> `432 passed in 29.13s`
 - **Collection caveat (needs the integrator):** pytest's default `norecursedirs`
   contains `build`, so `tests/benchmark/build/` is not collected by the full run — the
-  full count is 432 whether or not this folder exists. The area command above does run
-  all 64. Fix is requested in
+  full count is 432 whether or not this folder exists. Confirmed again on resume:
+  `pytest --collect-only -q` reports 432 while `pytest --collect-only -q tests/benchmark/build`
+  reports 64. The area command does run all 64. Fix is requested in
   `.agents/requests/20261128-1330-WP-V1-pytest-build-dir.md` (WP-00 owns
   `pyproject.toml`). Verify the fix with:
   `python -m pytest --collect-only -q | grep test_build_guards`.
+- `mypy --strict benchmark/build_benchmark.py`: 0 errors in the builder; the same 5
+  pre-existing errors remain in `data/loaders.py`, `farhang/tokenizer.py` and
+  `farhang/privacy.py` (not owned by this WP, R-51).
 - Manual CLI check in scratch space (not committed): build → summary with digests;
   second run → exit 2 with `--force-new-version` hint; referee CLI scored the built
   folder with zero invalid items.

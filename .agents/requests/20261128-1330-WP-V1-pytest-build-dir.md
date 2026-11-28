@@ -4,9 +4,9 @@ owner: WP-00
 blocking: no
 reason: |
   WP-V1's write set is exactly `tests/benchmark/build/` (work-packages.md), but
-  pytest's default `norecursedirs` includes the glob `build`. As a result the 59
+  pytest's default `norecursedirs` includes the glob `build`. As a result the 64
   tests in `tests/benchmark/build/` are collected when that path is passed
-  explicitly (`pytest tests/benchmark/build -q` -> 59 passed) but silently
+  explicitly (`pytest tests/benchmark/build -q` -> 64 passed) but silently
   skipped by the full run (`pytest -q` -> 432 tests both before and after the
   folder was added). A passing WP therefore does not actually run its own tests
   in CI or in the Definition of Done command, which defeats AT-11.1..11.3 in the
@@ -26,7 +26,7 @@ proposal: |
       norecursedirs = ["*.egg", ".*", "_darcs", "node_modules", "venv", "{arch}", "dist"]
 
   Then `pytest -q` collects `tests/benchmark/build/` and the suite count rises by
-  59. Verify with:
+  64. Verify with:
       pytest --collect-only -q | grep test_build_guards
 test: tests/benchmark/build/test_build_guards.py::test_AT_11_1_every_gold_row_is_marked_human
 
