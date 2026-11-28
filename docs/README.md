@@ -26,7 +26,7 @@ Status: **v1.0, 2026-11-28. Phase 1 (design and contracts). No implementation ye
 | 16 | [`02-architecture/lifecycles.md`](02-architecture/lifecycles.md) | Builders | State tables for review items, benchmark, packs, WPs |
 | 17 | [`02-architecture/deployment-view.md`](02-architecture/deployment-view.md) | Product | How it runs |
 | 18 | [`02-architecture/api-specification.md`](02-architecture/api-specification.md) | Product, Models | HTTP contract |
-| 19 | [`03-decisions/`](03-decisions/) | Everyone | ADR-0001 … ADR-0020 |
+| 19 | [`03-decisions/`](03-decisions/) | Everyone | ADR-0001 … ADR-0022 |
 | 20 | [`05-agents/work-packages.md`](05-agents/work-packages.md) | **Every agent** | Parallel lanes, write sets, dependencies |
 | 21 | [`05-agents/parallel-execution-protocol.md`](05-agents/parallel-execution-protocol.md) | Every agent | Claims, worktrees, merge order |
 | 22 | [`05-agents/git-and-commit-policy.md`](05-agents/git-and-commit-policy.md) | Every agent | Full commit rules, hook |
@@ -42,6 +42,11 @@ Documentation is text and tables first. **No use case diagrams. No Mermaid or ot
 ## Folder contracts
 
 Every folder that holds code or data has a `CONTRACT.md`. It states the folder's purpose, its owner, what may and may not go in it, its interfaces and its invariants. **Read it before writing in that folder.**
+
+## Frontends
+
+- `web/`: the no-build UI served by the API inside the container (ADR-0015, WP-P2).
+- `frontend/`: the Astro + GSAP + Three.js showcase and console, hosted on Vercel at https://farhang-rust.vercel.app (ADR-0022, WP-P5). See `frontend/CONTRACT.md`.
 
 ## ID conventions
 

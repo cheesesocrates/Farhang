@@ -1,0 +1,34 @@
+---
+interface Props {
+  page: "home" | "console";
+}
+
+const { page } = Astro.props;
+---
+
+<header class="mast">
+  <a class="brand" href="/" aria-label="Farhang home">
+    <span class="brand-word">Farhang</span>
+    <span class="brand-ur" lang="fa" dir="rtl" aria-hidden="true">فرهنگ</span>
+  </a>
+  {
+    page === "home" ? (
+      <nav class="mast-nav" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#routes">Routes</a>
+        <a href="#packs">Packs</a>
+        <a href="#measured">Measured</a>
+      </nav>
+    ) : (
+      <slot />
+    )
+  }
+  {
+    page === "home" && (
+      <a class="btn btn-ink" href="/console">
+        Open console <span aria-hidden="true">→</span>
+      </a>
+    )
+  }
+</header>
