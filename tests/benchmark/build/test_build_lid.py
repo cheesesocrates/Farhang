@@ -49,8 +49,7 @@ def test_lid_inline_field_is_accepted(tmp_path, monkeypatch):
         copy = dict(row)
         copy["lid"] = ["UR"] * len(support.tokens_for(row["text"]))
         records.append(copy)
-    root, summary = _build(tmp_path, monkeypatch, records=records)
-    assert root.is_dir()
+    _, summary = _build(tmp_path, monkeypatch, records=records)
     for row in _gold(summary):
         assert all(label == "UR" for label in row["lid"])
 

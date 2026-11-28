@@ -36,7 +36,6 @@ def test_AT_11_3_cnic_becomes_placeholder_token(tmp_path, monkeypatch):
     assert "<CNIC_1>" in item["tokens"]
     assert CANARIES["CNIC"] not in item["masked_text"]
     assert not any(re.search(r"\d{5}-?\d{7}-?\d", token) for token in item["tokens"])
-    assert not any(digit.isdigit() for token in item["tokens"] for digit in token if token == CANARIES["CNIC"])
 
 
 def test_AT_11_3_no_canary_survives_in_items(tmp_path, monkeypatch):

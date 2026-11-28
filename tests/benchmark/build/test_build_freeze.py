@@ -1,9 +1,6 @@
 """Freeze protection, CLI behaviour and CLI refusal to overwrite a frozen version."""
 from __future__ import annotations
 
-import json
-import shutil
-
 import pytest
 
 import build_support as support
