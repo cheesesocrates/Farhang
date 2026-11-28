@@ -409,13 +409,11 @@ kbd {
   transition: color 0.3s var(--ease);
 }
 
-.mast-nav a:hover,
 .mast-nav a.is-on {
   color: var(--paper);
 }
 
-.mast-nav a.is-on i,
-.mast-nav a:hover i {
+.mast-nav a.is-on i {
   color: var(--lime);
 }
 

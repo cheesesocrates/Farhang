@@ -65,8 +65,9 @@ export function navTracker(reduced) {
     for (const item of links) {
       item.classList.toggle("is-on", item === link);
     }
+    // overwrite kills the last move, so an old tween can't revive the pill
     if (!link) {
-      gsap.to(blob, { autoAlpha: 0, scale: 0.8, duration: 0.3, ease: "power2.out" });
+      gsap.to(blob, { autoAlpha: 0, scale: 0.8, duration: 0.25, ease: "power2.out", overwrite: true });
       return;
     }
     gsap.to(blob, {
@@ -74,8 +75,9 @@ export function navTracker(reduced) {
       width: link.offsetWidth,
       autoAlpha: 1,
       scale: 1,
-      duration: reduced ? 0 : 0.6,
+      duration: reduced ? 0 : 0.45,
       ease: "expo.out",
+      overwrite: true,
     });
   }
 
