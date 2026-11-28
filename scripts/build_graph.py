@@ -375,7 +375,7 @@ def _write_report(path: Path, report: dict[str, Any]) -> None:
     for entry in report["largest_clusters"]:
         preview = ", ".join(entry["surfaces"][:12])
         lines.append(f"- `{entry['cluster']}` ({entry['size']}): {preview}")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def _verify(graph_path: Path) -> None:
