@@ -2,10 +2,10 @@
 
 - mode: **seed-only**
 - note: farhang.normalise.cluster.build_clusters unavailable; seed-only graph.
-- built_at: 2026-11-28T06:29:43+00:00 UTC
+- built_at: 2026-11-28T06:33:52+00:00 UTC
 - seed: 13
-- git_sha: ae0cccc72341171101202311a2e0ae2fce3da765
-- graph_sha256: `7193bea8f1dc75cbb61068b5e29a657df24e63319cd275e8e55e8ad1e708df5e`
+- git_sha: 96f4a3487ccd6f28d4922390d829fb87f915a6f9
+- graph_sha256: `dd77e7607dafbf18310b2acf3ace668effa521d1e88b1d9cea642cde45415a3a`
 
 ## Counts
 
