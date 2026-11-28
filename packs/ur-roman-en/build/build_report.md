@@ -1,11 +1,11 @@
 # Graph build report: ur-roman-en@1.0
 
 - mode: **seed-only**
-- note: farhang.normalise.cluster.build_clusters unavailable; seed-only graph.
-- built_at: 2026-11-28T06:33:52+00:00 UTC
+- note: cluster backend produced no non-seed edges; seed-only graph.
+- built_at: 2026-11-28T08:08:23+00:00 UTC
 - seed: 13
-- git_sha: 96f4a3487ccd6f28d4922390d829fb87f915a6f9
-- graph_sha256: `64781136407ce53611d1ff6310eb1381da4a3ccae44aabab11e839f2e3c44170`
+- git_sha: b5ddab44e84efd73fca404f77b9fa919000559eb
+- graph_sha256: `7daccee522a0fed3785fcd4f9f424a936ce110fc4a50b310cc6c5fe2e796e57b`
 
 ## Counts
 
