@@ -56,4 +56,4 @@ spelling variation it needs.
 | Hybrid (TF-IDF + MiniLM) | 0.965 (McNemar p=0.0005 vs TF-IDF) | 0.857 (p=1.0) | ~28 ms |
 | TF-IDF + curated concept phrases + most-specific-signature scoring (adopted) | 0.955 | 0.890 (10 fixed, 4 broken; p=0.18) | ~3 ms |
 
-The hybrid is available as  but is not the default: its gain is English-only and it needs PyTorch in the container.
+The hybrid is available as `--model hybrid` but is not the default: its gain is English-only and it needs PyTorch in the container.
