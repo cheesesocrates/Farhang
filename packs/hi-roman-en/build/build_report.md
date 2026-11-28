@@ -1,17 +1,17 @@
 # Graph build report: hi-roman-en@1.0
 
-- mode: **seed-only**
-- note: farhang.normalise.cluster.build_clusters unavailable; seed-only graph.
-- built_at: 2026-11-28T06:33:52+00:00 UTC
+- mode: **clustered**
+- note: None
+- built_at: 2026-11-28T08:08:23+00:00 UTC
 - seed: 13
-- git_sha: 96f4a3487ccd6f28d4922390d829fb87f915a6f9
-- graph_sha256: `dd77e7607dafbf18310b2acf3ace668effa521d1e88b1d9cea642cde45415a3a`
+- git_sha: b5ddab44e84efd73fca404f77b9fa919000559eb
+- graph_sha256: `4360140b34189822b3626c2feefb698462febd688855a6528c33464634b500a6`
 
 ## Counts
 
 - surfaces: 506
 - canonicals: 345
-- variant_of edges: 500
+- variant_of edges: 501
 - phrases: 154
 - expresses edges: 162
 - phonetic keys: 144
@@ -20,8 +20,8 @@
 
 ## Cluster-size histogram
 
-- 1-1: 232
-- 2-2: 81
+- 1-1: 231
+- 2-2: 82
 - 3-3: 26
 - 4-5: 5
 - 6-10: 1
