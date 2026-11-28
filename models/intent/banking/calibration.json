@@ -1,8 +1,8 @@
 {
-  "dev_ece_after": 0.0516,
-  "dev_ece_before": 0.1565,
-  "dev_nll_after": 0.3592,
-  "dev_nll_before": 0.4961,
-  "dev_size": 144,
-  "temperature": 0.5
+  "dev_ece_after": 0.0465,
+  "dev_ece_before": 0.1425,
+  "dev_nll_after": 0.3063,
+  "dev_nll_before": 0.4302,
+  "dev_size": 216,
+  "temperature": 0.55
 }
