@@ -8,23 +8,23 @@
   "note": "dev split drawn from the same (mostly synthetic) pool; not a benchmark number",
   "points": [
     {
-      "dev_accuracy": 0.7547,
-      "dev_macro_f1": 0.5843,
+      "dev_accuracy": 0.7653,
+      "dev_macro_f1": 0.6022,
       "train_examples": 250
     },
     {
-      "dev_accuracy": 0.832,
-      "dev_macro_f1": 0.7397,
+      "dev_accuracy": 0.8573,
+      "dev_macro_f1": 0.7888,
       "train_examples": 500
     },
     {
-      "dev_accuracy": 0.8867,
-      "dev_macro_f1": 0.8322,
+      "dev_accuracy": 0.892,
+      "dev_macro_f1": 0.8458,
       "train_examples": 1000
     },
     {
-      "dev_accuracy": 0.9453,
-      "dev_macro_f1": 0.9235,
+      "dev_accuracy": 0.948,
+      "dev_macro_f1": 0.9255,
       "train_examples": 4251
     }
   ]

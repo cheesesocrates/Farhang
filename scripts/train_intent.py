@@ -36,7 +36,7 @@ from farhang.config import load_config  # noqa: E402
 from farhang.errors import LeakageError  # noqa: E402
 from farhang.graph.store import MemoryGraphStore  # noqa: E402
 from farhang.intent.calibrate import apply_temperature  # noqa: E402
-from farhang.intent.classifier import EmbedLrClassifier, TfidfLrClassifier  # noqa: E402
+from farhang.intent.classifier import EmbedLrClassifier, HybridLrClassifier, TfidfLrClassifier  # noqa: E402
 from farhang.packs import load_all  # noqa: E402
 from farhang.pipeline import Pipeline  # noqa: E402
 from farhang.types import IntentFeatures, ModelBundle, NumberRules, Pack, PhoneticRules  # noqa: E402
@@ -44,6 +44,7 @@ from farhang.types import IntentFeatures, ModelBundle, NumberRules, Pack, Phonet
 SEED = 13
 PKT = timezone(timedelta(hours=5))
 ENCODER = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+EMBED_SCALE = 1.0  # hybrid: weight of the embedding block (set from --embed-scale)
 DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/team_*.jsonl", "data/external/*.jsonl", "data/synthetic/noise.jsonl", "data/human/ur/train*.jsonl"]
 
 
@@ -159,10 +160,11 @@ def tau_proposal(probs: list[dict[str, float]], gold: list[str], handle_ok: set[
 # ------------------------------------------------------------------ training
 def train_model(kind: str, feats: list[IntentFeatures], y: list[str], concept_ids: list[str]):
     lr = LogisticRegression(max_iter=3000, C=4.0, random_state=SEED)
-    if kind == "tfidf":
+    if kind in ("tfidf", "hybrid"):
         vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True)
         vec.fit([f.normalised_text for f in feats])
-        clf = TfidfLrClassifier(vec, lr, concept_ids, concept_scale=1.0)
+        clf = (TfidfLrClassifier(vec, lr, concept_ids, concept_scale=1.0) if kind == "tfidf" else
+               HybridLrClassifier(vec, ENCODER, lr, concept_ids, concept_scale=1.0, embed_scale=EMBED_SCALE))
     else:
         clf = EmbedLrClassifier(ENCODER, lr, concept_ids, concept_scale=1.0)
     lr.fit(clf.matrix(feats), y)
@@ -182,11 +184,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", nargs="*", default=DEFAULT_DATA)
     ap.add_argument("--pack", default="ur-roman-en")
-    ap.add_argument("--model", choices=["auto", "tfidf", "embed"], default="auto")
+    ap.add_argument("--model", choices=["auto", "tfidf", "embed", "hybrid"], default="auto")
+    ap.add_argument("--embed-scale", type=float, default=1.0, help="hybrid: weight of the embedding block")
     ap.add_argument("--dev-frac", type=float, default=0.15)
     ap.add_argument("--out", type=Path, default=ROOT / "models" / "intent" / "banking")
     ap.add_argument("--no-curve", action="store_true")
     args = ap.parse_args()
+    global EMBED_SCALE
+    EMBED_SCALE = args.embed_scale
     rng = random.Random(SEED)
     np.random.seed(SEED)
 
@@ -290,7 +295,7 @@ def main() -> None:
                          "external": src.get("external", 0)},
         "data_files": sorted({r["_file"] for r in recs}), "train_size": len(tr), "dev_size": len(dv),
         "candidates": {k: v[2] for k, v in results.items()}, "dev_metrics": dev_m, "calibration": calib,
-        "external_models": [{"name": ENCODER, "version": "hf-hub", "licence": "Apache-2.0"}] if best_kind == "embed" else [],
+        "external_models": [{"name": ENCODER, "version": "hf-hub", "licence": "Apache-2.0"}] if best_kind in ("embed", "hybrid") else [],
         "size_bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(),
         "caveat": "dev metrics are on held-out synthetic/noise data; headline numbers come only from the frozen human benchmark",
     }
