@@ -36,15 +36,15 @@ const lines = [
   "Each token: Urdu, English, other.",
   "Urdu spellings fixed.",
   "Banks, wallets, amounts.",
-  "Words to shared concepts.",
+  "Words mapped to shared concepts.",
   "Intent, with confidence.",
-  "Template, LLM or human.",
+  "Sent to a template, the LLM, or a person.",
 ];
 
 const routeCards = [
-  { title: "Handle", line: "Zero LLM tokens.", id: "transfer" },
-  { title: "LLM", line: "Compact, masked payload.", id: "vague" },
-  { title: "Human first", line: "Fraud skips the queue.", id: "fraud" },
+  { title: "Handle", line: "Answered by template. Zero LLM tokens.", id: "transfer" },
+  { title: "LLM", line: "Gets a short, masked prompt.", id: "vague" },
+  { title: "Human first", line: "Fraud goes straight to a person.", id: "fraud" },
 ].map((c) => ({ ...c, r: res[c.id], text: maskedText(sample(c.id).text, res[c.id].masked_spans) }));
 
 const ur = res.transfer;
@@ -53,12 +53,12 @@ const urConcepts = ur.concepts.map((c) => c.id);
 const hiConcepts = hi.concepts.map((c) => c.id);
 const bench = replay.benchmark;
 const morphData = shapeData(t);
-const marquee = "Read first. Prompt less.";
+const marquee = "Fewer tokens per Roman Urdu prompt";
 ---
 
 <Base
-  title="Farhang — read first, prompt less"
-  description="A pre-LLM layer for Roman Urdu. Masks private data, tags and fixes every token, routes each message. Fewer tokens, fewer LLM calls."
+  title="Farhang — Roman Urdu prompts with fewer tokens"
+  description="Farhang cleans Roman Urdu messages before your LLM reads them. Smaller prompts, fewer tokens, fewer LLM calls, and no private numbers sent out."
 >
   <Masthead page="home" />
   <main id="main">
@@ -70,11 +70,12 @@ const marquee = "Read first. Prompt less.";
 
       <section class="hero" aria-labelledby="hero-title">
         <h1 class="hero-title" id="hero-title" data-hero-title>
-          <span class="hl">Read first.</span>
-          <span class="hl"><span class="hl-mark" data-mark>Prompt less.</span></span>
+          <span class="hl">Your LLM reads</span>
+          <span class="hl">Roman Urdu with</span>
+          <span class="hl"><span class="hl-mark" data-mark>fewer tokens.</span></span>
         </h1>
         <div class="hero-foot">
-          <p class="hero-sub">Farhang pre-reads Roman Urdu for your LLM. <span class="hero-sub-b">Fewer tokens. Fewer calls. No leaked CNICs.</span></p>
+          <p class="hero-sub">Farhang cleans, masks and sorts every message first. <span class="hero-sub-b">Simple ones skip the LLM. The rest arrive short and structured.</span></p>
           <a class="btn btn-ink" href="/console" data-magnet>Try the console</a>
         </div>
       </section>
@@ -88,10 +89,10 @@ const marquee = "Read first. Prompt less.";
           {variants.map((v) => <li class:list={["variant", { "is-canon": v === g.canonical.text }]}>{v}</li>)}
         </ul>
         <ul class="harms">
-          <li><b>Misread</b><span>wrong intent</span></li>
-          <li><b>Costly</b><span>LLM on everything</span></li>
+          <li><b>Misread</b><span>wrong intent on short, messy texts</span></li>
+          <li><b>Costly</b><span>every message burns LLM tokens</span></li>
           <li><b>Inconsistent</b><span>new spelling, new answer</span></li>
-          <li><b>Exposed</b><span>CNICs leak</span></li>
+          <li><b>Exposed</b><span>CNICs sent to outside APIs</span></li>
         </ul>
       </section>
     </div>
@@ -287,7 +288,7 @@ const marquee = "Read first. Prompt less.";
         <p class="big-num"><span class="dots" data-count={t.timing_ms.total}>{t.timing_ms.total}</span><span class="unit">ms</span></p>
         <p class="kicker">One request · all eight stages</p>
         <p class="bench">
-          {bench.status === 200 ? "Benchmark results are in the console." : "Benchmark pending the referee. No made-up numbers."}
+          {bench.status === 200 ? "Benchmark results are in the console." : "Token savings are measured by the referee. No made-up numbers until then."}
         </p>
       </div>
       <ul class="ascii-bars" aria-label="Time per stage in milliseconds">
