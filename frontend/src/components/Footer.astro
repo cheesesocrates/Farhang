@@ -1,22 +1,64 @@
 ---
 import replay from "../data/replay.json";
+import "../styles/footer.css";
 
-const recorded = new Date(replay.recorded_at).toUTCString().replace(" GMT", " UTC");
+const recorded = new Date(replay.recorded_at).toISOString().slice(0, 10);
 ---
 
 <footer class="foot on-ink">
-  <div>
-    <p><strong>Farhang</strong> is a pre-LLM language layer for code-mixed Roman Urdu and English.</p>
-    <p>It is not a chatbot. It does not write answers to customers. It decides which messages need one.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="/" aria-label="Farhang home">
+        <span class="brand-word">Farhang</span>
+        <span class="brand-ur" lang="fa" dir="rtl" aria-hidden="true">فرهنگ</span>
+      </a>
+      <p class="foot-tag">Cleans Roman Urdu before your LLM, so prompts cost fewer tokens.</p>
+      <ul class="foot-facts">
+        <li><span aria-hidden="true">▣</span> Replay recorded {recorded}</li>
+        <li><span aria-hidden="true">#</span> Commit <code>{replay.source_commit}</code> · contract <code>{replay.contract_version}</code></li>
+        <li><span aria-hidden="true">✳</span> Samples written for this site, never benchmark items</li>
+      </ul>
+    </div>
+    <nav class="foot-col" aria-label="Footer">
+      <p class="foot-h">Product</p>
+      <a href="/console">Console</a>
+      <a href="/#pipeline">Pipeline</a>
+      <a href="/#routes">Routes</a>
+      <a href="/#packs">Packs</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h">Not a chatbot</p>
+      <p>It never answers customers. It decides who should.</p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Source</p>
+      <a href="https://github.com/m-ali1122/Farhang">GitHub</a>
+      <p class="foot-small">Astro, GSAP, Three.js. Big Shoulders, Recursive, Doto, Noto Nastaliq Urdu.</p>
+    </div>
   </div>
-  <div>
-    <p><strong>Replay data</strong></p>
-    <p>Recorded {recorded} from the API at <code>{replay.source_commit}</code>, contract <code>{replay.contract_version}</code>.</p>
-    <p>Sample messages were written for this interface. None are benchmark items.</p>
+  <p class="foot-motto">
+    <span lang="ur-Latn">Ittehad</span><i>|</i><span lang="ur-Latn">Yaqeen</span><i>|</i><span lang="ur-Latn">Nazm</span>
+    <span class="foot-motto-en">Unity, faith, discipline</span>
+  </p>
+  <div class="land" data-land>
+    <canvas class="land-gl" aria-hidden="true"></canvas>
+    <svg class="flag-moon" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <mask id="moon-cut">
+          <rect width="64" height="64" fill="#fff" />
+          <circle cx="37" cy="27" r="18.5" fill="#000" />
+        </mask>
+      </defs>
+      <circle cx="30" cy="34" r="22" mask="url(#moon-cut)" />
+      <path d="M44.8 11.4L48.3 14.4L52.3 12.2L50.5 16.5L53.9 19.6L49.3 19.3L47.3 23.5L46.3 18.9L41.6 18.4L45.6 15.9Z" />
+    </svg>
+    <svg class="quaid" viewBox="0 0 60 140" role="img" aria-label="Silhouette of Quaid-e-Azam Muhammad Ali Jinnah in a karakul cap and sherwani">
+      <ellipse cx="31" cy="135.5" rx="22" ry="2.6" class="quaid-shadow" />
+      <path d="M20.5 8Q30 9.6 39.5 8L38.5 17L39 20L40 22.5L43 26.6L40.6 27.6L41 29.6L39.6 32L36 33.6L35 38Q45 39 46.5 44L49 60L50 74L47.4 75L46.8 66L47.5 98L39 98L38.5 129L44 131.5L44 134.5L31 134.5L31.5 129L31 99.5L27 99.5L26.5 129L30.5 131.5L30.5 134.5L17.5 134.5L18.5 129L18.5 98L11.5 98L13 46Q14 39.5 25 38.5L26 35Q21 33 21 24L21.5 17Z" />
+    </svg>
   </div>
-  <div>
-    <p><strong>Built with</strong></p>
-    <p>Astro, GSAP and Three.js. Type in Bodoni Moda, Atkinson Hyperlegible Next and Mono, and Noto Nastaliq Urdu.</p>
-    <p><a href="https://github.com/m-ali1122/Farhang">Source on GitHub</a></p>
-  </div>
+  <script>
+    import { initFooterLand } from "../scripts/footer-land.js";
+    initFooterLand();
+  </script>
 </footer>

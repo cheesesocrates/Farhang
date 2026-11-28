@@ -24,10 +24,13 @@ frontend/
     lib/api.js              API client: live mode, or replay of recorded responses
     lib/view.js             pure display helpers (no linguistics)
     lib/dom.js              DOM builder (textContent only)
-    scripts/landing.js      GSAP timelines and ScrollTrigger
+    scripts/landing.js      GSAP timelines and ScrollTrigger for the landing page
+    scripts/motion.js       shared motion: magnetic buttons, masthead, nav indicator, font wait
+    scripts/brand.js        the breathing ASCII brand mark
+    scripts/footer-land.js  ASCII landscape in the footer (2D canvas)
     scripts/console/*.js    console controller, Live renderer, other tabs
-    scripts/gl/*.js         Three.js stipple shaders: membrane, morph, shapes
-    styles/*.css            tokens on :root, landing, console
+    scripts/gl/*.js         Three.js: ascii pass, silk (hero), morph, shapes
+    styles/*.css            tokens on :root, landing, footer, console
 ```
 
 ## Normative behaviour
@@ -41,7 +44,13 @@ frontend/
 - Raw private data is never displayed: masked spans are replaced by placeholder chips over the original offsets.
 
 ## Visual direction (DESIGN §11.2, R-58, refined by ADR-0022 at the owner's request)
-Green-tinted paper and ink, a deep green "night" for the model side, and one signature green from Pakistan's flag made vibrant (`--sig`). Signature green is brand only: it never encodes meaning, and on paper it is used for fills and dots, while text and focus rings on paper use `--sig-ink` (5.1:1). Rubric red is still the only urgency colour. Bodoni Moda for headings, Atkinson Hyperlegible Next for data and inputs, Atkinson Hyperlegible Mono for tokens, Noto Nastaliq Urdu for the wordmark only. 3D is drawn as **stippled ink dots** (Three.js points with lighting-driven dot size), never gradients, glows, bloom or additive blending. LID is encoded by shape (filled, outlined, dashed) plus a text label, never by colour alone. Contrast of every text pair is at least 4.5:1. No horizontal scroll at 360 px.
+Cream paper, Pakistan flag green (`--flag`) for dark surfaces, and a vibrant ramp from flag green through `--sig` to `--lime` and back to paper. The ramp is brand only: it never encodes meaning. Text and focus rings on paper use `--sig-ink` (5.2:1); on flag green they use `--lime` (9.1:1). Rubric red is still the only urgency colour. Big Shoulders (condensed caps, weight 100 to 900) for headlines, Recursive for reading text (sans) and for labels, data and tokens (its MONO axis, switched by `--mono-axis: 1`), Doto (dot matrix) for large numerals only, Noto Nastaliq Urdu for the wordmark only.
+
+3D is rendered through one shared **ASCII pass** (`scripts/gl/ascii.js`): each scene is drawn into a small target, then shown as a smooth gradient with mono glyphs on top, glyph density following shade. The hero silk, the pipeline form and the console form all use it, so the 3D reads the same everywhere. Smooth gradients are allowed in WebGL and in the closing band; glows, bloom and additive blending are not. The footer landscape is ASCII drawn on a 2D canvas.
+
+LID is encoded by shape (filled, outlined, dashed) plus a text label, never by colour alone. Contrast of every text pair is at least 4.5:1. No horizontal scroll at 360 px. Every animation has a `prefers-reduced-motion` path that shows the final state.
+
+Copy is short by rule: one headline and at most one line per idea. The hero holds only the headline, one sentence and one button. Detail (route payloads, stage data) opens on request.
 
 ## Must not
 - Store PII or message text in `localStorage`. Only the API base URL (localStorage) and the active pack id (sessionStorage) are stored.

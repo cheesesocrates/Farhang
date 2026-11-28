@@ -76,7 +76,7 @@ const tabs = [
         <div class="result" data-result>
           <div class="empty">
             <p class="h3">Follow the reasoning.</p>
-            <p class="muted">Run a message to see each stage's effect on each word: masking, language, spelling, entities, concepts, intent, urgency and route.</p>
+            <p class="muted">Run a message. Watch every token change.</p>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@ const tabs = [
         <p class="kicker">03 · Your model or app</p>
         <h2 class="lane-title" id="model-title">What it receives</h2>
         <div data-model>
-          <p class="muted">The decision and the compact payload appear here. Raw text and private data never do.</p>
+          <p class="muted">Only the decision and a masked payload arrive here.</p>
         </div>
       </div>
     </section>
@@ -94,7 +94,7 @@ const tabs = [
       <div class="view-head">
         <p class="kicker">Language as data</p>
         <h1 class="h2">Language packs</h1>
-        <p class="lede">The active pack is used for every request from this tab until you change it.</p>
+        <p class="lede">This pack handles every request from here.</p>
       </div>
       <div class="pack-cards" data-pack-cards></div>
       <div class="compare">
@@ -117,7 +117,7 @@ const tabs = [
       <div class="view-head">
         <p class="kicker">Learn and review</p>
         <h1 class="h2">Insights and the review queue</h1>
-        <p class="lede">Low-confidence messages and unknown spellings wait here. One correction updates the graph with no retraining.</p>
+        <p class="lede">Unsure messages and new spellings wait here. One fix updates the graph. No retraining.</p>
       </div>
       <div class="insights-grid">
         <section class="panel" aria-labelledby="ins-title">

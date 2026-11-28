@@ -17,8 +17,10 @@
   border: 0;
   border-radius: 999px;
   background: none;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-soft);
   white-space: nowrap;
   cursor: pointer;
@@ -54,6 +56,7 @@
   border-radius: 999px;
   background: none;
   font-family: var(--mono);
+  --mono-axis: 1;
   font-size: 12px;
   cursor: pointer;
 }
@@ -134,8 +137,9 @@
 
 .lane-title {
   margin: 0 0 18px;
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
   font-size: clamp(26px, 2.2vw, 34px);
   line-height: 1.05;
 }
@@ -167,6 +171,7 @@
   border-radius: 999px;
   background: var(--paper);
   font-family: var(--mono);
+  --mono-axis: 1;
   font-size: 13px;
 }
 
@@ -211,8 +216,7 @@
 }
 
 .sample-text {
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--text);
   font-size: 16px;
   color: var(--ink-soft);
 }
@@ -280,7 +284,7 @@
 }
 
 .ps-quote {
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 20px;
   line-height: 1.45;
 }
@@ -296,7 +300,9 @@
 }
 
 .ps-intent {
-  font-family: var(--serif);
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
   font-size: clamp(28px, 2.6vw, 40px);
   line-height: 1;
 }
@@ -470,7 +476,7 @@
 
 .model-line {
   margin: 0 0 20px;
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 19px;
   line-height: 1.4;
 }
@@ -492,7 +498,7 @@
 
 .model-action {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 18px;
 }
 
@@ -501,6 +507,7 @@
   max-height: 420px;
   overflow: auto;
   font-family: var(--mono);
+  --mono-axis: 1;
   font-size: 12px;
   line-height: 1.5;
   white-space: pre-wrap;
@@ -608,6 +615,7 @@
   border-radius: 8px;
   background: var(--paper);
   font-family: var(--mono);
+  --mono-axis: 1;
   font-size: 13px;
 }
 
@@ -681,8 +689,7 @@
 }
 
 .compare-msg {
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--text);
   font-size: 20px;
 }
 
@@ -707,6 +714,7 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--mono);
+  --mono-axis: 1;
   font-size: 13px;
 }
 
@@ -738,7 +746,9 @@
 
 .ins-big {
   margin: 0 0 16px;
-  font-family: var(--serif);
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
   font-size: 40px;
 }
 
@@ -770,7 +780,7 @@
 }
 
 .review-text {
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 17px;
 }
 

@@ -4,21 +4,30 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const links = [
+  ["#problem", "Problem"],
+  ["#pipeline", "Pipeline"],
+  ["#routes", "Routes"],
+  ["#packs", "Packs"],
+];
 ---
 
-<header class="mast">
+<header class:list={["mast", { "is-float": page === "home" }]}>
   <a class="brand" href="/" aria-label="Farhang home">
+    <span class="brand-mark" aria-hidden="true"><span data-brand-glyph>#</span></span>
     <span class="brand-word">Farhang</span>
     <span class="brand-ur" lang="fa" dir="rtl" aria-hidden="true">فرهنگ</span>
   </a>
   {
     page === "home" ? (
-      <nav class="mast-nav" aria-label="Sections">
-        <a href="#problem">Problem</a>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#routes">Routes</a>
-        <a href="#packs">Packs</a>
-        <a href="#measured">Measured</a>
+      <nav class="mast-nav" aria-label="Sections" data-nav>
+        <span class="nav-blob" aria-hidden="true" data-nav-blob />
+        {links.map(([href, label], i) => (
+          <a href={href} data-nav-link>
+            <i aria-hidden="true">0{i + 1}</i>
+            {label}
+          </a>
+        ))}
       </nav>
     ) : (
       <slot />
@@ -26,9 +35,14 @@ const { page } = Astro.props;
   }
   {
     page === "home" && (
-      <a class="btn btn-ink" href="/console">
-        Open console <span aria-hidden="true">→</span>
+      <a class="btn btn-ink mast-cta" href="/console">
+        Console
       </a>
     )
   }
+  {page === "home" && <span class="mast-progress" aria-hidden="true" data-progress />}
 </header>
+<script>
+  import { brandMark } from "../scripts/brand.js";
+  brandMark();
+</script>

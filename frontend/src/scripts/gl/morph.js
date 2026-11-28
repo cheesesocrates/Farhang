@@ -1,11 +1,6 @@
 import * as THREE from "three";
-import {
-  stippleFragment,
-  stippleUniforms,
-  createRenderer,
-  visibilityLoop,
-  prefersReducedMotion,
-} from "./stipple.js";
+import { cssColor, createRenderer, visibilityLoop, prefersReducedMotion } from "./stipple.js";
+import { createAsciiPass, rampGlsl, rampUniforms } from "./ascii.js";
 import { buildShapes } from "./shapes.js";
 
 const vertex = /* glsl */ `
@@ -19,11 +14,9 @@ const vertex = /* glsl */ `
   uniform float uMix;
   uniform float uTime;
   uniform float uPixelRatio;
-  uniform float uSizeMin;
-  uniform float uSizeMax;
   uniform vec3 uLight;
   varying float vAccent;
-  varying float vSig;
+  varying float vShade;
   varying float vAlpha;
 
   float easeInOut(float t) {
@@ -38,26 +31,51 @@ const vertex = /* glsl */ `
     vec3 swirl = vec3(-p.z, 0.0, p.x) * 0.35 + normalize(p + 1e-4) * 0.22;
     p += swirl * arc * (0.4 + aSeed);
     vec3 n = normalize(mix(aNFrom, aNTo, t) + 1e-4);
-    p += n * sin(uTime * 1.3 + aSeed * 40.0) * 0.006;
+    p += n * sin(uTime * 1.3 + aSeed * 40.0) * 0.008;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     vec3 nv = normalize(normalMatrix * n);
     float facing = dot(nv, normalize(-mv.xyz));
     vec3 nn = facing < 0.0 ? -nv : nv;
     float lit = clamp(dot(nn, uLight), 0.0, 1.0);
-    float size = mix(uSizeMin, uSizeMax, pow(1.0 - lit, 1.2));
-    gl_PointSize = size * uPixelRatio * (6.2 / -mv.z);
+    gl_PointSize = max(1.5, (2.4 + aSeed * 1.6) * uPixelRatio * (6.2 / -mv.z));
     gl_Position = projectionMatrix * mv;
     vAccent = mix(aAccFrom, aAccTo, t);
-    float pulse = 0.5 + 0.5 * sin(uTime * 0.9 + aSeed * 60.0);
-    vSig = max(arc, step(0.9, aSeed) * pulse);
-    vAlpha = mix(0.22, 1.0, smoothstep(-0.25, 0.55, facing));
+    vShade = 0.08 + lit * 0.62 + (p.y * 0.5 + 0.5) * 0.18 + arc * 0.25;
+    vAlpha = mix(0.3, 1.0, smoothstep(-0.25, 0.55, facing));
   }
 `;
 
-// Scroll-driven stipple form that reshapes once per pipeline stage.
+const fragment = /* glsl */ `
+  precision highp float;
+  ${rampGlsl}
+  uniform vec3 uAccent;
+  varying float vAccent;
+  varying float vShade;
+  varying float vAlpha;
+
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float a = 1.0 - smoothstep(0.4, 0.5, d);
+    if (a <= 0.01) {
+      discard;
+    }
+    vec3 col = mix(ramp(vShade), uAccent, vAccent);
+    float alpha = a * vAlpha;
+    gl_FragColor = vec4(col * alpha, alpha);
+  }
+`;
+
+// Scroll-driven ASCII form that reshapes once per pipeline stage.
 export function createMorph(canvas, data, options = {}) {
   const reduced = prefersReducedMotion();
   const renderer = createRenderer(canvas);
+  const pass = createAsciiPass(renderer, {
+    cell: options.cell ?? (window.innerWidth < 700 ? 9 : 12),
+    quality: 3,
+    ascii: 0.85,
+    base: 0.75,
+    dust: options.dust ?? 0,
+  });
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
   camera.position.set(0, 0, 5.4);
@@ -82,16 +100,21 @@ export function createMorph(canvas, data, options = {}) {
   const aAccTo = attr("aAccTo", 1);
   geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
-  const uniforms = stippleUniforms();
-  uniforms.uMix = { value: 0 };
-  uniforms.uSizeMin.value = 1.2;
-  uniforms.uSizeMax.value = 3.6;
+  const uniforms = {
+    ...rampUniforms(),
+    uMix: { value: 0 },
+    uTime: { value: 0 },
+    uPixelRatio: { value: 1 },
+    uLight: { value: new THREE.Vector3(-0.45, 0.65, 0.62).normalize() },
+    uAccent: { value: cssColor("--rubric", "#B3261E") },
+  };
   const material = new THREE.ShaderMaterial({
     vertexShader: vertex,
-    fragmentShader: stippleFragment,
+    fragmentShader: fragment,
     uniforms,
     transparent: true,
     depthWrite: false,
+    premultipliedAlpha: true,
   });
   const points = new THREE.Points(geometry, material);
   points.frustumCulled = false;
@@ -99,7 +122,7 @@ export function createMorph(canvas, data, options = {}) {
   group.add(points);
   scene.add(group);
 
-  const state = { pair: "", stage: 0, px: 0, py: 0, tx: 0, ty: 0, time: 0 };
+  const state = { pair: "", stage: 0, px: 0, py: 0, tx: 0, ty: 0, time: 0, lens: 0 };
 
   function loadPair(from, to) {
     const key = from + ":" + to;
@@ -144,13 +167,19 @@ export function createMorph(canvas, data, options = {}) {
     const fit = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
     camera.position.z = 1.8 / fit;
     camera.updateProjectionMatrix();
-    uniforms.uPixelRatio.value = renderer.getPixelRatio();
+    const grid = pass.resize(width, height);
+    uniforms.uPixelRatio.value = grid.scale;
   }
 
   function onPointer(event) {
     const rect = canvas.getBoundingClientRect();
     state.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
     state.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    const inside = Math.abs(state.tx) < 1 && Math.abs(state.ty) < 1;
+    state.lens = inside && event.pointerType === "mouse" ? 1 : 0;
+    if (state.lens) {
+      pass.lensAt(canvas, event.clientX, event.clientY, Math.min(110, rect.width * 0.22), pass.uniforms.uLens.value.w);
+    }
   }
 
   function render(seconds) {
@@ -158,10 +187,12 @@ export function createMorph(canvas, data, options = {}) {
     uniforms.uTime.value = reduced ? 0 : seconds;
     state.px += (state.tx - state.px) * 0.05;
     state.py += (state.ty - state.py) * 0.05;
+    const lens = pass.uniforms.uLens.value;
+    lens.w += (state.lens - lens.w) * 0.12;
     const sway = reduced ? 0 : Math.sin(seconds * 0.16) * 0.38;
     group.rotation.y = sway + state.px * 0.25;
     group.rotation.x = state.py * 0.16;
-    renderer.render(scene, camera);
+    pass.render(scene, camera, reduced ? 0 : seconds);
   }
 
   layout();
@@ -192,6 +223,7 @@ export function createMorph(canvas, data, options = {}) {
       window.removeEventListener("pointermove", onPointer);
       geometry.dispose();
       material.dispose();
+      pass.dispose();
       renderer.dispose();
     },
   };
