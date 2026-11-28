@@ -9,7 +9,8 @@ Decision: ADR-0016.
 | Container (Hugging Face Spaces, Docker SDK; fallback Render/Railway) | `uvicorn api.main:app --host 0.0.0.0 --port 7860 --workers 1` | CPU, ≥ 2 GB RAM |
 | Inside the container | FastAPI app, core library, packs, models, static `web/` | One process |
 | Container filesystem | `/app/state/` for overlays, labels, insights | Ephemeral on free tiers. Acceptable for the demo. Documented in Limitations |
-| Browser | `web/index.html` + JS from the same origin; Cytoscape/Vega from a pinned CDN | No separate frontend host |
+| Browser | `web/index.html` + JS from the same origin; Cytoscape/Vega from a pinned CDN | Container UI |
+| Vercel (static, ADR-0022) | `frontend/dist/`: landing page and console | Public showcase. Calls the API at a configurable base URL; replays recorded real responses when none is reachable |
 
 ## 2. Build
 
@@ -30,6 +31,7 @@ Decision: ADR-0016.
 | local | developer machine, `uvicorn --reload` | development |
 | ci | GitHub Actions (optional) | `pytest`, referee reproducibility, image build |
 | demo | HF Spaces public URL | jury link, video |
+| showcase | Vercel project `farhang`, https://farhang-rust.vercel.app (from branch `frontend`) | landing page and console; set `PUBLIC_FARHANG_API` or `?api=` to go live |
 
 ## 4. Operational rules
 

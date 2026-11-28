@@ -27,3 +27,4 @@ All ADRs below are **Accepted (2026-11-28)** pending the owner's review. Agents 
 | [0019](ADR-0019-parallel-agent-development.md) | Parallel agent development by exclusive write sets | §14 |
 | [0020](ADR-0020-config-over-code.md) | Configuration over code; `config/`, `state/`, `models/` folders | §13 |
 | [0021](ADR-0021-diagrams-policy.md) | No use case diagrams; Excalidraw only where needed | n/a |
+| [0022](ADR-0022-astro-showcase-frontend.md) | Astro showcase frontend on Vercel, alongside the static `web/` UI | §11, §12 |

@@ -316,6 +316,14 @@ Legend: **Lane** = role from DESIGN §14.1. **Deps** = WPs that must be `done` (
 | Traces | DESIGN §3, §15, §16, §17, NFR-20 |
 | Acceptance | Every number cross-checked against `results/scores.json` (list in handoff). Disclosures complete. Limitations section present. Owner sign-off |
 
+### WP-P5: Showcase frontend (Astro, hosted)
+| Writes | `frontend/` |
+|---|---|
+| Deps | WP-P1 (live mode); replay works without it |
+| Traces | UC-05, UC-06, UC-07, UC-08, UC-14, UC-15, DESIGN §11, ADR-0022, R-07, R-58, R-59, NFR-18 |
+| Delivers | Landing page with stippled Three.js hero and scroll-driven pipeline; console with Live, Packs, Benchmark, Insights & Review; Vercel deploy |
+| Acceptance | `npm run build` passes. All 8 UC-05 sections render from a real response. Replay is labelled and read-only. Benchmark shows the empty state on 404. No horizontal scroll at 360 px. Deploy only with the owner's yes |
+
 ---
 
 ## 8. Dependency waves (what can run in parallel)
@@ -359,6 +367,7 @@ Mapping to the DESIGN §14.2 timeline: waves 0–1 ≈ Fri 23:30–01:30; wave 2
 | `packs/pa-roman-en/**` | WP-K3 |
 | `api/**` | WP-P1 |
 | `web/**` | WP-P2 |
+| `frontend/**` | WP-P5 |
 | `Dockerfile`, `.dockerignore`, `deploy/**` | WP-P3 |
 | `README.md`, `presentation/**` | WP-P4 |
 | `data/guidelines.md` | WP-D1 |
