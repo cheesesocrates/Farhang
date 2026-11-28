@@ -19,8 +19,10 @@
   --on-ink-rule: #1F5A35;
   --rubric-on-ink: #FF8A75;
   --display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
-  --text: "Martian Mono", ui-monospace, Menlo, monospace;
-  --dots: "Doto", "Martian Mono", ui-monospace, monospace;
+  --text: "Recursive", "Helvetica Neue", Arial, sans-serif;
+  --dots: "Doto", ui-monospace, monospace;
+  --mono-axis: 0;
+  --casl: 0;
   --serif: var(--display);
   --sans: var(--text);
   --mono: var(--text);
@@ -37,6 +39,13 @@
   box-sizing: border-box;
 }
 
+/* Recursive: one family, sans by default, mono where --mono-axis is 1. */
+*,
+*::before,
+*::after {
+  font-variation-settings: "MONO" var(--mono-axis), "CASL" var(--casl);
+}
+
 [hidden] {
   display: none !important;
 }
@@ -51,8 +60,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--text);
-  font-stretch: 87.5%;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -119,9 +127,9 @@ textarea {
 
 /* Type scale: condensed caps for headlines, mono for reading. */
 .kicker {
+  --mono-axis: 1;
   margin: 0 0 14px;
   font-family: var(--text);
-  font-stretch: 75%;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -192,7 +200,11 @@ textarea {
   color: var(--on-ink-soft);
 }
 
-.mono {
+.mono,
+code,
+pre,
+kbd {
+  --mono-axis: 1;
   font-family: var(--text);
 }
 
@@ -204,6 +216,7 @@ textarea {
 
 /* Buttons: pills with a status dot, like a terminal prompt. */
 .btn {
+  --mono-axis: 1;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -214,7 +227,6 @@ textarea {
   border-radius: 999px;
   background: transparent;
   font-family: var(--text);
-  font-stretch: 87.5%;
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -278,7 +290,7 @@ textarea {
   cursor: not-allowed;
 }
 
-/* Masthead: one floating pill. */
+/* Masthead: a floating pill. Brand left, sections centred, console right. */
 .mast {
   position: sticky;
   top: 0;
@@ -296,24 +308,45 @@ textarea {
   top: 12px;
   left: var(--gutter);
   right: var(--gutter);
-  padding: 8px 8px 8px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 7px;
   border: 1px solid var(--rule);
   border-radius: 999px;
+  overflow: hidden;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  justify-self: start;
   text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--flag);
+  color: var(--lime);
+  font-family: var(--text);
+  --mono-axis: 1;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
 }
 
 .brand-word {
   font-family: var(--display);
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 900;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -322,63 +355,102 @@ textarea {
   font-size: 16px;
   line-height: 1;
   color: var(--sig-ink);
+  transform: translateY(-2px);
 }
 
 .mast-nav {
+  position: relative;
   display: flex;
-  gap: 24px;
-  margin-left: auto;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+}
+
+.nav-blob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0;
+  visibility: hidden;
 }
 
 .mast-nav a {
-  font-stretch: 75%;
+  --mono-axis: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink-soft);
-  transition: color 0.2s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 
-.mast-nav a::before {
-  content: "[ ";
-  opacity: 0;
-  transition: opacity 0.2s var(--ease);
-}
-
-.mast-nav a::after {
-  content: " ]";
-  opacity: 0;
-  transition: opacity 0.2s var(--ease);
+.mast-nav a i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--sig-ink);
+  transition: color 0.3s var(--ease);
 }
 
 .mast-nav a:hover,
-.mast-nav a[aria-current="page"] {
-  color: var(--ink);
+.mast-nav a.is-on {
+  color: var(--paper);
 }
 
-.mast-nav a:hover::before,
-.mast-nav a:hover::after {
-  opacity: 1;
+.mast-nav a.is-on i,
+.mast-nav a:hover i {
+  color: var(--lime);
 }
 
 .mast .btn {
-  min-height: 40px;
+  min-height: 42px;
 }
 
-@media (max-width: 860px) {
+.mast-cta {
+  justify-self: end;
+}
+
+.mast-progress {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+  height: 2px;
+  background: var(--sig);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+
+@media (max-width: 960px) {
   .mast-nav {
     display: none;
   }
 
-  .mast .btn {
-    margin-left: auto;
+  .mast.is-float {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-ur {
+    display: none;
   }
 }
 
 /* LID tokens: filled, outlined, dashed. Shape plus label, not colour. */
 .tok {
+  --mono-axis: 1;
   position: relative;
   display: inline-flex;
   flex-direction: column;
@@ -388,7 +460,6 @@ textarea {
   border: 1px solid var(--ink);
   border-radius: 6px;
   font-family: var(--text);
-  font-stretch: 87.5%;
   font-size: 13px;
   line-height: 1.2;
   background: transparent;
@@ -457,6 +528,7 @@ textarea {
 
 /* Chips and badges */
 .chip {
+  --mono-axis: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -464,7 +536,6 @@ textarea {
   border: 1px solid var(--rule);
   border-radius: 999px;
   font-family: var(--text);
-  font-stretch: 87.5%;
   font-size: 12px;
   background: var(--paper);
 }
@@ -475,6 +546,7 @@ textarea {
 }
 
 .mask-chip {
+  --mono-axis: 1;
   display: inline-block;
   padding: 0 6px;
   border-radius: 4px;
@@ -485,6 +557,7 @@ textarea {
 }
 
 .badge {
+  --mono-axis: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -492,7 +565,6 @@ textarea {
   border: 1px solid currentColor;
   border-radius: 4px;
   font-family: var(--text);
-  font-stretch: 75%;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;

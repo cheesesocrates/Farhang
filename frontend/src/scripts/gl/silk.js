@@ -84,9 +84,9 @@ export function createSilk(canvas, options = {}) {
   const pass = createAsciiPass(renderer, {
     cell: options.cell ?? (window.innerWidth < 700 ? 11 : 14),
     quality: 4,
-    ascii: 0.55,
+    ascii: 0.42,
     base: 1,
-    dust: 0.14,
+    dust: 0.08,
     opaque: true,
   });
   const scene = new THREE.Scene();

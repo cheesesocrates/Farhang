@@ -5,7 +5,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { createSilk } from "./gl/silk.js";
 import { createMorph } from "./gl/morph.js";
 import { prefersReducedMotion } from "./gl/stipple.js";
-import { magnets, mastOnScroll, fontsSettled } from "./motion.js";
+import { magnets, mastOnScroll, navTracker, fontsSettled } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
@@ -28,118 +28,162 @@ function syncMast() {
   return height;
 }
 
-// Opening: the curtain pours down, then the headline rises letter by letter.
-function intro(silk, reduced) {
-  const title = $(".hero-title");
-  if (reduced) {
+// Hero headline: letters fly in as ASCII noise and assemble into words.
+function heroText(silk, reduced) {
+  const title = $("[data-hero-title]");
+  const mark = $("[data-mark]");
+  if (!title || reduced) {
     return;
   }
-  const split = SplitText.create(title, {
-    type: "lines,chars",
-    mask: "lines",
-    linesClass: "ln",
-    ignore: "[data-pill]",
-  });
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+  const split = SplitText.create(title, { type: "words,chars", charsClass: "ch" });
+  const chars = split.chars;
+  const letters = chars.map((ch) => ch.textContent);
+  const order = gsap.utils.shuffle(chars.map((_, i) => i));
+  const rand = gsap.utils.random;
+  mark.style.setProperty("--mark", "0");
+
+  const tl = gsap.timeline({ delay: 0.3 });
   if (silk) {
     tl.fromTo(silk.uniforms.uDrop, { value: 0 }, { value: 1, duration: 2.8, ease: "power2.inOut" }, 0);
     tl.fromTo(silk.uniforms.uAmp, { value: 2.2 }, { value: 1, duration: 3.4, ease: "power3.out" }, 0);
   }
-  tl.from(".mast", { yPercent: -180, duration: 1.2 }, 0.5);
-  const kicker = $("[data-scramble]");
-  const kickerText = kicker.textContent;
-  kicker.textContent = "";
-  tl.to(kicker, { duration: 1.2, scrambleText: { text: kickerText, chars: CHARS, revealDelay: 0.3 } }, 0.6);
-  tl.from(split.chars, { yPercent: 120, rotate: 10, duration: 1.3, stagger: 0.022 }, 0.8);
-  tl.from("[data-pill]", { scale: 0, rotate: -14, duration: 1, ease: "back.out(2.2)" }, 1.4);
-  tl.from(".hero-foot > *", { y: 30, autoAlpha: 0, duration: 1, stagger: 0.12 }, 1.5);
-  tl.from(".hero-hint", { autoAlpha: 0, duration: 1 }, 2.2);
-  return tl;
-}
-
-// The pill in the headline respells one real word at a time.
-function pillLoop(silk, pairs, reduced) {
-  const pill = $("[data-pill]");
-  if (!pill || reduced || pairs.length < 2) {
-    return;
-  }
-  const raw = $("[data-pill-raw]", pill);
-  const norm = $("[data-pill-norm]", pill);
-  let index = 0;
-  let live = true;
-
-  ScrollTrigger.create({
-    trigger: ".hero",
-    start: "top top",
-    end: "bottom top",
-    onToggle(self) {
-      live = self.isActive;
-    },
-  });
-
-  function step() {
-    if (!live) {
-      gsap.delayedCall(1, step);
-      return;
-    }
-    index = (index + 1) % pairs.length;
-    const pair = pairs[index];
-    const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(1.4, step) });
-    tl.to(norm, { autoAlpha: 0.2, duration: 0.3 }, 0);
-    tl.to(raw, { duration: 0.7, scrambleText: { text: pair.raw, chars: CHARS, speed: 0.5 } }, 0);
-    tl.to(norm, { duration: 0.8, autoAlpha: 1, scrambleText: { text: pair.norm, chars: CHARS, revealDelay: 0.25 } }, 0.55);
-    tl.call(
-      () => {
-        const box = pill.getBoundingClientRect();
-        silk?.ripple(box.left + box.width / 2, box.top + box.height / 2, 0.3);
+  tl.from(".mast", { yPercent: -180, duration: 1.2, ease: "expo.out" }, 0.2);
+  chars.forEach((ch, i) => {
+    const at = 0.35 + order[i] * 0.045;
+    ch.textContent = CHARS[1 + Math.floor(Math.random() * (CHARS.length - 1))];
+    tl.fromTo(
+      ch,
+      {
+        x: () => rand(-0.5, 0.5) * window.innerWidth,
+        y: () => rand(-0.75, 0.15) * window.innerHeight,
+        z: () => rand(-500, 300),
+        rotation: () => rand(-180, 180),
+        rotationX: () => rand(-120, 120),
+        scale: () => rand(0.3, 2.4),
+        transformPerspective: 700,
+        autoAlpha: 0,
+        filter: "blur(14px)",
+        "--w": 100,
       },
-      null,
-      1.1,
+      {
+        x: 0,
+        y: 0,
+        z: 0,
+        rotation: 0,
+        rotationX: 0,
+        scale: 1,
+        autoAlpha: 1,
+        filter: "blur(0px)",
+        "--w": 900,
+        duration: 1.9,
+        ease: "expo.out",
+      },
+      at,
     );
-    tl.to(pill, { scale: 1.07, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, 1.1);
-  }
-
-  gsap.delayedCall(3.6, step);
+    tl.to(ch, { duration: 1.3, scrambleText: { text: letters[i], chars: CHARS, speed: 0.5 } }, at + 0.1);
+  });
+  const land = tl.duration();
+  tl.call(
+    () => {
+      const box = title.getBoundingClientRect();
+      silk?.ripple(box.left + box.width / 2, box.top + box.height / 2, 0.7);
+    },
+    null,
+    land - 0.35,
+  );
+  tl.fromTo(
+    title,
+    { scaleY: 1.14, scaleX: 0.97 },
+    { scaleY: 1, scaleX: 1, duration: 1.1, ease: "elastic.out(1, 0.35)" },
+    land - 0.35,
+  );
+  tl.to(mark, { "--mark": 1, duration: 0.9, ease: "expo.inOut" }, land - 0.1);
+  tl.from(".hero-foot > *", { y: 36, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "expo.out" }, land);
+  tl.call(
+    () => {
+      gsap.set(chars, { clearProps: "filter" });
+      heroIdle(chars);
+      heroScatter(chars, mark);
+    },
+    null,
+    land + 0.5,
+  );
 }
 
-// Top-right ticker: a masked real message, typed, then its result.
-function tickerLoop(tickers, reduced) {
-  const msg = $("[data-ticker-msg]");
-  const out = $("[data-ticker-out]");
-  if (!msg || !tickers.length) {
-    return;
-  }
-  const line = (s) => `${s.intent} · ${s.confidence} → ${s.route}`;
-  if (reduced) {
-    msg.textContent = `> ${tickers[0].text}`;
-    out.textContent = line(tickers[0]);
-    out.dataset.urgent = String(tickers[0].urgent);
-    return;
-  }
-  let index = 0;
+// Letters thin out near the cursor; a weight wave runs while it rests.
+function heroIdle(chars) {
+  const weight = chars.map((ch) => gsap.quickTo(ch, "--w", { duration: 0.6, ease: "power3.out" }));
+  const lift = chars.map((ch) => gsap.quickTo(ch, "--lift", { duration: 0.6, ease: "power3.out" }));
+  const pointer = { x: -9999, y: -9999, at: -1e9 };
+  let frame = 0;
 
-  function next() {
-    const s = tickers[index % tickers.length];
-    index++;
-    out.textContent = "";
-    out.dataset.urgent = String(s.urgent);
-    const typed = { n: 0 };
-    const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(3.4, next) });
-    tl.to(typed, {
-      n: s.text.length,
-      duration: s.text.length * 0.024,
-      ease: "none",
-      onUpdate() {
-        msg.textContent = `> ${s.text.slice(0, Math.round(typed.n))}▌`;
+  function apply() {
+    frame = 0;
+    const radius = Math.max(120, window.innerWidth * 0.1);
+    chars.forEach((ch, i) => {
+      const box = ch.getBoundingClientRect();
+      const dx = pointer.x - (box.left + box.width / 2);
+      const dy = pointer.y - (box.top + box.height / 2);
+      const f = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
+      weight[i](900 - 780 * f);
+      lift[i](f * 16);
+    });
+  }
+
+  if (window.matchMedia("(hover: hover)").matches) {
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.at = performance.now();
+        if (!frame) {
+          frame = requestAnimationFrame(apply);
+        }
       },
-    });
-    tl.call(() => {
-      msg.textContent = `> ${s.text}`;
-    });
-    tl.to(out, { duration: 0.9, scrambleText: { text: line(s), chars: CHARS } }, "+=0.25");
+      { passive: true },
+    );
   }
 
-  gsap.delayedCall(2.4, next);
+  function wave() {
+    const resting = performance.now() - pointer.at > 2500;
+    const onScreen = window.scrollY < window.innerHeight * 0.6;
+    if (resting && onScreen) {
+      gsap.to(chars, {
+        "--w": 150,
+        duration: 0.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: 1,
+        stagger: { each: 0.05, from: "start" },
+      });
+    }
+    gsap.delayedCall(5.5, wave);
+  }
+
+  gsap.delayedCall(1.2, wave);
+}
+
+// Scrolling away blows the headline apart.
+function heroScatter(chars, mark) {
+  const rand = gsap.utils.random;
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 },
+  });
+  tl.to(
+    chars,
+    {
+      y: () => -rand(140, 560),
+      x: () => rand(-180, 180),
+      rotation: () => rand(-60, 60),
+      autoAlpha: 0,
+      ease: "power1.in",
+      stagger: { each: 0.012, from: "random" },
+    },
+    0,
+  );
+  tl.to(mark, { "--mark": 0, ease: "power1.in" }, 0);
+  tl.to(".hero-foot", { y: -80, autoAlpha: 0, ease: "power1.in" }, 0);
 }
 
 // Scrolling into the statement floods the screen with the curtain.
@@ -157,7 +201,7 @@ function flood(silk, reduced) {
       scrollTrigger: { trigger: statement, start: "top bottom", end: "top top", scrub: reduced ? true : 0.9 },
     });
     gsap.to(silk.ascii.uAscii, {
-      value: 0.75,
+      value: 0.7,
       ease: "none",
       scrollTrigger: { trigger: statement, start: "top bottom", end: "top top", scrub: true },
     });
@@ -165,10 +209,6 @@ function flood(silk, reduced) {
       silk.ripple(event.clientX, event.clientY, 0.45);
     });
   }
-  gsap.to(".hero-hint", {
-    autoAlpha: 0,
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "20% top", scrub: true },
-  });
   if (reduced) {
     return;
   }
@@ -485,7 +525,6 @@ export async function initLanding() {
   const reduced = prefersReducedMotion();
   await fontsSettled();
   syncMast();
-  const data = readJson("hero-data");
   let silk = null;
   try {
     silk = createSilk($("[data-silk]"));
@@ -493,9 +532,7 @@ export async function initLanding() {
     $("[data-flood]").classList.add("no-gl");
     $("[data-silk]").remove();
   }
-  intro(silk, reduced);
-  pillLoop(silk, data.pairs, reduced);
-  tickerLoop(data.tickers, reduced);
+  heroText(silk, reduced);
   flood(silk, reduced);
   headings(reduced);
   pipeline(reduced);
@@ -505,5 +542,6 @@ export async function initLanding() {
   cta(reduced);
   magnets(reduced);
   mastOnScroll(reduced);
+  navTracker(reduced);
   ScrollTrigger.refresh();
 }

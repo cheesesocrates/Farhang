@@ -20,30 +20,6 @@ const res = replay.responses;
 const sample = (id) => replay.samples.find((s) => s.id === id);
 const g = replay.graph.pese;
 
-// Real respellings: graph variants of paise, then changes the pipeline made.
-const respelled = [];
-for (const s of g.surfaces) {
-  if (s.surface !== g.canonical.text) {
-    respelled.push({ raw: s.surface, norm: g.canonical.text });
-  }
-}
-for (const id of ["transfer", "vague", "card"]) {
-  for (const tok of changedTokens(res[id].tokens)) {
-    if (tok.t !== tok.norm && !respelled.some((p) => p.raw === tok.t)) {
-      respelled.push({ raw: tok.t, norm: tok.norm });
-    }
-  }
-}
-const pairs = respelled.filter((_, i) => i % 2 === 0).concat(respelled.filter((_, i) => i % 2 === 1));
-
-const tickers = ["transfer", "fraud", "vague"].map((id) => ({
-  text: maskedText(sample(id).text, res[id].masked_spans),
-  intent: res[id].intent.id,
-  confidence: fixed(res[id].intent.confidence),
-  route: res[id].route,
-  urgent: isUrgent(res[id]),
-}));
-
 const t = res.transfer;
 const tText = sample("transfer").text;
 const counts = lidCounts(t.tokens);
@@ -93,27 +69,14 @@ const marquee = "Put it in front of your model";
       </div>
 
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-top">
-          <p class="kicker" data-scramble>Language layer · Roman Urdu → LLM</p>
-          <p class="ticker" data-ticker aria-hidden="true">
-            <span class="ticker-msg" data-ticker-msg></span>
-            <span class="ticker-out" data-ticker-out></span>
-          </p>
-        </div>
-        <h1 class="display hero-title" id="hero-title">
-          <span class="hl">Reads <span class="pill" data-pill aria-hidden="true"><span class="pill-raw" data-pill-raw>{pairs[0].raw}</span><span class="pill-arrow">→</span><span class="pill-norm" data-pill-norm>{pairs[0].norm}</span></span> people</span>
-          <span class="hl">before your</span>
-          <span class="hl"><em>model</em> does.</span>
+        <h1 class="hero-title" id="hero-title" data-hero-title>
+          <span class="hl">Roman Urdu,</span>
+          <span class="hl"><span class="hl-mark" data-mark>understood.</span></span>
         </h1>
         <div class="hero-foot">
-          <p class="lede">One call in front of your LLM. It masks, tags, respells and routes every message.</p>
-          <div class="hero-cta">
-            <a class="btn btn-ink" href="/console" data-magnet>Try the console</a>
-            <a class="btn btn-line" href="#pipeline" data-magnet>How it works</a>
-          </div>
+          <p class="hero-sub">Farhang cleans, masks and routes messy Roman Urdu messages before they reach your AI.</p>
+          <a class="btn btn-ink" href="/console" data-magnet>Try the console</a>
         </div>
-        <p class="hero-hint" aria-hidden="true">Hover the silk</p>
-        <script type="application/json" id="hero-data" set:html={JSON.stringify({ pairs, tickers })} />
       </section>
 
       <section class="statement" id="problem" aria-labelledby="problem-title">

@@ -152,7 +152,7 @@ export function initFooterLand() {
   function draw() {
     const { cols, rows, cw, ch, cells } = state;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `600 ${ch}px "Martian Mono", ui-monospace, monospace`;
+    ctx.font = `600 ${ch}px "Recursive", ui-monospace, monospace`;
     ctx.textBaseline = "top";
     const shown = Math.floor(state.reveal * (rows + 2));
     ctx.fillStyle = colors.land;
@@ -187,7 +187,7 @@ export function initFooterLand() {
 
   layout();
   new ResizeObserver(layout).observe(canvas);
-  document.fonts?.load(`600 12px "Martian Mono"`).then(layout);
+  document.fonts?.load(`600 12px "Recursive"`).then(layout);
   if (reduced) {
     return;
   }

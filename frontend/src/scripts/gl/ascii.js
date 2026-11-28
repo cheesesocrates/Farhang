@@ -57,7 +57,7 @@ function drawAtlas(canvas, cellPx) {
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `700 ${Math.round(size * 0.86)}px "Martian Mono", ui-monospace, monospace`;
+  ctx.font = `700 ${Math.round(size * 0.86)}px "Recursive", ui-monospace, monospace`;
   for (let i = 0; i < RAMP.length; i++) {
     ctx.fillText(RAMP[i], size * i + size / 2, size * 0.52);
   }
@@ -232,7 +232,7 @@ export function createAsciiPass(renderer, options = {}) {
     uniforms.uLens.value.set(x, y, radius * ratio, strength);
   }
 
-  document.fonts?.load(`700 20px "Martian Mono"`).then(() => redrawAtlas(atlasCell || cell * 2));
+  document.fonts?.load(`700 20px "Recursive"`).then(() => redrawAtlas(atlasCell || cell * 2));
 
   return {
     uniforms,
