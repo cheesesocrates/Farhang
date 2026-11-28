@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import Masthead from "../components/Masthead.astro";
+import "../styles/console.css";
+import replay from "../data/replay.json";
+
+const tabs = [
+  { id: "live", label: "Live" },
+  { id: "packs", label: "Packs" },
+  { id: "benchmark", label: "Benchmark" },
+  { id: "insights", label: "Insights & Review" },
+];
+---
+
+<Base title="Farhang console" description="Send a message through the Farhang pipeline and inspect every stage.">
+  <Masthead page="console">
+    <div class="tabs" role="tablist" aria-label="Console views">
+      {tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`view-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? "0" : "-1"}
+          data-tab={t.id}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+    <div class="mast-right">
+      <span class="pack-pill mono" title="Active language pack">
+        <span class="muted">pack</span> <b data-active-pack>ur-roman-en</b>
+      </span>
+      <button type="button" class="conn" data-conn aria-haspopup="dialog">
+        <span class="conn-dot" aria-hidden="true"></span>
+        <span data-conn-label>Replay</span>
+      </button>
+    </div>
+  </Masthead>
+
+  <main id="main" class="console">
+    <section class="view live" id="view-live" role="tabpanel" aria-labelledby="tab-live">
+      <div class="lane lane-human">
+        <p class="kicker">01 · Human</p>
+        <h1 class="lane-title">What the customer typed</h1>
+        <form class="compose" data-compose>
+          <label class="sr-only" for="msg">Message</label>
+          <textarea id="msg" rows="5" maxlength="2000" placeholder="Type a Roman Urdu or Hindi-English banking message…" required></textarea>
+          <div class="compose-row">
+            <label class="select">
+              <span class="sr-only">Language pack</span>
+              <select data-pack-select aria-label="Language pack"></select>
+            </label>
+            <button class="btn btn-ink" type="submit" data-send>Run pipeline <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="hint mono">Ctrl + Enter to run</p>
+          <div class="error" role="alert" data-error hidden></div>
+        </form>
+        <div class="samples">
+          <p class="kicker">Samples written for this UI · not benchmark items</p>
+          <ul data-samples></ul>
+        </div>
+      </div>
+
+      <div class="lane lane-layer" aria-labelledby="layer-title">
+        <div class="layer-head">
+          <div>
+            <p class="kicker">02 · Farhang</p>
+            <h2 class="lane-title" id="layer-title">The pipeline</h2>
+            <p class="status mono" data-status aria-live="polite">Awaiting a message</p>
+          </div>
+          <canvas class="layer-gl" data-layer-gl aria-hidden="true"></canvas>
+        </div>
+        <div class="result" data-result>
+          <div class="empty">
+            <p class="h3">Follow the reasoning.</p>
+            <p class="muted">Run a message to see each stage's effect on each word: masking, language, spelling, entities, concepts, intent, urgency and route.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane lane-model on-ink" aria-labelledby="model-title">
+        <p class="kicker">03 · Your model or app</p>
+        <h2 class="lane-title" id="model-title">What it receives</h2>
+        <div data-model>
+          <p class="muted">The decision and the compact payload appear here. Raw text and private data never do.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
+      <div class="view-head">
+        <p class="kicker">Language as data</p>
+        <h1 class="h2">Language packs</h1>
+        <p class="lede">The active pack is used for every request from this tab until you change it.</p>
+      </div>
+      <div class="pack-cards" data-pack-cards></div>
+      <div class="compare">
+        <h2 class="h3">Same kind of message, two packs</h2>
+        <p class="muted">Concepts present in both results are drawn solid. Hinglish results are labelled Hindi-English.</p>
+        <div class="compare-grid" data-compare></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden>
+      <div class="view-head">
+        <p class="kicker">Measurement</p>
+        <h1 class="h2">Benchmark</h1>
+        <p class="lede">Shown exactly as the referee wrote it to <code>results/scores.json</code>. Nothing here is typed by hand.</p>
+      </div>
+      <div data-bench aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="view-insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <div class="view-head">
+        <p class="kicker">Learn and review</p>
+        <h1 class="h2">Insights and the review queue</h1>
+        <p class="lede">Low-confidence messages and unknown spellings wait here. One correction updates the graph with no retraining.</p>
+      </div>
+      <div class="insights-grid">
+        <section class="panel" aria-labelledby="ins-title">
+          <h2 class="h3" id="ins-title">Insights</h2>
+          <div data-insights aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="rev-title">
+          <div class="panel-head">
+            <h2 class="h3" id="rev-title">Review queue</h2>
+            <button type="button" class="btn btn-line btn-sm" data-review-refresh>Refresh</button>
+          </div>
+          <div data-review aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" data-drawer aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="kicker">Graph neighbourhood</p>
+        <h2 class="h3" id="drawer-title" data-drawer-title>…</h2>
+      </div>
+      <button type="button" class="btn btn-line btn-sm" data-drawer-close>Close</button>
+    </div>
+    <div data-drawer-body></div>
+  </aside>
+
+  <dialog class="dialog" data-conn-dialog aria-labelledby="conn-title">
+    <form method="dialog" class="dialog-body" data-conn-form>
+      <h2 class="h3" id="conn-title">Connect to the Farhang API</h2>
+      <p class="muted">
+        With no API, the console replays real responses recorded on
+        {new Date(replay.recorded_at).toDateString()} at <code>{replay.source_commit}</code>.
+        Run the API (for example <code>uvicorn api.main:app --port 8000</code>) and paste its address.
+      </p>
+      <label class="field">
+        <span>API base URL</span>
+        <input type="url" name="base" placeholder="http://127.0.0.1:8000" data-conn-input />
+      </label>
+      <p class="error" data-conn-error hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-line" data-conn-replay>Use replay</button>
+        <button type="submit" class="btn btn-ink" value="connect">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="tip mono" role="tooltip" id="tok-tip" data-tip hidden></div>
+
+  <script>
+    import { initConsole } from "../scripts/console/main.js";
+    initConsole();
+  </script>
+</Base>

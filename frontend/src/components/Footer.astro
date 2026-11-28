@@ -1,0 +1,22 @@
+---
+import replay from "../data/replay.json";
+
+const recorded = new Date(replay.recorded_at).toUTCString().replace(" GMT", " UTC");
+---
+
+<footer class="foot on-ink">
+  <div>
+    <p><strong>Farhang</strong> is a pre-LLM language layer for code-mixed Roman Urdu and English.</p>
+    <p>It is not a chatbot. It does not write answers to customers. It decides which messages need one.</p>
+  </div>
+  <div>
+    <p><strong>Replay data</strong></p>
+    <p>Recorded {recorded} from the API at <code>{replay.source_commit}</code>, contract <code>{replay.contract_version}</code>.</p>
+    <p>Sample messages were written for this interface. None are benchmark items.</p>
+  </div>
+  <div>
+    <p><strong>Built with</strong></p>
+    <p>Astro, GSAP and Three.js. Type in Newsreader, Schibsted Grotesk, Fragment Mono and Noto Nastaliq Urdu.</p>
+    <p><a href="https://github.com/m-ali1122/Farhang">Source on GitHub</a></p>
+  </div>
+</footer>
