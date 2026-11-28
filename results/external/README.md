@@ -31,7 +31,7 @@ queries. Balance, statements, human hand-off and fraud *calls* have no Banking77
 | Run | Accuracy | HANDLE precision | HANDLE coverage | Unauthorised-transaction escalation recall |
 |---|---|---|---|---|
 | Zero-shot (no Banking77 data) | 0.6175 | 0.8251 | 0.5575 | 0.5083 |
-| Trained with the mapped Banking77 **train** split (test split never seen) | **0.9513** | **0.974** | 0.8163 | **0.9083** |
+| Trained with the mapped Banking77 **train** split (test split never seen) | **0.955** | **0.9739** | 0.8137 | **0.925** |
 
 ## 3. Downstream: abusive-language detection (RUHSOLD, MIT; tweets, 3 annotators)
 
@@ -46,3 +46,14 @@ validation split (the published test split has no labels). Macro-F1 with bootstr
 Reading: no significant change. Farhang's preprocessing does not hurt an unrelated task and shrinks
 the character feature space by 16%, but a classifier with 7k labelled tweets already learns the
 spelling variation it needs.
+
+## 4. Classifier comparison (same data; Banking77 test and held-out Urdish gen_6)
+
+| Model | Banking77 acc | Urdish gen_6 acc | p50 latency |
+|---|---|---|---|
+| TF-IDF char n-grams + concepts (default) | 0.950 | 0.861 | ~2.5 ms |
+| Frozen multilingual MiniLM embeddings | 0.949 | 0.813 | ~26 ms |
+| Hybrid (TF-IDF + MiniLM) | 0.965 (McNemar p=0.0005 vs TF-IDF) | 0.857 (p=1.0) | ~28 ms |
+| TF-IDF + curated concept phrases + most-specific-signature scoring (adopted) | 0.955 | 0.890 (10 fixed, 4 broken; p=0.18) | ~3 ms |
+
+The hybrid is available as  but is not the default: its gain is English-only and it needs PyTorch in the container.

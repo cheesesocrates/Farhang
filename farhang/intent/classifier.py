@@ -13,6 +13,7 @@ calibration temperature is applied by ``farhang.intent`` (WP-M4).
 
 from __future__ import annotations
 
+import os
 import pickle
 from collections.abc import Sequence
 from pathlib import Path
@@ -22,7 +23,7 @@ import numpy as np
 
 from farhang.types import IntentClassifier, IntentFeatures
 
-__all__ = ["EmbedLrClassifier", "IntentClassifier", "TfidfLrClassifier", "load_classifier"]
+__all__ = ["EmbedLrClassifier", "HybridLrClassifier", "IntentClassifier", "TfidfLrClassifier", "load_classifier"]
 
 _ENCODERS: dict[str, Any] = {}
 
@@ -36,7 +37,8 @@ def _encoder(name: str) -> Any:
     if name not in _ENCODERS:
         from sentence_transformers import SentenceTransformer
 
-        _ENCODERS[name] = SentenceTransformer(name, device="cpu")
+        # CPU by default (serving); FARHANG_ENCODER_DEVICE=cuda speeds up offline training.
+        _ENCODERS[name] = SentenceTransformer(name, device=os.environ.get("FARHANG_ENCODER_DEVICE", "cpu"))
     return _ENCODERS[name]
 
 
@@ -109,9 +111,37 @@ class EmbedLrClassifier(_LrBase):
                 "concept_ids": self.concept_ids, "concept_scale": self.concept_scale}
 
 
+class HybridLrClassifier(_LrBase):
+    """Character n-gram TF-IDF and sentence embeddings side by side, plus concepts, in one LR."""
+
+    kind = "hybrid_lr"
+
+    def __init__(self, vec: Any, encoder_name: str, lr: Any, concept_ids: Sequence[str],
+                 concept_scale: float = 1.0, embed_scale: float = 1.0) -> None:
+        super().__init__(lr, concept_ids, concept_scale)
+        self.vec = vec
+        self.encoder_name = encoder_name
+        self.embed_scale = embed_scale
+
+    def _text_matrix(self, texts: list[str]) -> Any:
+        from scipy import sparse
+
+        emb = _encoder(self.encoder_name).encode(texts, batch_size=64, normalize_embeddings=True,
+                                                 show_progress_bar=False)
+        return sparse.hstack([self.vec.transform(texts), sparse.csr_matrix(emb * self.embed_scale)]).tocsr()
+
+    def _state(self) -> dict[str, Any]:
+        return {"kind": self.kind, "vec": self.vec, "encoder": self.encoder_name, "lr": self.lr,
+                "concept_ids": self.concept_ids, "concept_scale": self.concept_scale,
+                "embed_scale": self.embed_scale}
+
+
 def load_classifier(path: Path) -> _LrBase:
     with path.open("rb") as fh:
         st = pickle.load(fh)  # noqa: S301 - our own artifact; sha256 in model card
     if st["kind"] == "tfidf_lr":
         return TfidfLrClassifier(st["vec"], st["lr"], st["concept_ids"], st["concept_scale"])
+    if st["kind"] == "hybrid_lr":
+        return HybridLrClassifier(st["vec"], st["encoder"], st["lr"], st["concept_ids"], st["concept_scale"],
+                                  st.get("embed_scale", 1.0))
     return EmbedLrClassifier(st["encoder"], st["lr"], st["concept_ids"], st["concept_scale"])
