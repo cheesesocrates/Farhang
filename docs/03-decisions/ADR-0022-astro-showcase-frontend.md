@@ -10,6 +10,7 @@
 - Hosted on Vercel as static files. The console calls the Farhang API at a configurable base URL (CORS is open in v1, per the API spec).
 - When no API is reachable, the console **replays real responses** recorded from the API by `frontend/scripts/record-replay.mjs`, labelled with the record time and source commit. Replay is read-only.
 - 3D is rendered as stippled ink points with a custom shader, which keeps DESIGN §11.2 (no gradients, glows or robot imagery).
+- Visual identity (owner direction, 2026-11-28): a signature green taken from Pakistan's flag (`#01411C`) and made more vibrant (`#00A651`), plus a green tint in the paper, ink and night surfaces. This refines R-58's "one accent for urgency" for `frontend/` only: green is a brand colour and never carries meaning, and rubric red stays the only urgency colour. Type is Bodoni Moda (headings), Atkinson Hyperlegible Next (data) and Atkinson Hyperlegible Mono (tokens), chosen because Hyperlegible keeps similar letters apart when the product is comparing spellings.
 - `web/` and ADR-0015 stay as they are for the container. The container does not need Node.
 
 **Alternatives considered.**
