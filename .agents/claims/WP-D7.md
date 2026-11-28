@@ -3,7 +3,7 @@ agent: codex (launched by integrator)
 claimed_at: 2026-11-28T11:47:48+05:00
 branch: wp/WP-D7-splits
 worktree: ../farhang-wt/WP-D7
-status: in_progress
+status: review
 write_set:
   - data/splits.py
   - data/splits/
