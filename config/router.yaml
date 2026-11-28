@@ -1,5 +1,5 @@
 version: "1.0"
-tau: 0.50  # provisional: results/tuning/tau-proposal.json (synthetic dev, HANDLE precision 0.963, coverage 0.74); re-tune on human dev
+tau: 0.58  # provisional: results/tuning/tau-proposal.json (synthetic dev, HANDLE precision 0.960, coverage 0.69); re-tune on human dev
 target_precision: 0.95
 max_payload_chars: 1500
 llm_system_prompt_id: "farhang-banking-v1"
