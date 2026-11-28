@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-11-28T10:43:08.859Z",
-  "source_commit": "87b83231843a",
+  "recorded_at": "2026-11-28T13:20:32.711Z",
+  "source_commit": "f7957056cab8",
   "contract_version": "1.2",
   "note": "Real responses from the Farhang API, replayed when no live API is set.",
   "samples": [
@@ -66,11 +66,11 @@
     ],
     "models": {
       "intent_model": "intent-tfidf",
-      "intent_sha256": "4596cca8ef2b1784254e2cd2170f68cc9d586ce7ac8cef5afdfd70b414cbd4fa"
+      "intent_sha256": "6bda2416e2b9c82e52fd6bed50963cb492f2f4fa17232d664163e304332441b0"
     },
     "contract_version": "1.2",
     "git_sha": "unknown",
-    "uptime_s": 7.5918993999948725
+    "uptime_s": 20.474884099996416
   },
   "packs": {
     "packs": [
@@ -102,14 +102,14 @@
         ],
         "tuned": false,
         "intent_labels": 0,
-        "n_surfaces": 490,
-        "n_canonicals": 234
+        "n_surfaces": 2025,
+        "n_canonicals": 638
       }
     ]
   },
   "responses": {
     "transfer": {
-      "message_id": "1bee016c-c469-4895-9ec4-ea59be1968e4",
+      "message_id": "02c4ac1f-4215-4e52-a9ee-be54c21c780d",
       "pack_version": "ur-roman-en@1.0",
       "masked_text": "assalam o alaikum mere acc se 5k kat gaye easypaisa pe bheje the mila nhi, cnic <CNIC_1>",
       "normalised_text": "assalam o alaikum mere account se 5k kat gaye easypaisa par bheje the mila nahi , cnic <CNIC_1>",
@@ -445,15 +445,15 @@
       ],
       "intent": {
         "id": "transfer_failed",
-        "confidence": 0.672633,
+        "confidence": 0.672556,
         "alternatives": [
           [
             "unauthorized_transaction",
-            0.023446
+            0.023487
           ],
           [
             "fraud_report",
-            0.023394
+            0.02341
           ]
         ]
       },
@@ -561,21 +561,21 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.048,
-        "privacy": 0.079,
-        "tokenize": 0.085,
-        "lid": 1.033,
-        "normalise": 0.105,
-        "entities": 0.478,
-        "concepts": 0.355,
-        "intent": 1.355,
-        "route": 0.034,
-        "total": 3.671
+        "ingest": 0.053,
+        "privacy": 0.102,
+        "tokenize": 0.103,
+        "lid": 1.317,
+        "normalise": 0.147,
+        "entities": 0.557,
+        "concepts": 0.49,
+        "intent": 2.229,
+        "route": 0.045,
+        "total": 5.162
       },
       "contract_version": "1.2"
     },
     "fraud": {
-      "message_id": "f460ffdd-51aa-48b8-a43a-448e47b5038c",
+      "message_id": "9762de51-78bc-4c46-ad0a-df5cbd26c20f",
       "pack_version": "ur-roman-en@1.0",
       "masked_text": "koi bank se bol raha tha otp batao warna account band ho jayega",
       "normalised_text": "koi bank se bol raha tha otp batao warna account band ho jayega",
@@ -708,7 +708,9 @@
           "p": 0.9998,
           "src": "crf",
           "norm": "warna",
-          "method": "unknown_variant"
+          "method": "lookup",
+          "cluster": "UR:warna",
+          "score": 1
         },
         {
           "i": 9,
@@ -764,7 +766,9 @@
           "p": 0.9995,
           "src": "crf",
           "norm": "jayega",
-          "method": "unknown_variant"
+          "method": "lookup",
+          "cluster": "UR:jayega",
+          "score": 1
         }
       ],
       "entities": [],
@@ -810,11 +814,11 @@
       ],
       "intent": {
         "id": "fraud_report",
-        "confidence": 0.672688,
+        "confidence": 0.6727,
         "alternatives": [
           [
             "account_blocked",
-            0.023415
+            0.023404
           ],
           [
             "login_otp_issue",
@@ -831,9 +835,7 @@
       "route_reason": "critical",
       "action": null,
       "llm_payload": null,
-      "review_flags": [
-        "unknown_variant"
-      ],
+      "review_flags": [],
       "explanation": [
         [
           "koi",
@@ -872,6 +874,12 @@
           1
         ],
         [
+          "warna",
+          "warna",
+          "VARIANT_OF",
+          1
+        ],
+        [
           "band",
           "band",
           "VARIANT_OF",
@@ -880,6 +888,12 @@
         [
           "ho",
           "ho",
+          "VARIANT_OF",
+          1
+        ],
+        [
+          "jayega",
+          "jayega",
           "VARIANT_OF",
           1
         ],
@@ -921,21 +935,21 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.038,
-        "privacy": 0.041,
-        "tokenize": 0.063,
-        "lid": 0.763,
-        "normalise": 0.1,
-        "entities": 0.315,
-        "concepts": 0.307,
-        "intent": 1.26,
-        "route": 0.006,
-        "total": 2.973
+        "ingest": 0.047,
+        "privacy": 0.049,
+        "tokenize": 0.078,
+        "lid": 0.827,
+        "normalise": 0.057,
+        "entities": 0.321,
+        "concepts": 0.308,
+        "intent": 1.513,
+        "route": 0.007,
+        "total": 3.287
       },
       "contract_version": "1.2"
     },
     "unseen": {
-      "message_id": "4b412b5e-8992-4a9d-9ea5-b95ed102f977",
+      "message_id": "fe60a14f-52f9-4760-8d64-aaf05a222b31",
       "pack_version": "ur-roman-en@1.0",
       "masked_text": "mere pyse kat gaye lekin transfer nahi hua",
       "normalised_text": "mere pyse kat gaye lekin transfer nahi hua",
@@ -1010,7 +1024,9 @@
           "p": 0.9997,
           "src": "crf",
           "norm": "lekin",
-          "method": "unknown_variant"
+          "method": "lookup",
+          "cluster": "UR:lekin",
+          "score": 1
         },
         {
           "i": 5,
@@ -1078,15 +1094,15 @@
       ],
       "intent": {
         "id": "transfer_failed",
-        "confidence": 0.90745,
+        "confidence": 0.91375,
         "alternatives": [
           [
             "unauthorized_transaction",
-            0.092166
+            0.085456
           ],
           [
             "refund_request",
-            0.000301
+            0.000521
           ]
         ]
       },
@@ -1121,6 +1137,12 @@
           1
         ],
         [
+          "lekin",
+          "lekin",
+          "VARIANT_OF",
+          1
+        ],
+        [
           "nahi",
           "nahi",
           "VARIANT_OF",
@@ -1146,21 +1168,21 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.031,
-        "privacy": 0.035,
-        "tokenize": 0.043,
-        "lid": 0.5,
-        "normalise": 0.06,
-        "entities": 0.273,
-        "concepts": 0.257,
-        "intent": 1.232,
-        "route": 0.027,
-        "total": 2.52
+        "ingest": 0.038,
+        "privacy": 0.043,
+        "tokenize": 0.046,
+        "lid": 0.522,
+        "normalise": 0.064,
+        "entities": 0.274,
+        "concepts": 0.292,
+        "intent": 1.426,
+        "route": 0.034,
+        "total": 2.808
       },
       "contract_version": "1.2"
     },
     "card": {
-      "message_id": "8b695087-ffd3-4f58-8b10-d65c8d113d17",
+      "message_id": "7cc12849-6b24-4d9b-ba20-29d09a026e58",
       "pack_version": "ur-roman-en@1.0",
       "masked_text": "please mera card block kar do, <PHONE_1> pe call karo",
       "normalised_text": "please mera card block kar do , <PHONE_1> par call karo",
@@ -1352,15 +1374,15 @@
       ],
       "intent": {
         "id": "card_block",
-        "confidence": 0.672553,
+        "confidence": 0.672451,
         "alternatives": [
           [
             "fraud_report",
-            0.023517
+            0.023582
           ],
           [
-            "card_activation_pin",
-            0.023397
+            "out_of_scope",
+            0.023407
           ]
         ]
       },
@@ -1418,24 +1440,24 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.043,
-        "privacy": 0.074,
-        "tokenize": 0.065,
-        "lid": 0.775,
-        "normalise": 0.054,
-        "entities": 0.321,
-        "concepts": 0.315,
-        "intent": 1.409,
-        "route": 0.02,
-        "total": 3.189
+        "ingest": 0.04,
+        "privacy": 0.066,
+        "tokenize": 0.055,
+        "lid": 0.718,
+        "normalise": 0.061,
+        "entities": 0.318,
+        "concepts": 0.289,
+        "intent": 1.281,
+        "route": 0.038,
+        "total": 2.942
       },
       "contract_version": "1.2"
     },
     "vague": {
-      "message_id": "23c2ddd2-3e62-4297-9184-012609c06182",
+      "message_id": "20cc000b-5b5b-4f78-a2fd-424e765795b3",
       "pack_version": "ur-roman-en@1.0",
       "masked_text": "mujhe app ke baare mein kuch poochna tha",
-      "normalised_text": "mujhe app ke baare main kuch poochna tha",
+      "normalised_text": "mujhe app ke baray main kuch poochna tha",
       "masked_spans": [],
       "tokens": [
         {
@@ -1491,8 +1513,10 @@
           "lid": "UR",
           "p": 1,
           "src": "crf",
-          "norm": "baare",
-          "method": "unknown_variant"
+          "norm": "baray",
+          "method": "lookup",
+          "cluster": "UR:baray",
+          "score": 1
         },
         {
           "i": 4,
@@ -1564,15 +1588,15 @@
       ],
       "intent": {
         "id": "out_of_scope",
-        "confidence": 0.976911,
+        "confidence": 0.992215,
         "alternatives": [
           [
             "login_otp_issue",
-            0.006874
+            0.002573
           ],
           [
             "balance_inquiry",
-            0.005275
+            0.001564
           ]
         ]
       },
@@ -1584,20 +1608,20 @@
       "route_reason": "out_of_scope",
       "action": null,
       "llm_payload": {
-        "text": "mujhe app ke baare main kuch poochna tha",
+        "text": "mujhe app ke baray main kuch poochna tha",
         "truncated": false,
         "intents": [
           [
             "out_of_scope",
-            0.976911
+            0.992215
           ],
           [
             "login_otp_issue",
-            0.006874
+            0.002573
           ],
           [
             "balance_inquiry",
-            0.005275
+            0.001564
           ]
         ],
         "entities": [],
@@ -1624,6 +1648,12 @@
           1
         ],
         [
+          "baare",
+          "baray",
+          "VARIANT_OF",
+          1
+        ],
+        [
           "mein",
           "main",
           "VARIANT_OF",
@@ -1643,21 +1673,21 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.035,
-        "privacy": 0.04,
-        "tokenize": 0.053,
-        "lid": 0.574,
+        "ingest": 0.038,
+        "privacy": 0.043,
+        "tokenize": 0.057,
+        "lid": 0.617,
         "normalise": 0.069,
-        "entities": 0.27,
-        "concepts": 0.247,
-        "intent": 1.385,
-        "route": 0.017,
-        "total": 2.754
+        "entities": 0.329,
+        "concepts": 0.25,
+        "intent": 1.704,
+        "route": 0.031,
+        "total": 3.207
       },
       "contract_version": "1.2"
     },
     "hinglish": {
-      "message_id": "420aa1da-df50-44f8-8b17-9901dbbf4634",
+      "message_id": "995acdd0-2fc5-4e1a-8073-ea9f06288574",
       "pack_version": "hi-roman-en@1.0",
       "masked_text": "mere account se paise kat gaye lekin mile nahi",
       "normalised_text": "mere account se paise kat gaye lekin mile nahi",
@@ -1836,15 +1866,15 @@
       ],
       "intent": {
         "id": "transfer_failed",
-        "confidence": 0.672347,
+        "confidence": 0.671973,
         "alternatives": [
           [
             "unauthorized_transaction",
-            0.023714
+            0.023977
           ],
           [
             "account_blocked",
-            0.023402
+            0.023479
           ]
         ]
       },
@@ -1938,16 +1968,16 @@
         ]
       ],
       "timing_ms": {
-        "ingest": 0.038,
-        "privacy": 0.038,
-        "tokenize": 0.05,
-        "lid": 0.593,
-        "normalise": 0.043,
-        "entities": 0.395,
+        "ingest": 0.044,
+        "privacy": 0.043,
+        "tokenize": 0.058,
+        "lid": 0.677,
+        "normalise": 0.062,
+        "entities": 0.352,
         "concepts": 0.353,
-        "intent": 1.229,
-        "route": 0.024,
-        "total": 2.831
+        "intent": 1.891,
+        "route": 0.026,
+        "total": 3.583
       },
       "contract_version": "1.2"
     }
@@ -1983,6 +2013,12 @@
         },
         {
           "surface": "paisy",
+          "freq": 1,
+          "source": "seed",
+          "weight": 1
+        },
+        {
+          "surface": "paysay",
           "freq": 1,
           "source": "seed",
           "weight": 1
@@ -2097,6 +2133,12 @@
           "weight": 1
         },
         {
+          "surface": "nahe",
+          "freq": 1,
+          "source": "seed",
+          "weight": 1
+        },
+        {
           "surface": "nahee",
           "freq": 1,
           "source": "seed",
@@ -2128,6 +2170,12 @@
         },
         {
           "surface": "nhi",
+          "freq": 1,
+          "source": "seed",
+          "weight": 1
+        },
+        {
+          "surface": "ni",
           "freq": 1,
           "source": "seed",
           "weight": 1
@@ -2199,7 +2247,7 @@
   "review": {
     "items": [
       {
-        "message_id": "1bee016c-c469-4895-9ec4-ea59be1968e4",
+        "message_id": "02c4ac1f-4215-4e52-a9ee-be54c21c780d",
         "pack": "ur-roman-en",
         "masked_text": "assalam o alaikum mere acc se 5k kat gaye easypaisa pe bheje the mila nhi, cnic <CNIC_1>",
         "normalised_text": "assalam o alaikum mere account se 5k kat gaye easypaisa par bheje the mila nahi , cnic <CNIC_1>",
@@ -2219,68 +2267,22 @@
         "top3": [
           {
             "intent": "transfer_failed",
-            "confidence": 0.672633
+            "confidence": 0.672556
           },
           {
             "intent": "unauthorized_transaction",
-            "confidence": 0.023446
+            "confidence": 0.023487
           },
           {
             "intent": "fraud_report",
-            "confidence": 0.023394
+            "confidence": 0.02341
           }
         ],
         "status": "open",
-        "created_at": "2026-11-28T15:43:08.807867+05:00"
+        "created_at": "2026-11-28T18:20:32.653196+05:00"
       },
       {
-        "message_id": "f460ffdd-51aa-48b8-a43a-448e47b5038c",
-        "pack": "ur-roman-en",
-        "masked_text": "koi bank se bol raha tha otp batao warna account band ho jayega",
-        "normalised_text": "koi bank se bol raha tha otp batao warna account band ho jayega",
-        "flagged_tokens": [
-          {
-            "idx": 8,
-            "text": "warna",
-            "lid": "UR",
-            "norm": "warna",
-            "cluster": null,
-            "score": 0,
-            "method": "unknown_variant",
-            "start": 35,
-            "end": 40
-          },
-          {
-            "idx": 12,
-            "text": "jayega",
-            "lid": "UR",
-            "norm": "jayega",
-            "cluster": null,
-            "score": 0,
-            "method": "unknown_variant",
-            "start": 57,
-            "end": 63
-          }
-        ],
-        "top3": [
-          {
-            "intent": "fraud_report",
-            "confidence": 0.672688
-          },
-          {
-            "intent": "account_blocked",
-            "confidence": 0.023415
-          },
-          {
-            "intent": "login_otp_issue",
-            "confidence": 0.023379
-          }
-        ],
-        "status": "open",
-        "created_at": "2026-11-28T15:43:08.815609+05:00"
-      },
-      {
-        "message_id": "4b412b5e-8992-4a9d-9ea5-b95ed102f977",
+        "message_id": "fe60a14f-52f9-4760-8d64-aaf05a222b31",
         "pack": "ur-roman-en",
         "masked_text": "mere pyse kat gaye lekin transfer nahi hua",
         "normalised_text": "mere pyse kat gaye lekin transfer nahi hua",
@@ -2295,53 +2297,31 @@
             "method": "unknown_variant",
             "start": 5,
             "end": 9
-          },
-          {
-            "idx": 4,
-            "text": "lekin",
-            "lid": "UR",
-            "norm": "lekin",
-            "cluster": null,
-            "score": 0,
-            "method": "unknown_variant",
-            "start": 19,
-            "end": 24
           }
         ],
         "top3": [
           {
             "intent": "transfer_failed",
-            "confidence": 0.90745
+            "confidence": 0.91375
           },
           {
             "intent": "unauthorized_transaction",
-            "confidence": 0.092166
+            "confidence": 0.085456
           },
           {
             "intent": "refund_request",
-            "confidence": 0.000301
+            "confidence": 0.000521
           }
         ],
         "status": "open",
-        "created_at": "2026-11-28T15:43:08.821838+05:00"
+        "created_at": "2026-11-28T18:20:32.668756+05:00"
       },
       {
-        "message_id": "23c2ddd2-3e62-4297-9184-012609c06182",
+        "message_id": "20cc000b-5b5b-4f78-a2fd-424e765795b3",
         "pack": "ur-roman-en",
         "masked_text": "mujhe app ke baare mein kuch poochna tha",
-        "normalised_text": "mujhe app ke baare main kuch poochna tha",
+        "normalised_text": "mujhe app ke baray main kuch poochna tha",
         "flagged_tokens": [
-          {
-            "idx": 3,
-            "text": "baare",
-            "lid": "UR",
-            "norm": "baare",
-            "cluster": null,
-            "score": 0,
-            "method": "unknown_variant",
-            "start": 13,
-            "end": 18
-          },
           {
             "idx": 5,
             "text": "kuch",
@@ -2368,19 +2348,19 @@
         "top3": [
           {
             "intent": "out_of_scope",
-            "confidence": 0.976911
+            "confidence": 0.992215
           },
           {
             "intent": "login_otp_issue",
-            "confidence": 0.006874
+            "confidence": 0.002573
           },
           {
             "intent": "balance_inquiry",
-            "confidence": 0.005275
+            "confidence": 0.001564
           }
         ],
         "status": "open",
-        "created_at": "2026-11-28T15:43:08.835743+05:00"
+        "created_at": "2026-11-28T18:20:32.684830+05:00"
       }
     ]
   },
@@ -2397,7 +2377,7 @@
     "body": {
       "error": "not_found",
       "detail": "Benchmark results are unavailable",
-      "request_id": "20d7d1ed-0d93-4ee0-8b26-9ca42033b4b1"
+      "request_id": "db0103ae-3df5-4c70-ae18-81915ce7c591"
     }
   }
 }
