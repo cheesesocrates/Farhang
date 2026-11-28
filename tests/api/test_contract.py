@@ -11,7 +11,7 @@ from farhang.types import (IntentResult, IntentScore, LidTag, ModelBundle, NormT
 @pytest.fixture
 def client(app_config, mini_pack, tmp_path):
     class StubPipeline:
-        cfg = app_config.model_copy(update={"paths": app_config.paths.model_copy(update={"results": tmp_path / "results"})})
+        cfg = app_config.model_copy(update={"paths": app_config.paths.model_copy(update={"results": tmp_path / "results", "state": tmp_path / "state"})})
         packs = {mini_pack.id: mini_pack}
         models = ModelBundle()
 
@@ -81,11 +81,17 @@ def test_degraded_startup(tmp_path):
 def test_review_feedback_and_dismiss(client):
     client.post("/v1/understand", json={"text": "hello", "pack": "xx-mini"})
     assert len(client.get("/v1/review", params={"pack": "xx-mini"}).json()["items"]) == 1
+
+    # empty feedback resolves the item (no corrections, no intent)
     response = client.post("/v1/feedback", json={"message_id": "m1", "reviewer": "r"})
-    assert response.status_code == 503
-    assert response.json()["error"] == "overlay_unavailable"
+    assert response.status_code == 200
+    assert response.json() == {"applied": [], "item_status": "resolved"}
+    assert client.get("/v1/review", params={"pack": "xx-mini"}).json()["items"] == []
+    assert client.post("/v1/review/m1/dismiss").status_code == 409  # already_closed
+
+    # re-queue and dismiss
+    client.post("/v1/understand", json={"text": "hello", "pack": "xx-mini"})
     assert client.post("/v1/review/m1/dismiss").json()["item_status"] == "dismissed"
-    assert client.post("/v1/feedback", json={"message_id": "m1", "reviewer": "r"}).status_code == 409
     assert client.post("/v1/review/missing/dismiss").status_code == 404
 
 
