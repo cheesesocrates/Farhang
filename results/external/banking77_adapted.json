@@ -1,0 +1,59 @@
+{
+ "dataset": "Banking77 test (mapped subset)",
+ "items": 800,
+ "accuracy": 0.9513,
+ "handle_coverage": 0.8163,
+ "handle_precision": 0.974,
+ "critical_recall_unauthorized": 0.9083,
+ "per_intent_accuracy": {
+  "card_activation_pin": 0.95,
+  "card_block": 0.8625,
+  "charges_dispute": 0.965,
+  "login_otp_issue": 1.0,
+  "refund_request": 0.9833,
+  "transfer_failed": 0.9833,
+  "unauthorized_transaction": 0.9083
+ },
+ "top_confusions": [
+  [
+   "card_block",
+   "unauthorized_transaction",
+   5
+  ],
+  [
+   "unauthorized_transaction",
+   "charges_dispute",
+   5
+  ],
+  [
+   "card_activation_pin",
+   "account_blocked",
+   4
+  ],
+  [
+   "unauthorized_transaction",
+   "card_block",
+   3
+  ],
+  [
+   "unauthorized_transaction",
+   "refund_request",
+   3
+  ],
+  [
+   "card_block",
+   "account_blocked",
+   3
+  ],
+  [
+   "charges_dispute",
+   "refund_request",
+   2
+  ],
+  [
+   "charges_dispute",
+   "transfer_failed",
+   2
+  ]
+ ]
+}

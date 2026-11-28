@@ -31,7 +31,7 @@ queries. Balance, statements, human hand-off and fraud *calls* have no Banking77
 | Run | Accuracy | HANDLE precision | HANDLE coverage | Unauthorised-transaction escalation recall |
 |---|---|---|---|---|
 | Zero-shot (no Banking77 data) | 0.6175 | 0.8251 | 0.5575 | 0.5083 |
-| Trained with the mapped Banking77 **train** split | see `banking77_adapted.json` | | | |
+| Trained with the mapped Banking77 **train** split (test split never seen) | **0.9513** | **0.974** | 0.8163 | **0.9083** |
 
 ## 3. Downstream: abusive-language detection (RUHSOLD, MIT; tweets, 3 annotators)
 
