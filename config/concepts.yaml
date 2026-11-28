@@ -1,0 +1,42 @@
+version: "1.0"
+concepts:
+  MONEY: {gloss_en: "money", gloss_ur: "paise"}
+  BALANCE: {gloss_en: "balance", gloss_ur: "baqaya"}
+  DEBITED: {gloss_en: "money deducted", gloss_ur: "paise kat gaye"}
+  NOT_RECEIVED: {gloss_en: "not received", gloss_ur: "nahi mila"}
+  TRANSFER: {gloss_en: "send or transfer", gloss_ur: "bhejna ya transfer karna"}
+  WRONG_RECIPIENT: {gloss_en: "sent to wrong party", gloss_ur: "galat number ya account par bhejna"}
+  REFUND: {gloss_en: "money back", gloss_ur: "paise wapas"}
+  CARD: {gloss_en: "card", gloss_ur: "card"}
+  LOST: {gloss_en: "lost or stolen", gloss_ur: "gum ya chori ho gaya"}
+  BLOCK: {gloss_en: "block or freeze action", gloss_ur: "block ya band karna"}
+  ACCOUNT: {gloss_en: "account", gloss_ur: "khata"}
+  FROZEN: {gloss_en: "account frozen or blocked", gloss_ur: "account freeze ya band ho gaya"}
+  PIN: {gloss_en: "personal identification number", gloss_ur: "pin code"}
+  ACTIVATE: {gloss_en: "activate or new", gloss_ur: "activate ya chalu karna"}
+  OTP: {gloss_en: "one-time password", gloss_ur: "otp ya code"}
+  NOT_ARRIVING: {gloss_en: "not arriving", gloss_ur: "nahi aa raha"}
+  LOGIN: {gloss_en: "log in", gloss_ur: "login ya sign in karna"}
+  APP: {gloss_en: "the app", gloss_ur: "mobile app"}
+  BILL: {gloss_en: "utility bill", gloss_ur: "bijli gas ya pani ka bill"}
+  PENDING: {gloss_en: "pending", gloss_ur: "pending ya ruka hua"}
+  FEE: {gloss_en: "charge or fee", gloss_ur: "charges ya fee"}
+  WHY: {gloss_en: "asking reason", gloss_ur: "kyun ya kis wajah se"}
+  STATEMENT: {gloss_en: "statement", gloss_ur: "account statement ya record"}
+  COMPLAINT: {gloss_en: "complaint", gloss_ur: "shikayat"}
+  STATUS: {gloss_en: "status", gloss_ur: "status ya kya bana"}
+  HUMAN: {gloss_en: "a human agent", gloss_ur: "insaan ya agent"}
+  TALK: {gloss_en: "speak to", gloss_ur: "baat karna"}
+  FRAUD_SIGNAL: {gloss_en: "fraud indicator", gloss_ur: "fraud dhoka ya scam"}
+  CALLER_CLAIMS_BANK: {gloss_en: "caller claims to be bank", gloss_ur: "caller khud ko bank se kehta hai"}
+  ASKED_BY_CALLER: {gloss_en: "someone asked for credentials", gloss_ur: "caller ne maloomat maangi"}
+  UNAUTHORIZED: {gloss_en: "not done by me", gloss_ur: "maine nahi kiya"}
+  TRANSACTION: {gloss_en: "transaction", gloss_ur: "transaction ya len den"}
+
+# Single concepts raise urgency; credential-request pairs are always critical.
+fraud_concepts: [FRAUD_SIGNAL, UNAUTHORIZED]
+fraud_pairs:
+  - [OTP, ASKED_BY_CALLER]
+  - [PIN, ASKED_BY_CALLER]
+  - [CALLER_CLAIMS_BANK, ASKED_BY_CALLER]
+high_concepts: [LOST, FROZEN, WRONG_RECIPIENT]

@@ -1,0 +1,7 @@
+# Roman Urdu–English pack
+
+Prepared for WP-K1. Roman Urdu has no single standard spelling; this pack uses readable lower-case forms such as `kya`, `nahi`, `paise`, `hai`, `kar` and `par`. Grammatical forms stay distinct; common spelling variants map to the same canonical. English terms retain English spellings. Ambiguous short forms are listed as homographs and require language context; seed entries are not evidence that a form is always Urdu.
+
+The seed resources in `data/lid/seed_resources/` and `data/lid/stage1_resources/` were consulted; additional spellings, phrases and entity aliases were authored for this pack. No external dataset is incorporated or licence asserted. The corpus is synthetic, authored for this pack, and is not human-collected data or benchmark material. See `corpus/README.md`. Thresholds and weights are the documented initial defaults, not tuned results. The graph has not been built and build time has not been measured.
+
+Known gaps: phrase and variant coverage is incomplete; `kiya` can mean either "did" or "what" and is kept as `kiya` for the former, while the latter needs context. Ambiguous `kal` and `parson` are encoded as past dates and need contextual disambiguation. Arabic-script aliases need native review. Fraud mappings require independent review and evaluation; they are not a guarantee of detection. The CRF model and tuning artifacts are separate work packages.

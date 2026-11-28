@@ -1,0 +1,5 @@
+version: "1.0"
+tau: 0.80
+target_precision: 0.95
+max_payload_chars: 1500
+llm_system_prompt_id: "farhang-banking-v1"

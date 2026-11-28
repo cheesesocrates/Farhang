@@ -1,0 +1,30 @@
+{
+  "data_sources": {
+    "synthetic": 1439
+  },
+  "dev_size": 216,
+  "model": "tfidf",
+  "note": "dev split drawn from the same (mostly synthetic) pool; not a benchmark number",
+  "points": [
+    {
+      "dev_accuracy": 0.7639,
+      "dev_macro_f1": 0.7673,
+      "train_examples": 250
+    },
+    {
+      "dev_accuracy": 0.8287,
+      "dev_macro_f1": 0.8278,
+      "train_examples": 500
+    },
+    {
+      "dev_accuracy": 0.875,
+      "dev_macro_f1": 0.879,
+      "train_examples": 1000
+    },
+    {
+      "dev_accuracy": 0.9028,
+      "dev_macro_f1": 0.9056,
+      "train_examples": 1223
+    }
+  ]
+}

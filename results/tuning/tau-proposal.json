@@ -1,0 +1,263 @@
+{
+  "alpha_used": 0.5,
+  "at_proposed": {
+    "coverage": 0.6898,
+    "precision": 0.9597,
+    "tau": 0.58
+  },
+  "note": "dev split of synthetic data; re-run on human dev data before adopting",
+  "proposed_tau": 0.58,
+  "sweep": [
+    {
+      "coverage": 0.7315,
+      "precision": 0.943,
+      "tau": 0.5
+    },
+    {
+      "coverage": 0.7315,
+      "precision": 0.943,
+      "tau": 0.51
+    },
+    {
+      "coverage": 0.7315,
+      "precision": 0.943,
+      "tau": 0.52
+    },
+    {
+      "coverage": 0.7222,
+      "precision": 0.9487,
+      "tau": 0.53
+    },
+    {
+      "coverage": 0.7176,
+      "precision": 0.9484,
+      "tau": 0.54
+    },
+    {
+      "coverage": 0.7083,
+      "precision": 0.9477,
+      "tau": 0.55
+    },
+    {
+      "coverage": 0.6991,
+      "precision": 0.947,
+      "tau": 0.56
+    },
+    {
+      "coverage": 0.6991,
+      "precision": 0.947,
+      "tau": 0.57
+    },
+    {
+      "coverage": 0.6898,
+      "precision": 0.9597,
+      "tau": 0.58
+    },
+    {
+      "coverage": 0.6898,
+      "precision": 0.9597,
+      "tau": 0.59
+    },
+    {
+      "coverage": 0.6852,
+      "precision": 0.9662,
+      "tau": 0.6
+    },
+    {
+      "coverage": 0.6806,
+      "precision": 0.966,
+      "tau": 0.61
+    },
+    {
+      "coverage": 0.6759,
+      "precision": 0.9658,
+      "tau": 0.62
+    },
+    {
+      "coverage": 0.6713,
+      "precision": 0.9655,
+      "tau": 0.63
+    },
+    {
+      "coverage": 0.662,
+      "precision": 0.965,
+      "tau": 0.64
+    },
+    {
+      "coverage": 0.6574,
+      "precision": 0.9718,
+      "tau": 0.65
+    },
+    {
+      "coverage": 0.6528,
+      "precision": 0.9716,
+      "tau": 0.66
+    },
+    {
+      "coverage": 0.5741,
+      "precision": 0.9758,
+      "tau": 0.67
+    },
+    {
+      "coverage": 0.2778,
+      "precision": 0.9667,
+      "tau": 0.68
+    },
+    {
+      "coverage": 0.2778,
+      "precision": 0.9667,
+      "tau": 0.69
+    },
+    {
+      "coverage": 0.2778,
+      "precision": 0.9667,
+      "tau": 0.7
+    },
+    {
+      "coverage": 0.2778,
+      "precision": 0.9667,
+      "tau": 0.71
+    },
+    {
+      "coverage": 0.2731,
+      "precision": 0.9661,
+      "tau": 0.72
+    },
+    {
+      "coverage": 0.2731,
+      "precision": 0.9661,
+      "tau": 0.73
+    },
+    {
+      "coverage": 0.2685,
+      "precision": 0.9655,
+      "tau": 0.74
+    },
+    {
+      "coverage": 0.2685,
+      "precision": 0.9655,
+      "tau": 0.75
+    },
+    {
+      "coverage": 0.2639,
+      "precision": 0.9649,
+      "tau": 0.76
+    },
+    {
+      "coverage": 0.2639,
+      "precision": 0.9649,
+      "tau": 0.77
+    },
+    {
+      "coverage": 0.2593,
+      "precision": 0.9643,
+      "tau": 0.78
+    },
+    {
+      "coverage": 0.2593,
+      "precision": 0.9643,
+      "tau": 0.79
+    },
+    {
+      "coverage": 0.2546,
+      "precision": 0.9818,
+      "tau": 0.8
+    },
+    {
+      "coverage": 0.2546,
+      "precision": 0.9818,
+      "tau": 0.81
+    },
+    {
+      "coverage": 0.25,
+      "precision": 0.9815,
+      "tau": 0.82
+    },
+    {
+      "coverage": 0.2454,
+      "precision": 0.9811,
+      "tau": 0.83
+    },
+    {
+      "coverage": 0.2361,
+      "precision": 0.9804,
+      "tau": 0.84
+    },
+    {
+      "coverage": 0.2315,
+      "precision": 0.98,
+      "tau": 0.85
+    },
+    {
+      "coverage": 0.2315,
+      "precision": 0.98,
+      "tau": 0.86
+    },
+    {
+      "coverage": 0.2269,
+      "precision": 0.9796,
+      "tau": 0.87
+    },
+    {
+      "coverage": 0.2222,
+      "precision": 0.9792,
+      "tau": 0.88
+    },
+    {
+      "coverage": 0.2176,
+      "precision": 0.9787,
+      "tau": 0.89
+    },
+    {
+      "coverage": 0.213,
+      "precision": 0.9783,
+      "tau": 0.9
+    },
+    {
+      "coverage": 0.2037,
+      "precision": 0.9773,
+      "tau": 0.91
+    },
+    {
+      "coverage": 0.1944,
+      "precision": 0.9762,
+      "tau": 0.92
+    },
+    {
+      "coverage": 0.1898,
+      "precision": 0.9756,
+      "tau": 0.93
+    },
+    {
+      "coverage": 0.1806,
+      "precision": 0.9744,
+      "tau": 0.94
+    },
+    {
+      "coverage": 0.1713,
+      "precision": 0.973,
+      "tau": 0.95
+    },
+    {
+      "coverage": 0.162,
+      "precision": 0.9714,
+      "tau": 0.96
+    },
+    {
+      "coverage": 0.1343,
+      "precision": 0.9655,
+      "tau": 0.97
+    },
+    {
+      "coverage": 0.1157,
+      "precision": 0.96,
+      "tau": 0.98
+    },
+    {
+      "coverage": 0.088,
+      "precision": 0.9474,
+      "tau": 0.99
+    }
+  ],
+  "target_precision": 0.95
+}
