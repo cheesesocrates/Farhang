@@ -77,6 +77,7 @@ class Pipeline:
         tags = timed("lid", lid.tag, tokens, pk)
         norm = timed("normalise", normalise.normalise, tokens, tags, pk)
         _check_invariants(tokens, tags, norm)
+        norm = [n.model_copy(update={"start": t.start, "end": t.end}) for n, t in zip(norm, tokens)]
         ents = timed("entities", entities_stage.resolve, norm, pk, now)
         hits = timed("concepts", concepts_stage.extract, norm, pk, self.cfg)
 

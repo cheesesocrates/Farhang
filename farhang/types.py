@@ -18,7 +18,7 @@ from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "1.1"
+CONTRACT_VERSION = "1.2"
 
 Lid = Literal["UR", "EN", "OTH"]
 GoldLid = Literal["UR", "EN", "OTH", "IGN"]
@@ -108,6 +108,8 @@ class NormToken(BaseModel):
     cluster: str | None = None
     score: float = 1.0
     method: NormMethod
+    start: int | None = None  # v1.2: char offset into the original text (set by the pipeline)
+    end: int | None = None
 
 
 class EntityMatch(BaseModel):

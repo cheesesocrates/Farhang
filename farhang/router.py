@@ -22,7 +22,8 @@ class _Slots(dict):  # type: ignore[type-arg]
 
 def _pretty_entity(e: EntityMatch) -> str:
     if e.id:
-        return e.id.split(":", 1)[-1].replace("-", " ").replace("_", " ").title()
+        name = e.id.split(":", 1)[-1].replace("-", " ").replace("_", " ")
+        return name.upper() if len(name) <= 4 else name.title()  # hbl -> HBL, meezan -> Meezan
     return e.surface
 
 
