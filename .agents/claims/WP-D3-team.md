@@ -5,4 +5,4 @@ branch: wp/WP-D3-team-team
 worktree: ../farhang-wt/WP-D3-team
 status: in_progress
 write_set:
-  - data/synthetic/team_v3.jsonl
+  - data/synthetic/team_v3_oos.jsonl
