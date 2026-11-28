@@ -1,0 +1,11 @@
+{
+ "pack": "ur-roman-en",
+ "same_pairs": 1259,
+ "different_pairs": 1259,
+ "recall": 0.5711,
+ "precision": 0.9587,
+ "f1": 0.7158,
+ "different_kept_apart": 0.9754,
+ "unknown_surface_rate": 0.4796,
+ "surfaces": 2592
+}
