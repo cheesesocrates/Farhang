@@ -54,7 +54,7 @@
   font-family: var(--display);
   font-optical-sizing: auto;
   font-weight: 900;
-  font-size: clamp(48px, 12.5vw, 230px);
+  font-size: clamp(52px, 14vw, 250px);
   line-height: 0.84;
   letter-spacing: -0.005em;
   text-transform: uppercase;
@@ -846,7 +846,7 @@
   }
 
   .hero-title {
-    font-size: 12vw;
+    font-size: 15.5vw;
   }
 
   .hero-foot {
