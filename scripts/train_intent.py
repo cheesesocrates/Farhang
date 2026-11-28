@@ -44,7 +44,7 @@ from farhang.types import IntentFeatures, ModelBundle, NumberRules, Pack, Phonet
 SEED = 13
 PKT = timezone(timedelta(hours=5))
 ENCODER = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/team_*.jsonl", "data/synthetic/noise.jsonl", "data/human/ur/train*.jsonl"]
+DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/team_*.jsonl", "data/external/*.jsonl", "data/synthetic/noise.jsonl", "data/human/ur/train*.jsonl"]
 
 
 # ------------------------------------------------------------------ data
@@ -286,7 +286,8 @@ def main() -> None:
     card = {
         "name": f"intent-{best_kind}", "domain": "banking", "trained_at": datetime.now(PKT).isoformat(timespec="seconds"),
         "git_sha": git_sha(), "seed": SEED, "featurised_with": pack_version,
-        "data_sources": {"human": src.get("human", 0), "synthetic": src.get("synthetic", 0), "noise": src.get("noise", 0)},
+        "data_sources": {"human": src.get("human", 0), "synthetic": src.get("synthetic", 0), "noise": src.get("noise", 0),
+                         "external": src.get("external", 0)},
         "data_files": sorted({r["_file"] for r in recs}), "train_size": len(tr), "dev_size": len(dv),
         "candidates": {k: v[2] for k, v in results.items()}, "dev_metrics": dev_m, "calibration": calib,
         "external_models": [{"name": ENCODER, "version": "hf-hub", "licence": "Apache-2.0"}] if best_kind == "embed" else [],

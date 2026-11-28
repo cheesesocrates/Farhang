@@ -1,0 +1,16 @@
+{
+ "source": "Dakshina v1.0 romanized Urdu (CC BY-SA 4.0)",
+ "sentences_aligned": 9170,
+ "native_words": 15008,
+ "min_count": 2,
+ "fit": {
+  "native_words": 2877,
+  "same_pairs": 1464,
+  "different_pairs": 1464
+ },
+ "eval": {
+  "native_words": 3020,
+  "same_pairs": 1426,
+  "different_pairs": 1426
+ }
+}

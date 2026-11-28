@@ -16,10 +16,10 @@ Produce and manage every dataset: human-written messages (test + train), annotat
 ## Record schema (every JSONL record)
 ```json
 {"msg_id":"ur-000123","text":"…","intent":"transfer_failed","urgency":"HIGH",
- "source":"human|synthetic|noise","writer_id":"w17","lang":"ur|hi",
+ "source":"human|synthetic|noise|external","writer_id":"w17","lang":"ur|hi|en",
  "collected_at":"2026-11-28T02:10:00+05:00","notes":null}
 ```
-`writer_id` is required when `source == "human"`. It is a random code, never a name.
+`writer_id` is required when `source == "human"`. `external` = a public human-written dataset with a compatible licence (listed in `data/LICENSES.md`), label-mapped to our intents, stored under `data/external/`; training only, never benchmark material. It is a random code, never a name.
 
 ## Normative rules
 - Write `guidelines.md` **before** any labelling (DESIGN §7.4). The owner signs it off.
