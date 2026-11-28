@@ -1,8 +1,8 @@
 wp: WP-P5
 status: review
-updated_at: 2026-11-28T22:00:00+05:00
+updated_at: 2026-11-28T22:45:00+05:00
 branch: frontend
-head_commit: d8d9724 before the redesign commit (main merged in at f795705, upstream 49b4bd3)
+head_commit: baa6cb6 plus the replay re-record (upstream main 53c596e merged in)
 
 ## Done
 - `frontend/`: Astro 6.4.8 static site with GSAP 3.15.1 and Three.js 0.187.0 (owner-approved dependencies).
@@ -10,6 +10,7 @@ head_commit: d8d9724 before the redesign commit (main merged in at f795705, upst
 - Console `/console`: Human → Farhang → Model lanes. All 8 UC-05 sections, token tooltips on hover and focus, "Send to review" for unknown variants, graph neighbourhood drawer (UC-07), Packs tab with pack switching and two-pack comparison (UC-08, "Hindi-English" label), Benchmark tab with the 404 empty state (UC-14), Insights and Review queue with corrections, homograph confirmation and dismiss (UC-06, UC-15).
 - Live vs replay: `?api=`, the connection dialog, or `PUBLIC_FARHANG_API`. Replay uses only responses recorded from the real API by `frontend/scripts/record-replay.mjs`, labelled in the header and footer, read-only.
 - Merged `main` (team lexicon, retrained intent model) into `frontend` with no conflicts, then re-recorded replay at `f7957056cab8`. More words now resolve by lookup and the review queue has 3 items; `pyse` is still an unknown variant, so the learning-loop demo holds.
+- Merged `main` again at `baa6cb6` (intent retrain on curated phrases, specificity scoring, curated concept phrases) and re-recorded replay at `baa6cb62805c`. The ur pack now has 3668 surfaces and 1347 canonicals; the three route examples still land on HANDLE, LLM and HUMAN_PRIORITY; `pyse` is still an unknown variant. One request now takes 7.1 ms on the local machine. The owner asked for this branch to be merged into `main` on 2026-11-28.
 - Deployed to Vercel (owner's request): project `farhang`, https://farhang-rust.vercel.app, status Ready, `/` and `/console` return 200 and render.
 
 ## Tests
@@ -31,7 +32,7 @@ head_commit: d8d9724 before the redesign commit (main merged in at f795705, upst
 ## Open items / risks
 - The API is not publicly hosted yet, so the public console runs in replay mode. When WP-P3's Space is up, set `PUBLIC_FARHANG_API` in Vercel and redeploy.
 - Replay data is a snapshot. Re-run `npm run record -- <api>` before the demo if the pipeline changes.
-- Vercel production last deployed on 2026-11-28 (deployment `farhang-q6m49tw5r`, before the redesign). The redesign is committed but not deployed until the owner says so.
+- Vercel production was last deployed from `9ebf852` (deployment `farhang-o95664kkk`). Later copy changes and the re-recorded replay are not deployed until the owner says so.
 - Calling a `localhost` API from the HTTPS site can trigger Chrome's local-network permission prompt.
 - Not yet done: screen-reader pass, frame-rate check on low-end phones (the hero renders two passes per frame), a lighter Three.js chunk.
 - `README.md` (WP-P4) does not mention the hosted frontend yet.
