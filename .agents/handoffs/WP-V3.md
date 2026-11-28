@@ -1,6 +1,6 @@
 wp: WP-V3
 status: review
-updated_at: 2026-11-28T13:05:00+05:00
+updated_at: 2026-11-28T14:20:00+05:00
 branch: wp/WP-V3-baseline
 head_commit: 6f49217
 
@@ -33,17 +33,21 @@ head_commit: 6f49217
 - **benchmark/probe.py** — sends one fixed label-only item per model with the same schema,
   temperature 0 and reasoning off. Records `{structured_output, reasoning_off, price_in,
   price_out, served_provider, excluded, reason, output_tokens_per_word,
-  transport_failures}` per model and writes `usable_models` and `transport_failures` to
-  `results/probe.json` (FR-39, R-44). Reasoning-off is judged by completion tokens per word
-  against a documented ceiling.
+  transport_failures, prompt_tokens, completion_tokens, cost_usd}` per model and writes
+  `usable_models`, `transport_failures`, cumulative `cost_usd`, `cap_usd` and `cap_reached`
+  to `results/probe.json` (FR-39, R-44). Reasoning-off is judged by completion tokens per
+  word against a documented ceiling. **The probe also spends money**, so `run_probe`
+  requires `cap_usd` and stops between models once cumulative cost reaches it, and `main()`
+  refuses without `--i-have-owner-approval` and a positive `--cap-usd` (exit 2); a run that
+  hit the cap exits 4 (AGENTS §8, R-43, UC-13 extension "*a").
 - **Tests (tests/benchmark/runner/)** — local `http.server` mock in a thread; scripted
   replies; request-body capture. Every UC-13 acceptance id has a test whose name contains it.
 
 ## Tests
 
 - command: `python -m pytest tests/benchmark/runner -q`
-- result: `57 passed in 15.80s`
-- full suite: `python -m pytest -q` -> `453 passed in 21.13s` (no pre-existing failures).
+- result: `62 passed in 17.46s`
+- full suite: `python -m pytest -q` -> `458 passed in 22.77s` (no pre-existing failures).
 
 Acceptance id coverage:
 - AT-13.1 `test_runner_mock.py::test_AT_13_1_valid_replies_write_predictions_and_telemetry`
@@ -72,7 +76,9 @@ top level for the referee.
 - R-40 one builder + hash per prediction: enforced; AT-13.4 asserts identical hashes.
 - R-41 decoding / reasoning off / pinned provider: fixed body; `test_decoding_parameters_match_adr_0014`.
 - R-42 one correction turn, still invalid = wrong: `test_runner_correction.py` (BR-15).
-- R-43 telemetry + cap + resumable + owner flag: `test_runner_cap.py`, `test_runner_mock.py`.
+- R-43 telemetry + cap + resumable + owner flag: `test_runner_cap.py`, `test_runner_mock.py`;
+  the probe's own cap + owner flag: `test_probe_stops_between_models_once_the_cap_is_reached`,
+  `test_probe_main_refuses_without_owner_approval`, `test_probe_main_refuses_without_cap`.
 - R-44 probe first, exclusions recorded: `test_probe.py`.
 - R-25/R-20 masked input only: `test_baseline_masked.py` (real privacy masker, canary absent).
 - R-53 stdlib only: `test_stdlib_only.py` AST scan + `test_prediction_format.py` no-farhang scan.
@@ -98,6 +104,6 @@ top level for the referee.
 
 - Merge order: this WP depends only on WP-00. Live runs also need WP-V1's frozen
   `benchmark/v1/` and the owner's budget approval.
-- Live run: `python benchmark/probe.py --models <ids>` then
-  `python benchmark/run_llm.py --model <id> --benchmark benchmark/v1 --cap-usd <cap>
+- Live run: `python benchmark/probe.py --models <ids> --cap-usd <cap> --i-have-owner-approval`
+  then `python benchmark/run_llm.py --model <id> --benchmark benchmark/v1 --cap-usd <cap>
   --i-have-owner-approval`. Then hand `results/predictions/llm-*.jsonl` to the referee.
