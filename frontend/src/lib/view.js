@@ -89,3 +89,8 @@ export function maskedRuns(text, spans) {
   }
   return runs;
 }
+
+// Original text with every masked span replaced by its placeholder.
+export function maskedText(text, spans) {
+  return maskedRuns(text, spans).map((run) => run.mask ?? run.text).join("");
+}

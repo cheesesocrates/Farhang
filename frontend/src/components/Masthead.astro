@@ -6,7 +6,7 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<header class="mast">
+<header class:list={["mast", { "is-float": page === "home" }]}>
   <a class="brand" href="/" aria-label="Farhang home">
     <span class="brand-word">Farhang</span>
     <span class="brand-ur" lang="fa" dir="rtl" aria-hidden="true">فرهنگ</span>
@@ -18,7 +18,6 @@ const { page } = Astro.props;
         <a href="#pipeline">Pipeline</a>
         <a href="#routes">Routes</a>
         <a href="#packs">Packs</a>
-        <a href="#measured">Measured</a>
       </nav>
     ) : (
       <slot />
@@ -27,7 +26,7 @@ const { page } = Astro.props;
   {
     page === "home" && (
       <a class="btn btn-ink" href="/console">
-        Open console <span aria-hidden="true">→</span>
+        Console
       </a>
     )
   }

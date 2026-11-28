@@ -52,7 +52,7 @@ export async function initConsole() {
   let morph = null;
   try {
     const first = samples[0];
-    morph = createMorph($("[data-layer-gl]"), shapeData(await client.understand(first.text, first.pack)), { count: 5200 });
+    morph = createMorph($("[data-layer-gl]"), shapeData(await client.understand(first.text, first.pack)), { count: 5200, cell: 7 });
   } catch {
     $("[data-layer-gl]").remove();
   }
