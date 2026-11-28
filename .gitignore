@@ -42,3 +42,6 @@ Thumbs.db
 # Tool-local settings
 .claude/settings.local.json
 .commandcode/
+
+# Team raw dataset drop (derived, filtered data lives in packs/ and data/synthetic/)
+Farhangh data/

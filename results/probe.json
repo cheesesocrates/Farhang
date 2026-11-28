@@ -1,0 +1,61 @@
+{
+  "cap_reached": false,
+  "cap_usd": 0.2,
+  "cost_usd": 0.0011602,
+  "models": {
+    "deepseek/deepseek-v4.1-flash": {
+      "completion_over_visible": 1.267,
+      "completion_tokens": 87,
+      "cost_usd": 0.0003482,
+      "excluded": false,
+      "output_tokens_per_word": 8.7,
+      "price_in": 0.2,
+      "price_out": 2.0,
+      "prompt_tokens": 871,
+      "reason": "",
+      "reasoning_off": true,
+      "served_provider": "Cohere",
+      "structured_output": true,
+      "transport_failures": 0
+    },
+    "google/gemma-4-31b-it": {
+      "completion_over_visible": 1.238,
+      "completion_tokens": 85,
+      "cost_usd": 0.0003494,
+      "excluded": false,
+      "output_tokens_per_word": 8.5,
+      "price_in": 0.2,
+      "price_out": 2.0,
+      "prompt_tokens": 897,
+      "reason": "",
+      "reasoning_off": true,
+      "served_provider": "Friendli",
+      "structured_output": true,
+      "transport_failures": 0
+    },
+    "qwen/qwen3.8-27b": {
+      "completion_over_visible": 1.421,
+      "completion_tokens": 144,
+      "cost_usd": 0.0004626,
+      "excluded": false,
+      "output_tokens_per_word": 14.4,
+      "price_in": 0.2,
+      "price_out": 2.0,
+      "prompt_tokens": 873,
+      "reason": "",
+      "reasoning_off": true,
+      "served_provider": "Wafer",
+      "structured_output": true,
+      "transport_failures": 0
+    }
+  },
+  "probe_version": "2",
+  "prompt_version": "1",
+  "reasoning_overhead_max": 2.5,
+  "transport_failures": 0,
+  "usable_models": [
+    "deepseek/deepseek-v4.1-flash",
+    "qwen/qwen3.8-27b",
+    "google/gemma-4-31b-it"
+  ]
+}

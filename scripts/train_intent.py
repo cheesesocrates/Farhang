@@ -44,7 +44,7 @@ from farhang.types import IntentFeatures, ModelBundle, NumberRules, Pack, Phonet
 SEED = 13
 PKT = timezone(timedelta(hours=5))
 ENCODER = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/noise.jsonl", "data/human/ur/train*.jsonl"]
+DEFAULT_DATA = ["data/synthetic/gen_*.jsonl", "data/synthetic/team_*.jsonl", "data/synthetic/noise.jsonl", "data/human/ur/train*.jsonl"]
 
 
 # ------------------------------------------------------------------ data
