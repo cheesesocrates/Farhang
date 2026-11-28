@@ -117,3 +117,173 @@ unauthorised	UNAUTHORIZED
 transaction	TRANSACTION
 len den	TRANSACTION
 payment	TRANSACTION
+
+# --- mined + curated phrases (training data evidence), 2026-11-28 ---
+money	MONEY
+funds	MONEY
+amount	MONEY
+kitne paise hain	BALANCE
+kitni raqam hai	BALANCE
+paise kitne bache	BALANCE
+remaining balance	BALANCE
+available funds	BALANCE
+chali gayi	DEBITED
+chale gaye	DEBITED
+gayab ho gaye	DEBITED
+kat gayi	DEBITED
+nikal gaye	DEBITED
+kat gaye hain	DEBITED
+debit hua	DEBITED
+debit ho gaya	DEBITED
+amount deducted	DEBITED
+money deducted	DEBITED
+reflect nahi	NOT_RECEIVED
+receive nahi	NOT_RECEIVED
+nahi pohanchi	NOT_RECEIVED
+nahi pohnche	NOT_RECEIVED
+credit nahi hua	NOT_RECEIVED
+credit nahi hui	NOT_RECEIVED
+not credited	NOT_RECEIVED
+not reflected	NOT_RECEIVED
+has not arrived	NOT_RECEIVED
+paise nahi pohnche	NOT_RECEIVED
+sent money	TRANSFER
+money transfer	TRANSFER
+paise bheje	TRANSFER
+raqam bheji	TRANSFER
+transfer kiya	TRANSFER
+wrong account	WRONG_RECIPIENT
+wrong person	WRONG_RECIPIENT
+wrong beneficiary	WRONG_RECIPIENT
+galat bande ko	WRONG_RECIPIENT
+galat khate mein	WRONG_RECIPIENT
+wapas karwa	REFUND
+wapas dilwa	REFUND
+return karwa	REFUND
+reverse kar	REFUND
+do dafa	REFUND
+do martaba	REFUND
+double charge	REFUND
+charged twice	REFUND
+money back	REFUND
+refund chahiye	REFUND
+payment reversal	REFUND
+debit card gum	CARD,LOST
+card chori	CARD,LOST
+stolen card	CARD,LOST
+gum ho gaya	LOST
+gum ho gayi	LOST
+chori ho gayi	LOST
+jeb kat	LOST
+stolen	LOST
+misplaced	LOST
+rok do	BLOCK
+block karwa	BLOCK
+card band kar	BLOCK
+freeze my card	CARD,BLOCK
+block my card	CARD,BLOCK
+bank account	ACCOUNT
+savings account	ACCOUNT
+account restricted	ACCOUNT,FROZEN
+account suspended	ACCOUNT,FROZEN
+account locked	ACCOUNT,FROZEN
+account freeze	ACCOUNT,FROZEN
+account blocked	ACCOUNT,FROZEN
+account band	ACCOUNT,FROZEN
+account par restriction	ACCOUNT,FROZEN
+wallet freeze	ACCOUNT,FROZEN
+code yaad nahi	PIN
+pin reset	PIN
+pin bhool	PIN
+forgot pin	PIN
+forgotten pin	PIN
+change my pin	PIN
+reset my pin	PIN
+chalu kar	ACTIVATE
+on kar	ACTIVATE
+active kar	ACTIVATE
+shuru kar	ACTIVATE
+activation	ACTIVATE
+enable my card	ACTIVATE
+activate my card	ACTIVATE
+one time code	OTP
+security code	OTP
+verification otp	OTP
+nahi aa rahi	NOT_ARRIVING
+aa nahi rahi	NOT_ARRIVING
+nahi aayi	NOT_ARRIVING
+not arriving	NOT_ARRIVING
+not coming	NOT_ARRIVING
+hasnt arrived	NOT_ARRIVING
+log in	LOGIN
+sign into account	LOGIN
+logging in	LOGIN
+internet banking app	APP
+bank app	APP
+utility bill	BILL
+electricity bill	BILL
+water bill	BILL
+gas bill	BILL
+pani ka bill	BILL
+bill payment	BILL
+unpaid	PENDING
+processing mein	PENDING
+in process	PENDING
+still processing	PENDING
+under processing	PENDING
+service fee	FEE
+service charges	FEE
+annual fee	FEE
+transaction fee	FEE
+bank charges	FEE
+kis liye	WHY
+what reason	WHY
+kis wajah	WHY
+bank statement	STATEMENT
+mini statement	STATEMENT
+account history	STATEMENT
+payment history	STATEMENT
+statement download	STATEMENT
+complaint number	COMPLAINT
+complaint reference	COMPLAINT
+shikayat darj	COMPLAINT
+complaint register	COMPLAINT
+ticket status	STATUS
+progress kya hai	STATUS
+update kya hai	STATUS
+customer representative	HUMAN
+customer service agent	HUMAN
+real person	HUMAN
+human representative	HUMAN
+live agent	HUMAN
+baat karwa	TALK
+baat karwao	TALK
+speak to	TALK
+talk to	TALK
+fraudulent	FRAUD_SIGNAL
+scammer	FRAUD_SIGNAL
+fraud call	FRAUD_SIGNAL
+fake bank call	FRAUD_SIGNAL
+bank se bol rahi	CALLER_CLAIMS_BANK
+bank se call hai	CALLER_CLAIMS_BANK
+bank ka agent bola	CALLER_CLAIMS_BANK
+claimed to be bank	CALLER_CLAIMS_BANK
+details maangi	ASKED_BY_CALLER
+password poocha	ASKED_BY_CALLER
+code mang raha	ASKED_BY_CALLER
+asked for password	ASKED_BY_CALLER
+asked for otp	OTP,ASKED_BY_CALLER
+asked for pin	PIN,ASKED_BY_CALLER
+not recognise	UNAUTHORIZED
+not recognize	UNAUTHORIZED
+did not authorize	UNAUTHORIZED
+did not authorise	UNAUTHORIZED
+didnt make transaction	UNAUTHORIZED
+maine nahi kiye	UNAUTHORIZED
+meri marzi ke baghair	UNAUTHORIZED
+baghair ijazat	UNAUTHORIZED
+meri permission ke baghair	UNAUTHORIZED
+unauthorised payment	UNAUTHORIZED,TRANSACTION
+card transaction	TRANSACTION
+bank transaction	TRANSACTION
+payment transaction	TRANSACTION

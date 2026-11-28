@@ -19,8 +19,12 @@ from typing import Any, get_args
 import yaml
 
 from farhang.errors import PackError
-from farhang.graph.store import MemoryGraphStore
-from farhang.types import AppConfig, EdgeSource, EntityType, Lid, NumberRules, Pack, PhoneticRules
+from farhang.graph.store import MemoryGraphStore, overlay_path
+from farhang.log import get_logger
+from farhang.types import (AppConfig, EdgeSource, EntityType, Lid, NumberRules, OverlayEdge, Pack,
+                           PhoneticRules)
+
+_LOG = get_logger(__name__)
 
 __all__ = ["NumberRules", "Pack", "PhoneticRules", "load_all", "load_pack", "phonetic_key_for", "validate"]
 
@@ -176,6 +180,28 @@ def _build_graph(parts: dict[str, Any], rules: PhoneticRules) -> MemoryGraphStor
                             overrides=overrides)  # type: ignore[arg-type]
 
 
+def _replay_overlay(store: MemoryGraphStore, cfg: AppConfig, pack_id: str) -> int:
+    """Re-apply human feedback edges from the append-only overlay (ADR-0017); bad lines are skipped."""
+    path = overlay_path(cfg, pack_id)
+    if not path.exists():
+        return 0
+    applied = skipped = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            edge = OverlayEdge.model_validate_json(line)
+            if edge.pack != pack_id:
+                continue
+            store.add_edge(edge)
+            applied += 1
+        except ValueError:
+            skipped += 1
+    if skipped:
+        _LOG.warning("overlay lines skipped", extra={"stage": "packs", "pack": pack_id, "skipped": skipped})
+    return applied
+
+
 def load_pack(path: Path, cfg: AppConfig) -> Pack:
     """Load and validate one pack; raises PackError listing the first problems."""
     errors, parts = _check(path, cfg)
@@ -190,6 +216,8 @@ def load_pack(path: Path, cfg: AppConfig) -> Pack:
     model_path = str(lid_cfg.get("model_path") or "").split("#")[0].strip()
     if not model_path:
         model_path = f"models/lid/{y['id']}/crf.pkl"
+    graph = _build_graph(parts, rules)
+    _replay_overlay(graph, cfg, str(y["id"]))
     return Pack(
         id=str(y["id"]), version=str(y["version"]),
         languages=tuple(str(x) for x in y.get("languages", ())),
@@ -200,7 +228,7 @@ def load_pack(path: Path, cfg: AppConfig) -> Pack:
         slang_map={str(k).lower(): str(v) for k, v in (y.get("slang_map") or {}).items()},
         homographs=frozenset(parts["homographs"]),
         lid_model_path=model_path,
-        graph=_build_graph(parts, rules),
+        graph=graph,
         gazetteer=dict(parts["gaz"]),
         numbers=parts["numbers"],
         tuned=bool(y.get("tuned", False)),

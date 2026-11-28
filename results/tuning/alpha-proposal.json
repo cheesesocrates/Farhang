@@ -1,51 +1,51 @@
 {
   "current_alpha": 0.5,
   "note": "dev split of synthetic data; re-run on human dev data before adopting",
-  "proposed_alpha": 1.0,
+  "proposed_alpha": 0.6,
   "sweep": [
     {
       "alpha": 0.0,
-      "dev_accuracy": 0.8954
+      "dev_accuracy": 0.9053
     },
     {
       "alpha": 0.1,
-      "dev_accuracy": 0.902
+      "dev_accuracy": 0.9093
     },
     {
       "alpha": 0.2,
-      "dev_accuracy": 0.902
+      "dev_accuracy": 0.9227
     },
     {
       "alpha": 0.3,
-      "dev_accuracy": 0.915
+      "dev_accuracy": 0.9387
     },
     {
       "alpha": 0.4,
-      "dev_accuracy": 0.9183
+      "dev_accuracy": 0.9453
     },
     {
       "alpha": 0.5,
-      "dev_accuracy": 0.9248
+      "dev_accuracy": 0.9467
     },
     {
       "alpha": 0.6,
-      "dev_accuracy": 0.9248
+      "dev_accuracy": 0.948
     },
     {
       "alpha": 0.7,
-      "dev_accuracy": 0.9281
+      "dev_accuracy": 0.948
     },
     {
       "alpha": 0.8,
-      "dev_accuracy": 0.9281
+      "dev_accuracy": 0.948
     },
     {
       "alpha": 0.9,
-      "dev_accuracy": 0.9281
+      "dev_accuracy": 0.948
     },
     {
       "alpha": 1.0,
-      "dev_accuracy": 0.9314
+      "dev_accuracy": 0.948
     }
   ]
 }

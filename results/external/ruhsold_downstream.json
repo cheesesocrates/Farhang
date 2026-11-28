@@ -1,0 +1,55 @@
+{
+ "dataset": "RUHSOLD coarse (train -> validation)",
+ "train": 7208,
+ "eval": 800,
+ "views": {
+  "word/raw": {
+   "macro_f1": 0.8425,
+   "ci95": [
+    0.8163,
+    0.8674
+   ],
+   "vocab": 16977
+  },
+  "word/masked": {
+   "macro_f1": 0.8425,
+   "ci95": [
+    0.8163,
+    0.8674
+   ],
+   "vocab": 16977
+  },
+  "word/normalised": {
+   "macro_f1": 0.8443,
+   "ci95": [
+    0.8174,
+    0.8692
+   ],
+   "vocab": 17024
+  },
+  "char/raw": {
+   "macro_f1": 0.87,
+   "ci95": [
+    0.8463,
+    0.8917
+   ],
+   "vocab": 51122
+  },
+  "char/masked": {
+   "macro_f1": 0.8687,
+   "ci95": [
+    0.8443,
+    0.891
+   ],
+   "vocab": 51103
+  },
+  "char/normalised": {
+   "macro_f1": 0.8752,
+   "ci95": [
+    0.8513,
+    0.8979
+   ],
+   "vocab": 42977
+  }
+ }
+}

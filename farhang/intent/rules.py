@@ -1,7 +1,10 @@
 """Concept-signature scores and urgency (WP-M4, ADR-0009 §2, BR-02, BR-03).
 
-Rule score per intent: base = 1 if any required concept set is a subset of the found
-concepts, else 0; plus 0.1 x (optional found / optional count) when base > 0, capped at 1.
+Rule score per intent (ADR-0009 §2, specificity amendment 2026-11-28): for every required
+concept set fully present, 0.7 + 0.15 x min(set size, 2), i.e. 0.85 for a one-concept set and
+1.0 for a two-concept set, so the most specific matching signature wins a tie ("balance kam hua"
++ NOT_RECEIVED is a failed transfer, not a balance question). Optional concepts add up to 0.05
+but never lift a one-concept match to a two-concept one. 0 when no set matches.
 Urgency never comes from these scores: fraud concepts or fraud pairs force CRITICAL; high
 concepts raise to at least HIGH; the intent default is never lowered.
 """
@@ -17,6 +20,12 @@ __all__ = ["rule_scores", "signature_matches", "urgency"]
 _RANK = {"NORMAL": 0, "HIGH": 1, "CRITICAL": 2}
 
 
+def _set_score(req: frozenset[str] | set[str], opt: set[str] | frozenset[str], found: set[str]) -> float:
+    base = 0.7 + 0.15 * min(len(req), 2)
+    bonus = 0.05 * len(opt & found) / len(opt) if opt else 0.0
+    return min(1.0, base + bonus) if len(req) >= 2 else min(0.9, base + bonus)
+
+
 def signature_matches(concepts: Sequence[ConceptHit], cfg: AppConfig) -> list[tuple[str, str, float]]:
     """(concept set "A+B", intent, score) for every required set fully present."""
     found = {c.concept for c in concepts}
@@ -25,9 +34,7 @@ def signature_matches(concepts: Sequence[ConceptHit], cfg: AppConfig) -> list[tu
         d = cfg.intents[iid]
         for req in d.signature_required:
             if req and req <= found:
-                opt = d.signature_optional
-                score = min(1.0, 1.0 + 0.1 * len(opt & found) / max(1, len(opt)))
-                out.append(("+".join(sorted(req)), iid, round(score, 4)))
+                out.append(("+".join(sorted(req)), iid, round(_set_score(req, d.signature_optional, found), 4)))
     return out
 
 
@@ -36,9 +43,9 @@ def rule_scores(concepts: Sequence[ConceptHit], cfg: AppConfig) -> dict[str, flo
     scores = {iid: 0.0 for iid in cfg.intents}
     found = {c.concept for c in concepts}
     for iid, d in cfg.intents.items():
-        if any(req and req <= found for req in d.signature_required):
-            opt = d.signature_optional
-            scores[iid] = min(1.0, 1.0 + 0.1 * len(opt & found) / max(1, len(opt))) if opt else 1.0
+        matched = [_set_score(req, d.signature_optional, found) for req in d.signature_required if req and req <= found]
+        if matched:
+            scores[iid] = max(matched)
     return scores
 
 
