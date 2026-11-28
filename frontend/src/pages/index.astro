@@ -273,7 +273,7 @@ const morphData = shapeData(t);
             <p class="stage-meta mono">
               confidence {fixed(t.intent.confidence)} · then {t.intent.alternatives.map(([id, p]) => `${id} ${fixed(p)}`).join(", ")}
             </p>
-            <p><span class="badge" data-urgent={String(t.urgency === "CRITICAL")}>{t.urgency}</span> <span class="muted mono">{t.urgency_reasons.join(", ")}</span></p>
+            <p><span class="badge" data-urgent={String(t.urgency === "CRITICAL")}>{t.urgency}</span> <span class="muted mono">{t.urgency_reasons.join(", ").replaceAll("+", "+​")}</span></p>
           </article>
           <article class="stage" data-i="7">
             <h3 class="h3">One of three ways out.</h3>
@@ -307,7 +307,7 @@ const morphData = shapeData(t);
             <dl class="route-dl">
               <div><dt>intent</dt><dd>{c.r.intent.id} · {fixed(c.r.intent.confidence)}</dd></div>
               <div><dt>urgency</dt><dd>{c.r.urgency}</dd></div>
-              <div><dt>reason</dt><dd>{c.r.route_reason}{c.r.urgency_reasons.length ? ` · ${c.r.urgency_reasons.join(", ")}` : ""}</dd></div>
+              <div><dt>reason</dt><dd>{c.r.route_reason}{c.r.urgency_reasons.length ? ` · ${c.r.urgency_reasons.join(", ").replaceAll("+", "+​")}` : ""}</dd></div>
             </dl>
             {c.r.action && <p class="route-out">{c.r.action}</p>}
             {c.r.llm_payload && (

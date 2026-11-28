@@ -24,7 +24,8 @@ head_commit: 5f0616d (main merged in at f795705, upstream 49b4bd3)
 - deviations: owner-directed ADR-0022 (Astro, hosted on Vercel) next to ADR-0015. R-58 kept: no gradients, glows or additive blending; 3D drawn as stippled ink points.
 
 ## Rules check
-- R-07 (Hindi-English label), R-50 (no attribution trailers), R-51 (writes limited to `frontend/` plus owner-requested docs), R-52 (deps approved by the owner in chat), R-54 (no secrets: `.vercel/` and `.env*` are ignored), R-58, R-59, NFR-18 (contrast at least 4.5:1, measured: ink/paper 15.2, soft/paper 6.3, rubric/paper 5.6, rubric-on-ink 6.1).
+- R-07 (Hindi-English label), R-50 (no attribution trailers), R-51 (writes limited to `frontend/` plus owner-requested docs), R-52 (deps approved by the owner in chat), R-54 (no secrets: `.vercel/` and `.env*` are ignored), R-58 (refined by ADR-0022: signature green is brand only, red is still the only urgency colour), R-59, NFR-18 (contrast at least 4.5:1, measured after the green palette: ink/paper 15.1, soft/paper 6.2, sig-ink/paper 5.1, rubric/paper 5.6, paper/night 13.9, sig-on-ink/night 7.0, rubric-on-ink/night 7.0).
+- Signature green and fonts (owner request): `#00A651` from Pakistan's flag green, green tints in all neutrals, green dots where the membrane ripples and while the morph is in flight. Type is Bodoni Moda, Atkinson Hyperlegible Next and Mono. Checked at 1440 and 390 px; no horizontal scroll on either page.
 
 ## Open items / risks
 - The API is not publicly hosted yet, so the public console runs in replay mode. When WP-P3's Space is up, set `PUBLIC_FARHANG_API` in Vercel and redeploy.

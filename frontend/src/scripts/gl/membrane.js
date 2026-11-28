@@ -24,7 +24,24 @@ const vertex = /* glsl */ `
   uniform vec4 uRipples[${RIPPLES}];
   uniform vec3 uPointer;
   varying float vAccent;
+  varying float vSig;
   varying float vAlpha;
+
+  // How strongly ripples and the pointer are moving this point right now.
+  float energy(vec2 q) {
+    float g = 0.0;
+    for (int i = 0; i < ${RIPPLES}; i++) {
+      vec4 r = uRipples[i];
+      float age = uTime - r.z;
+      if (r.w > 0.0 && age > 0.0 && age < 4.5) {
+        float dist = distance(q, r.xy);
+        float ring = exp(-pow((dist - age * 1.5) * 1.3, 2.0));
+        g += ring * exp(-age * 0.7);
+      }
+    }
+    float pd = distance(q, uPointer.xy);
+    return g + 0.8 * uPointer.z * exp(-pd * pd * 0.8);
+  }
 
   float height(vec2 q) {
     float h = 0.0;
@@ -73,6 +90,8 @@ const vertex = /* glsl */ `
     float thin = mix(1.0, step(0.38, aSeed), side);
     vAlpha = smoothstep(0.0, 0.18, fray) * mix(0.5, 1.0, abs(facing)) * thin;
     vAccent = 0.0;
+    float shimmer = step(0.93, aSeed) * (0.5 + 0.5 * sin(uTime * 0.8 + aSeed * 90.0));
+    vSig = clamp(energy(q) * 1.4 + shimmer, 0.0, 1.0);
   }
 `;
 

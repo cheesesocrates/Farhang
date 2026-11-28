@@ -6,10 +6,13 @@ export const stippleFragment = /* glsl */ `
   uniform vec3 uInk;
   uniform vec3 uInkFlip;
   uniform vec3 uAccent;
+  uniform vec3 uSig;
+  uniform vec3 uSigFlip;
   uniform float uOpacity;
   uniform vec2 uSeam;
   uniform float uSeamAxis;
   varying float vAccent;
+  varying float vSig;
   varying float vAlpha;
 
   void main() {
@@ -24,7 +27,8 @@ export const stippleFragment = /* glsl */ `
     float s = step(uSeam.x, pos);
     float side = uSeam.y > 1.5 ? 1.0 - s : s * uSeam.y;
     vec3 ink = mix(uInk, uInkFlip, side);
-    vec3 col = mix(ink, uAccent, vAccent);
+    vec3 sig = mix(uSig, uSigFlip, side);
+    vec3 col = mix(mix(ink, sig, vSig), uAccent, vAccent);
     gl_FragColor = vec4(col, a * vAlpha * uOpacity);
   }
 `;
@@ -44,9 +48,11 @@ export function stippleUniforms() {
   return {
     uTime: { value: 0 },
     uPixelRatio: { value: 1 },
-    uInk: { value: cssColor("--ink", "#16181D") },
-    uInkFlip: { value: cssColor("--paper", "#F2EDE3") },
+    uInk: { value: cssColor("--ink", "#0E1C15") },
+    uInkFlip: { value: cssColor("--paper", "#F1EEE3") },
     uAccent: { value: cssColor("--rubric", "#B3261E") },
+    uSig: { value: cssColor("--sig", "#00A651") },
+    uSigFlip: { value: cssColor("--sig-on-ink", "#21C46B") },
     uOpacity: { value: 1 },
     uSeam: { value: new THREE.Vector2(0, 0) },
     uSeamAxis: { value: 0 },

@@ -25,7 +25,7 @@
 }
 
 .tabs [role="tab"][aria-selected="true"] {
-  background: var(--ink);
+  background: var(--night);
   color: var(--on-ink);
 }
 
@@ -66,7 +66,8 @@
 }
 
 .conn[data-mode="live"] .conn-dot {
-  background: var(--ink);
+  border-color: var(--sig-ink);
+  background: var(--sig);
 }
 
 .console {
@@ -127,7 +128,7 @@
 }
 
 .lane-model {
-  background: var(--ink);
+  background: var(--night);
   color: var(--on-ink);
 }
 
@@ -146,9 +147,9 @@
   border: 1px solid var(--ink);
   border-radius: 8px;
   background: var(--paper);
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.4;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.45;
   resize: vertical;
 }
 
@@ -439,11 +440,11 @@
 
 .stack i {
   min-width: 2px;
-  background: var(--ink);
+  background: var(--sig-ink);
 }
 
 .stack i:nth-child(even) {
-  background: var(--ink-soft);
+  background: var(--ink);
 }
 
 .stack-legend {
@@ -518,7 +519,7 @@
   min-width: 180px;
   padding: 10px 12px;
   border-radius: 6px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--on-ink);
   font-size: 12px;
   line-height: 1.6;

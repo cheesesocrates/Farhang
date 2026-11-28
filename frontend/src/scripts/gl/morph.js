@@ -23,6 +23,7 @@ const vertex = /* glsl */ `
   uniform float uSizeMax;
   uniform vec3 uLight;
   varying float vAccent;
+  varying float vSig;
   varying float vAlpha;
 
   float easeInOut(float t) {
@@ -47,6 +48,8 @@ const vertex = /* glsl */ `
     gl_PointSize = size * uPixelRatio * (6.2 / -mv.z);
     gl_Position = projectionMatrix * mv;
     vAccent = mix(aAccFrom, aAccTo, t);
+    float pulse = 0.5 + 0.5 * sin(uTime * 0.9 + aSeed * 60.0);
+    vSig = max(arc, step(0.9, aSeed) * pulse);
     vAlpha = mix(0.22, 1.0, smoothstep(-0.25, 0.55, facing));
   }
 `;

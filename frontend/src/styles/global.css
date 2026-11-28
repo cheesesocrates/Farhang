@@ -1,18 +1,23 @@
-/* Tokens: warm paper, one ink, one rubric red for urgency only. */
+/* Tokens: green-tinted paper and ink, flag-green signature, red = urgency. */
 :root {
-  --paper: #F2EDE3;
-  --paper-deep: #E7E0D2;
-  --rule: #C9BFAE;
-  --ink: #16181D;
-  --ink-soft: #5A564E;
+  --paper: #F1EEE3;
+  --paper-deep: #E4E5D6;
+  --wash: #DCEADB;
+  --rule: #C2C4B1;
+  --ink: #0E1C15;
+  --ink-soft: #4D5B51;
+  --night: #0B2619;
+  --sig: #00A651;
+  --sig-ink: #08743A;
+  --sig-on-ink: #21C46B;
   --rubric: #B3261E;
-  --on-ink: #F2EDE3;
-  --on-ink-soft: #A8A293;
-  --on-ink-rule: #3A3C42;
-  --rubric-on-ink: #F0715C;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --mono: "Fragment Mono", ui-monospace, Menlo, Consolas, monospace;
+  --on-ink: #F1EEE3;
+  --on-ink-soft: #A3B3A6;
+  --on-ink-rule: #2A4334;
+  --rubric-on-ink: #FF8A75;
+  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
   --nastaliq: "Noto Nastaliq Urdu", serif;
   --gutter: clamp(16px, 4vw, 56px);
   --max: 1440px;
@@ -67,13 +72,18 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--sig-ink);
   outline-offset: 3px;
 }
 
 .on-ink :focus-visible,
 .on-ink:focus-visible {
-  outline-color: var(--on-ink);
+  outline-color: var(--sig-on-ink);
+}
+
+::selection {
+  background: var(--sig);
+  color: var(--ink);
 }
 
 .sr-only {
@@ -107,27 +117,39 @@ textarea {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--sig-ink);
 }
 
 .on-ink .kicker {
-  color: var(--on-ink-soft);
+  color: var(--sig-on-ink);
 }
 
 .display {
   margin: 0;
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-weight: 380;
+  font-weight: 400;
   font-size: clamp(46px, 6.6vw, 112px);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
 }
 
 .display em,
 .h2 em {
   font-style: italic;
-  font-weight: 320;
+  font-weight: 400;
+  color: var(--sig-ink);
+}
+
+.on-ink .display em,
+.on-ink .h2 em {
+  color: var(--sig-on-ink);
+}
+
+/* Room for Bodoni descenders and italic overhang inside SplitText masks. */
+.ln-mask {
+  padding: 0 0.1em 0.18em;
+  margin: 0 -0.1em -0.18em;
 }
 
 .h2 {
@@ -182,13 +204,15 @@ textarea {
 }
 
 .btn-ink {
-  background: var(--ink);
-  color: var(--on-ink);
+  border-color: var(--sig);
+  background: var(--sig);
+  color: var(--ink);
 }
 
 .btn-ink:hover {
-  background: transparent;
-  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .btn-line:hover {
@@ -201,6 +225,13 @@ textarea {
 }
 
 .on-ink .btn-ink {
+  border-color: var(--sig);
+  background: var(--sig);
+  color: var(--ink);
+}
+
+.on-ink .btn-ink:hover {
+  border-color: var(--on-ink);
   background: var(--on-ink);
   color: var(--ink);
 }
@@ -221,6 +252,7 @@ textarea {
   padding: 14px var(--gutter);
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 3px 0 var(--sig);
 }
 
 .brand {
@@ -241,7 +273,7 @@ textarea {
   font-family: var(--nastaliq);
   font-size: 17px;
   line-height: 1;
-  color: var(--ink-soft);
+  color: var(--sig-ink);
 }
 
 .mast-nav {
@@ -253,13 +285,16 @@ textarea {
 .mast-nav a {
   font-size: 14px;
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
   color: var(--ink-soft);
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
 }
 
 .mast-nav a:hover,
 .mast-nav a[aria-current="page"] {
   color: var(--ink);
+  text-decoration-color: var(--sig);
 }
 
 @media (max-width: 860px) {
@@ -278,9 +313,14 @@ textarea {
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 32px;
   padding: 48px var(--gutter) 40px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--on-ink);
   font-size: 14px;
+  box-shadow: inset 0 3px 0 var(--sig);
+}
+
+.foot a:hover {
+  color: var(--sig-on-ink);
 }
 
 .foot p {
@@ -463,7 +503,7 @@ textarea {
 .bar > i {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--ink);
+  background: var(--sig-ink);
   border-radius: 3px;
 }
 
@@ -472,7 +512,7 @@ textarea {
 }
 
 .on-ink .bar > i {
-  background: var(--on-ink);
+  background: var(--sig-on-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

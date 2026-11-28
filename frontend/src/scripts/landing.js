@@ -26,7 +26,7 @@ function intro(reduced) {
   if (reduced || !title) {
     return;
   }
-  const split = SplitText.create(title, { type: "lines,words", mask: "lines" });
+  const split = SplitText.create(title, { type: "lines,words", mask: "lines", linesClass: "ln" });
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(split.words, { yPercent: 115, duration: 1.2, stagger: 0.055 });
   tl.from(".hero-side > *", { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.1 }, 0.35);
@@ -310,7 +310,7 @@ function reveals(reduced) {
   }
   const cta = document.querySelector(".cta .display");
   if (cta) {
-    const split = SplitText.create(cta, { type: "lines,words", mask: "lines" });
+    const split = SplitText.create(cta, { type: "lines,words", mask: "lines", linesClass: "ln" });
     gsap.from(split.words, {
       yPercent: 115,
       duration: 1.1,

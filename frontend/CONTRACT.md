@@ -40,8 +40,8 @@ frontend/
 - Errors are inline. No `alert()`, `confirm()` or `prompt()`; the homograph confirmation is an in-page checkbox.
 - Raw private data is never displayed: masked spans are replaced by placeholder chips over the original offsets.
 
-## Visual direction (DESIGN §11.2, R-58, with the owner's 3D request)
-Warm paper, one ink, one rubric red for urgency. Newsreader for headings, Schibsted Grotesk for data, Fragment Mono for tokens, Noto Nastaliq Urdu for the wordmark only. 3D is drawn as **stippled ink dots** (Three.js points with lighting-driven dot size), never gradients, glows, bloom or additive blending. LID is encoded by shape (filled, outlined, dashed) plus a text label, never by colour alone. Contrast of every text pair is at least 4.5:1. No horizontal scroll at 360 px.
+## Visual direction (DESIGN §11.2, R-58, refined by ADR-0022 at the owner's request)
+Green-tinted paper and ink, a deep green "night" for the model side, and one signature green from Pakistan's flag made vibrant (`--sig`). Signature green is brand only: it never encodes meaning, and on paper it is used for fills and dots, while text and focus rings on paper use `--sig-ink` (5.1:1). Rubric red is still the only urgency colour. Bodoni Moda for headings, Atkinson Hyperlegible Next for data and inputs, Atkinson Hyperlegible Mono for tokens, Noto Nastaliq Urdu for the wordmark only. 3D is drawn as **stippled ink dots** (Three.js points with lighting-driven dot size), never gradients, glows, bloom or additive blending. LID is encoded by shape (filled, outlined, dashed) plus a text label, never by colour alone. Contrast of every text pair is at least 4.5:1. No horizontal scroll at 360 px.
 
 ## Must not
 - Store PII or message text in `localStorage`. Only the API base URL (localStorage) and the active pack id (sessionStorage) are stored.
