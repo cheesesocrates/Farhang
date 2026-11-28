@@ -34,9 +34,14 @@ except ImportError:  # pragma: no cover - script invocation path
     import prompt as prompt_mod  # type: ignore[no-redef]
     import run_llm  # type: ignore[no-redef]
 
-PROBE_VERSION = "1"
-# Above this ratio the model is spending reply tokens on reasoning, not on labels.
-REASONING_TOKENS_PER_WORD_MAX = 3.0
+PROBE_VERSION = "2"
+# Tokens per input word is reported so it can be checked to cluster across models (ADR-0014),
+# but a JSON reply with one label per token is ~8 tokens/word even with reasoning off, so it is
+# not the exclusion test. Hidden reasoning shows up as completion tokens far above the size of
+# the visible reply (estimated at ~3 characters per token).
+REASONING_TOKENS_PER_WORD_MAX = 3.0  # v1 rule, kept for reference only
+CHARS_PER_TOKEN_EST = 3.0
+REASONING_OVERHEAD_MAX = 2.5
 
 # A fixed, synthetic-origin label-only item. No personal data, no benchmark text (R-03).
 PROBE_ITEM: dict[str, Any] = {
@@ -87,14 +92,18 @@ def probe_model(model: str, client: run_llm.Client, *, price_in: float, price_ou
     record["structured_output"] = reply is not None
     per_word = round(completion.completion_tokens / _words(item), 3)
     record["output_tokens_per_word"] = per_word
-    record["reasoning_off"] = per_word <= REASONING_TOKENS_PER_WORD_MAX
+    visible = max(len(completion.content) / CHARS_PER_TOKEN_EST, 1.0)
+    overhead = round(completion.completion_tokens / visible, 3)
+    record["completion_over_visible"] = overhead
+    record["reasoning_off"] = overhead <= REASONING_OVERHEAD_MAX
 
     reasons = []
     if reply is None:
         reasons.append(f"structured output not honoured: {error}")
     if not record["reasoning_off"]:
         reasons.append(
-            f"{per_word} completion tokens per word exceeds {REASONING_TOKENS_PER_WORD_MAX}"
+            f"{overhead}x completion tokens over the visible reply exceeds {REASONING_OVERHEAD_MAX}"
+            " (hidden reasoning)"
         )
     record["excluded"] = bool(reasons)
     record["reason"] = "; ".join(reasons)
@@ -126,7 +135,7 @@ def run_probe(models: Sequence[str], client: run_llm.Client, *, cap_usd: float,
     return {
         "probe_version": PROBE_VERSION,
         "prompt_version": prompt_mod.PROMPT_VERSION,
-        "reasoning_tokens_per_word_max": REASONING_TOKENS_PER_WORD_MAX,
+        "reasoning_overhead_max": REASONING_OVERHEAD_MAX,
         "models": results,
         "usable_models": usable,
         "transport_failures": transport_failures,

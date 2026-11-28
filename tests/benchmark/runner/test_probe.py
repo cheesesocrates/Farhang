@@ -39,7 +39,7 @@ def test_probe_excludes_a_model_that_ignores_the_schema(mock_server: Any) -> Non
 
 
 def test_probe_excludes_reasoning_heavy_model(mock_server: Any) -> None:
-    # 4 words in the probe text; 200 completion tokens -> 50 tokens per word.
+    # 200 completion tokens for a short visible reply -> hidden reasoning.
     mock_server.state.completion_tokens = 200
     client = run_llm.Client(mock_server.base_url, "k")
     document = probe.run_probe(["thinker"], client, cap_usd=10.0)
@@ -48,7 +48,7 @@ def test_probe_excludes_reasoning_heavy_model(mock_server: Any) -> None:
     assert record["structured_output"] is True
     assert record["reasoning_off"] is False
     assert record["excluded"] is True
-    assert "completion tokens per word" in record["reason"]
+    assert "hidden reasoning" in record["reason"]
 
 
 def test_probe_records_transport_failure(monkeypatch: Any) -> None:
