@@ -29,7 +29,7 @@ head_commit: 5f0616d (main merged in at f795705, upstream 49b4bd3)
 ## Open items / risks
 - The API is not publicly hosted yet, so the public console runs in replay mode. When WP-P3's Space is up, set `PUBLIC_FARHANG_API` in Vercel and redeploy.
 - Replay data is a snapshot. Re-run `npm run record -- <api>` before the demo if the pipeline changes.
-- The Vercel site still serves the pre-merge build until it is redeployed.
+- Vercel production was redeployed from the merged branch on 2026-11-28 (deployment `farhang-biychhcqt`, status Ready).
 - Calling a `localhost` API from the HTTPS site can trigger Chrome's local-network permission prompt.
 - Not yet done: screen-reader pass, frame-rate check on low-end phones, a lighter Three.js chunk.
 - `README.md` (WP-P4) does not mention the hosted frontend yet.
