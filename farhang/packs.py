@@ -167,7 +167,13 @@ def _build_graph(parts: dict[str, Any], rules: PhoneticRules) -> MemoryGraphStor
             if cid not in keys[k]:
                 keys[k].append(cid)
     expresses = {ph: [(c, 1.0, "seed") for c in cs] for ph, cs in parts["phrases"].items() if cs}
-    return MemoryGraphStore(variants=variants, expresses=expresses, keys=keys)  # type: ignore[arg-type]
+    # Guidelines rule 3: bank/wallet/brand names are OTH. Only single-token Latin aliases that are
+    # not also ordinary lexicon words become context-free LID overrides ("easypaisa", "hbl").
+    overrides = {alias: "OTH" for alias in parts["gaz"]
+                 if " " not in alias and len(alias) > 2 and alias.isascii() and alias.isalpha()
+                 and alias not in seed and alias not in parts["homographs"]}
+    return MemoryGraphStore(variants=variants, expresses=expresses, keys=keys,  # type: ignore[arg-type]
+                            overrides=overrides)  # type: ignore[arg-type]
 
 
 def load_pack(path: Path, cfg: AppConfig) -> Pack:
