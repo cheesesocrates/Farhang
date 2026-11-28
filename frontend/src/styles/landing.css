@@ -98,6 +98,11 @@
   margin-top: 40px;
 }
 
+.hero-sub-b {
+  display: block;
+  font-weight: 600;
+}
+
 .hero-sub {
   max-width: 46ch;
   margin: 0;

@@ -31,20 +31,20 @@ const BAR = 26;
 const variants = g.surfaces.map((s) => s.surface);
 
 const lines = [
-  "Exactly as typed. Offsets kept.",
-  "Private numbers masked first.",
-  "Every word gets a language.",
-  "Only Urdu gets respelled.",
-  "Banks, wallets, amounts → ids.",
-  "Words become shared concepts.",
-  "Intent, with real confidence.",
-  "One of three ways out.",
+  "Split into tokens. Offsets kept.",
+  "Private numbers masked.",
+  "Each token: Urdu, English, other.",
+  "Urdu spellings fixed.",
+  "Banks, wallets, amounts.",
+  "Words to shared concepts.",
+  "Intent, with confidence.",
+  "Template, LLM or human.",
 ];
 
 const routeCards = [
-  { title: "Handle", line: "Templated. No LLM call.", id: "transfer" },
-  { title: "LLM", line: "Masked payload only.", id: "vague" },
-  { title: "Human first", line: "Fraud goes to a person.", id: "fraud" },
+  { title: "Handle", line: "Zero LLM tokens.", id: "transfer" },
+  { title: "LLM", line: "Compact, masked payload.", id: "vague" },
+  { title: "Human first", line: "Fraud skips the queue.", id: "fraud" },
 ].map((c) => ({ ...c, r: res[c.id], text: maskedText(sample(c.id).text, res[c.id].masked_spans) }));
 
 const ur = res.transfer;
@@ -53,12 +53,12 @@ const urConcepts = ur.concepts.map((c) => c.id);
 const hiConcepts = hi.concepts.map((c) => c.id);
 const bench = replay.benchmark;
 const morphData = shapeData(t);
-const marquee = "Put it in front of your model";
+const marquee = "Read first. Prompt less.";
 ---
 
 <Base
-  title="Farhang — the language layer between people and models"
-  description="Farhang reads code-mixed Roman Urdu before your model does: masks private data, tags every word, fixes spelling, finds intent and urgency, and routes each message."
+  title="Farhang — read first, prompt less"
+  description="A pre-LLM layer for Roman Urdu. Masks private data, tags and fixes every token, routes each message. Fewer tokens, fewer LLM calls."
 >
   <Masthead page="home" />
   <main id="main">
@@ -70,11 +70,11 @@ const marquee = "Put it in front of your model";
 
       <section class="hero" aria-labelledby="hero-title">
         <h1 class="hero-title" id="hero-title" data-hero-title>
-          <span class="hl">Roman Urdu,</span>
-          <span class="hl"><span class="hl-mark" data-mark>understood.</span></span>
+          <span class="hl">Read first.</span>
+          <span class="hl"><span class="hl-mark" data-mark>Prompt less.</span></span>
         </h1>
         <div class="hero-foot">
-          <p class="hero-sub">Farhang cleans, masks and routes messy Roman Urdu messages before they reach your AI.</p>
+          <p class="hero-sub">Farhang pre-reads Roman Urdu for your LLM. <span class="hero-sub-b">Fewer tokens. Fewer calls. No leaked CNICs.</span></p>
           <a class="btn btn-ink" href="/console" data-magnet>Try the console</a>
         </div>
       </section>
@@ -89,9 +89,9 @@ const marquee = "Put it in front of your model";
         </ul>
         <ul class="harms">
           <li><b>Misread</b><span>wrong intent</span></li>
-          <li><b>Costly</b><span>an LLM call per message</span></li>
+          <li><b>Costly</b><span>LLM on everything</span></li>
           <li><b>Inconsistent</b><span>new spelling, new answer</span></li>
-          <li><b>Exposed</b><span>CNICs reach third parties</span></li>
+          <li><b>Exposed</b><span>CNICs leak</span></li>
         </ul>
       </section>
     </div>
@@ -287,7 +287,7 @@ const marquee = "Put it in front of your model";
         <p class="big-num"><span class="dots" data-count={t.timing_ms.total}>{t.timing_ms.total}</span><span class="unit">ms</span></p>
         <p class="kicker">One request · all eight stages</p>
         <p class="bench">
-          {bench.status === 200 ? "Benchmark results are in the console." : "No benchmark results yet. Run the referee; placeholder numbers are never shown."}
+          {bench.status === 200 ? "Benchmark results are in the console." : "Benchmark pending the referee. No made-up numbers."}
         </p>
       </div>
       <ul class="ascii-bars" aria-label="Time per stage in milliseconds">
@@ -305,7 +305,7 @@ const marquee = "Put it in front of your model";
     </section>
 
     <section class="cta sheet" aria-labelledby="cta-title">
-      <h2 class="sr-only" id="cta-title">{marquee}.</h2>
+      <h2 class="sr-only" id="cta-title">{marquee}</h2>
       <div class="marquee" aria-hidden="true">
         <p class="marquee-track" data-marquee>
           {Array.from({ length: 4 }, () => <span>{marquee} <i>✳</i> </span>)}
