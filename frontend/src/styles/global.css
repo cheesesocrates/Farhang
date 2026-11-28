@@ -53,6 +53,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+/* No visible page scrollbar; the nav's progress line shows position. */
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
